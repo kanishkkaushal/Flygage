@@ -4,8 +4,9 @@ import { Search, Filter } from "lucide-react";
 import { useToast } from "../../contexts/ToastContext";
 import { api } from "../../lib/api";
 import { SearchResult } from "../../types";
-import { INDIAN_AIRPORTS, INDIAN_AIRLINES } from "../../lib/utils";
+import { INDIAN_AIRLINES, formatFlightNumber } from "../../lib/utils";
 import { ListingCard, SimulationNotice, EmptyState } from "../../components/ui";
+import { AirportSelect } from "../../components/AirportSelect";
 import SendRequestModal from "./SendRequestModal";
 
 interface FieldProps {
@@ -137,22 +138,28 @@ export default function SearchPage() {
           <Field label="Flight Number *" error={errors.flightNumber}>
             <Input
               value={form.flightNumber}
-              onChange={(e) => setForm({ ...form, flightNumber: e.target.value.toUpperCase() })}
+              onChange={(e) => setForm({ ...form, flightNumber: formatFlightNumber(e.target.value) })}
               placeholder="e.g. 6E-345"
               error={errors.flightNumber}
             />
           </Field>
           <Field label="Departure Airport / City *" error={errors.origin}>
-            <Select value={form.origin} onChange={(e) => setForm({ ...form, origin: e.target.value })} error={errors.origin}>
-              <option value="">Select city</option>
-              {INDIAN_AIRPORTS.map((a) => <option key={a} value={a}>{a}</option>)}
-            </Select>
+            <AirportSelect
+              value={form.origin}
+              onChange={(val) => setForm({ ...form, origin: val })}
+              excludeValue={form.destination}
+              placeholder="Select departure city or airport"
+              error={errors.origin}
+            />
           </Field>
           <Field label="Destination Airport / City *" error={errors.destination}>
-            <Select value={form.destination} onChange={(e) => setForm({ ...form, destination: e.target.value })} error={errors.destination}>
-              <option value="">Select city</option>
-              {INDIAN_AIRPORTS.filter((a) => a !== form.origin).map((a) => <option key={a} value={a}>{a}</option>)}
-            </Select>
+            <AirportSelect
+              value={form.destination}
+              onChange={(val) => setForm({ ...form, destination: val })}
+              excludeValue={form.origin}
+              placeholder="Select destination city or airport"
+              error={errors.destination}
+            />
           </Field>
           <Field label="Departure Date *" error={errors.departureDate}>
             <Input

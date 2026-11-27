@@ -72,10 +72,14 @@ listingsRouter.post("/", requireAuth, validate(createListingSchema), async (req:
     // Set expiry to departure date/time
     const expiresAt = new Date(`${departureDate}T${departureTime}:00`).toISOString();
 
+    const cleanedFlight = flightNumber.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const flightMatch = cleanedFlight.match(/^([A-Z0-9]{2})(\d+[A-Z0-9]*)$/);
+    const formattedFlightNumber = flightMatch ? `${flightMatch[1]}-${flightMatch[2]}` : flightNumber.trim().toUpperCase();
+
     const [listing] = await db.insert(listings).values({
       userId,
       airline,
-      flightNumber: flightNumber.toUpperCase(),
+      flightNumber: formattedFlightNumber,
       origin,
       destination,
       departureDate,

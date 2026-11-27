@@ -1,11 +1,29 @@
 import { Router, Request, Response } from "express";
 import { db } from "../db/index.js";
 import { listings, users, searchRequests } from "../db/schema.js";
-import { eq, and, gte, lte, ne, sql, desc, asc } from "drizzle-orm";
+import { eq, and, ne, sql, desc, asc } from "drizzle-orm";
 import { requireAuth, validate } from "../middleware/auth.js";
 import { searchSchema } from "../validation/schemas.js";
 
 export const searchRouter = Router();
+
+function normalizeFlightNumber(raw: string): string {
+  const cleaned = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const match = cleaned.match(/^([A-Z0-9]{2})(\d+[A-Z0-9]*)$/);
+  return match ? `${match[1]}-${match[2]}` : raw.trim().toUpperCase();
+}
+
+function buildAirportCondition(col: typeof listings.origin | typeof listings.destination, value: string) {
+  const trimmed = value.trim();
+  const iataMatch = trimmed.match(/\(([A-Z]{3})\)/i);
+  const cityPart = trimmed.split("(")[0].split("-")[0].trim();
+
+  if (iataMatch) {
+    const iata = iataMatch[1].toUpperCase();
+    return sql`(LOWER(${col}) = LOWER(${trimmed}) OR UPPER(${col}) LIKE ${`%(${iata})%`} OR LOWER(${col}) = LOWER(${cityPart}))`;
+  }
+  return sql`(LOWER(${col}) = LOWER(${trimmed}) OR LOWER(${col}) LIKE LOWER(${`${cityPart} (%`}) OR LOWER(${col}) LIKE LOWER(${`${cityPart}/%`}))`;
+}
 
 // POST /api/search  - search for matching LITE listings
 searchRouter.post("/", requireAuth, validate(searchSchema), async (req: Request, res: Response) => {
@@ -16,11 +34,14 @@ searchRouter.post("/", requireAuth, validate(searchSchema), async (req: Request,
       requestedCapacityKg, maximumBudget, maxPricePerKg, minCapacity,
     } = req.body;
 
+    const formattedFlight = normalizeFlightNumber(flightNumber);
+    const compactFlight = formattedFlight.replace(/[^A-Z0-9]/g, "");
+
     // Save search
     await db.insert(searchRequests).values({
       userId,
       airline,
-      flightNumber: flightNumber.toUpperCase(),
+      flightNumber: formattedFlight,
       origin,
       destination,
       departureDate,
@@ -28,26 +49,26 @@ searchRouter.post("/", requireAuth, validate(searchSchema), async (req: Request,
       maximumBudget: maximumBudget ? String(maximumBudget) : null,
     });
 
-    // Build conditions for exact flight match
+    // Build conditions for exact flight match (with numeric casts for PostgreSQL TEXT columns)
     const conditions = [
       sql`LOWER(${listings.airline}) = LOWER(${airline})`,
-      sql`LOWER(${listings.flightNumber}) = LOWER(${flightNumber.toUpperCase()})`,
-      sql`LOWER(${listings.origin}) = LOWER(${origin})`,
-      sql`LOWER(${listings.destination}) = LOWER(${destination})`,
+      sql`REPLACE(REPLACE(UPPER(${listings.flightNumber}), '-', ''), ' ', '') = ${compactFlight}`,
+      buildAirportCondition(listings.origin, origin),
+      buildAirportCondition(listings.destination, destination),
       eq(listings.departureDate, departureDate),
       eq(listings.status, "active"),
       ne(listings.userId, userId), // Don't show user's own listings
-      sql`(${listings.availableCapacityKg} - ${listings.bookedCapacityKg}) >= ${requestedCapacityKg}`,
+      sql`(CAST(${listings.availableCapacityKg} AS NUMERIC) - CAST(${listings.bookedCapacityKg} AS NUMERIC)) >= ${requestedCapacityKg}`,
     ];
 
     if (maxPricePerKg) {
-      conditions.push(lte(listings.pricePerKg, String(maxPricePerKg)));
+      conditions.push(sql`CAST(${listings.pricePerKg} AS NUMERIC) <= ${maxPricePerKg}`);
     }
     if (minCapacity) {
-      conditions.push(sql`(${listings.availableCapacityKg} - ${listings.bookedCapacityKg}) >= ${minCapacity}`);
+      conditions.push(sql`(CAST(${listings.availableCapacityKg} AS NUMERIC) - CAST(${listings.bookedCapacityKg} AS NUMERIC)) >= ${minCapacity}`);
     }
     if (maximumBudget) {
-      conditions.push(lte(sql`${listings.pricePerKg} * ${requestedCapacityKg}`, String(maximumBudget)));
+      conditions.push(sql`(CAST(${listings.pricePerKg} AS NUMERIC) * ${requestedCapacityKg}) <= ${maximumBudget}`);
     }
 
     const results = await db
@@ -67,14 +88,14 @@ searchRouter.post("/", requireAuth, validate(searchSchema), async (req: Request,
       .innerJoin(users, eq(listings.userId, users.id))
       .where(and(...conditions))
       .orderBy(
-        asc(listings.pricePerKg),
-        desc(sql`${listings.availableCapacityKg} - ${listings.bookedCapacityKg}`),
+        asc(sql`CAST(${listings.pricePerKg} AS NUMERIC)`),
+        desc(sql`CAST(${listings.availableCapacityKg} AS NUMERIC) - CAST(${listings.bookedCapacityKg} AS NUMERIC)`),
         desc(users.rating)
       );
 
     return res.json({
       results,
-      searchParams: { airline, flightNumber: flightNumber.toUpperCase(), origin, destination, departureDate, requestedCapacityKg },
+      searchParams: { airline, flightNumber: formattedFlight, origin, destination, departureDate, requestedCapacityKg },
       totalFound: results.length,
     });
   } catch (err) {
