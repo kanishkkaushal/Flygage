@@ -1,0 +1,10 @@
+# Option A: If you have a domain pointed to your Oracle VM's Public IP,
+# replace :80 with yourdomain.com for automatic free HTTPS:
+# yourdomain.com {
+#     reverse_proxy localhost:5000
+# }
+
+# Option B: IP-only HTTP (for initial testing before setting up a domain)
+:80 {
+    reverse_proxy localhost:5000
+}
