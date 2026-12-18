@@ -18,6 +18,14 @@ export const pool = new pg.Pool({
   ssl: connectionString && !connectionString.includes("localhost") && !connectionString.includes("127.0.0.1")
     ? { rejectUnauthorized: false }
     : false,
+  max: 10,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 15000,
+});
+
+// Prevent unhandled pool errors (e.g. when Neon scales to zero and closes idle sockets) from crashing Node
+pool.on("error", (err) => {
+  console.error("⚠️ Unexpected PostgreSQL pool error (idle client):", err.message);
 });
 
 export const db = drizzle(pool, { schema });

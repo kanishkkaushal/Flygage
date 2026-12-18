@@ -93,18 +93,27 @@ if (process.env.NODE_ENV === "production") {
 // Error handler
 app.use(errorHandler);
 
-async function start() {
-  await runMigrations();
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`\n🚀 Flygage Server running on http://localhost:${PORT}`);
-    console.log(`   Environment: ${process.env.NODE_ENV || "development"}`);
-    console.log(`   Database: PostgreSQL\n`);
-  });
+async function initMigrationsWithRetry(retries = 3, delayMs = 3000) {
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      await runMigrations();
+      return;
+    } catch (err) {
+      console.error(`⚠️ Migration attempt ${attempt}/${retries} failed:`, err);
+      if (attempt < retries) {
+        await new Promise((r) => setTimeout(r, delayMs));
+      }
+    }
+  }
+  console.error("❌ All migration attempts failed. Check DATABASE_URL / Neon status.");
 }
 
-start().catch((err) => {
-  console.error("Failed to start server:", err);
-  process.exit(1);
+// Bind port immediately so Render health checks pass even while Neon wakes up
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`\n🚀 Flygage Server running on http://localhost:${PORT}`);
+  console.log(`   Environment: ${process.env.NODE_ENV || "development"}`);
+  console.log(`   Database: PostgreSQL\n`);
+  initMigrationsWithRetry();
 });
 
 export default app;
