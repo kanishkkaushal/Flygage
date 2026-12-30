@@ -1,0 +1,5 @@
+# Optional display settings for Codex and ChatGPT. Other agents ignore this file.
+interface:
+  display_name: "Premium web motion"
+  short_description: "Websites that look and feel expensive, from calm 2D pages to interactive 3D rooms"
+  default_prompt: "Use $premium-web-motion to help me make a premium website. Start by finding out what I already have."
