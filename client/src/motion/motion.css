@@ -134,7 +134,7 @@ html.motion [data-header].is-away:not(:focus-within) { transform: translateY(-11
     content: attr(data-label) / "";
     position: absolute;
     inset: 0;
-    color: var(--m-btn-ink, currentColor);
+    color: var(--m-btn-ink, var(--ink-manifest, #0d1b2a));
     transition: transform 320ms var(--m-out);
   }
   .m-btn__label::after { transform: translateY(108%) }
