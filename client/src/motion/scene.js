@@ -121,8 +121,16 @@ export async function createStage({
 
   function measure() {
     if (!track) return;
-    const r = track.getBoundingClientRect(), len = r.height - innerHeight;
+    const vh = (window.visualViewport && window.visualViewport.height) || innerHeight;
+    const r = track.getBoundingClientRect(), len = r.height - vh;
     s.target = len > 0 ? THREE.MathUtils.clamp(-r.top / len, 0, 1) : 0;
+  }
+
+  function isNearViewport() {
+    const el = track || canvas;
+    const r = el.getBoundingClientRect();
+    const vh = (window.visualViewport && window.visualViewport.height) || innerHeight;
+    return r.bottom > -vh * 0.25 && r.top < vh * 1.25;
   }
 
   const ray = new THREE.Raycaster(), m = new THREE.Vector2();
@@ -146,7 +154,7 @@ export async function createStage({
   const stage = {
     THREE, scene, camera, renderer, state: s, wake,
     anchor(el, at) { anchors.push({ el, at: typeof at === 'function' ? at : (o) => at.getWorldPosition(o) }); wake(); },
-    pick(object, h) { picks.push({ object, ...h }); zone.style.touchAction = 'pan-y pinch-zoom'; },
+    pick(object, h) { picks.push({ object, ...h }); canvas.style.touchAction = 'pan-y pinch-zoom'; },
     onPointer(fn) { near3d.push(fn); },
     snapshot(w = 1200) {
       draw();
@@ -182,34 +190,39 @@ export async function createStage({
   const taken = (e) => e.target.closest && e.target.closest('a, button, input, select, textarea, label, summary, [role=button]');
   let held = null, hot = null, moved = 0, x0 = 0, y0 = 0;
   const look = (h, down) => {
-    zone.style.cursor = !h ? '' : h.free ? (down ? 'grabbing' : 'grab') : h.cursor || (h.drag ? 'ew-resize' : 'pointer');
+    canvas.style.cursor = !h ? '' : h.free ? (down ? 'grabbing' : 'grab') : h.cursor || (h.drag ? 'ew-resize' : 'pointer');
     if (h && h.label && !down) zone.dataset.cursor = h.label;
     else delete zone.dataset.cursor;
   };
 
-  on(zone, 'touchstart', (e) => {
+  on(canvas, 'touchstart', (e) => {
     if (e.touches.length === 1 && !taken(e)) {
       const h = hitAt(e.touches[0]);
       if (h && h.free) e.preventDefault();
     }
   }, { passive: false });
-  on(zone, 'pointerdown', (e) => {
+  on(canvas, 'pointerdown', (e) => {
     if (e.button !== 0 || !e.isPrimary || taken(e)) return;
     held = hitAt(e);
     moved = 0;
     x0 = e.clientX;
     y0 = e.clientY;
     if (!held) return;
-    if (held.free || (held.drag && e.pointerType !== 'touch')) zone.setPointerCapture(e.pointerId);
+    if (held.free || (held.drag && e.pointerType !== 'touch')) canvas.setPointerCapture(e.pointerId);
     if (held.free) { held.down(held.point.clone()); look(held, true); wake(400); }
   });
-  on(zone, 'mousedown', (e) => { if (held) e.preventDefault(); });
+  on(canvas, 'mousedown', (e) => { if (held) e.preventDefault(); });
   const letGo = () => { if (held && held.free) { held.up(); look(null); hot = null; wake(900); } held = null; };
-  on(zone, 'pointermove', (e) => {
+  on(canvas, 'pointermove', (e) => {
     if (held) {
       const dx = e.clientX - x0, dy = e.clientY - y0;
       x0 = e.clientX;
       y0 = e.clientY;
+      // On touch devices, let vertical gestures scroll the page cleanly without orbiting.
+      if (e.pointerType === 'touch' && Math.abs(dy) >= Math.abs(dx)) {
+        held = null;
+        return;
+      }
       moved += Math.abs(dx) + Math.abs(dy);
       if (held.free) { held.move(aimAt(e)); wake(400); }
       else if (held.drag && moved > 5) { held.drag(dx, dy); wake(400); }
@@ -225,28 +238,40 @@ export async function createStage({
       wake(500);
     }
   });
-  on(zone, 'pointerup', () => { if (held && moved <= 5 && held.click) { held.click(); wake(900); } letGo(); });
-  on(zone, 'pointerleave', () => { if (hot && !held) { hot.hover && hot.hover(false); hot = null; look(null); wake(500); } });
-  on(zone, 'pointercancel', letGo);
+  on(canvas, 'pointerup', () => { if (held && moved <= 5 && held.click) { held.click(); wake(900); } letGo(); });
+  on(canvas, 'pointerleave', () => { if (hot && !held) { hot.hover && hot.hover(false); hot = null; look(null); wake(500); } });
+  on(canvas, 'pointercancel', letGo);
   on(window, 'pointermove', (e) => {
     if (!fine.matches || calm.matches) return;
     if (visible && !held && near3d.length) { aimAt(e); near3d.forEach((f) => f(ray, e)); }
     s.aim.set((e.clientX / innerWidth) * 2 - 1, -((e.clientY / innerHeight) * 2 - 1));
     if (visible) wake();
   }, { passive: true });
-  on(window, 'scroll', () => visible && wake(), { passive: true });
-  on(window, 'touchmove', () => visible && wake(), { passive: true });
-  on(window, 'touchend', () => visible && wake(450), { passive: true });
+  const wakeOnScroll = () => {
+    visible = isNearViewport();
+    if (visible) {
+      measure();
+      wake(260);
+    }
+  };
+  on(window, 'scroll', wakeOnScroll, { passive: true });
+  on(document, 'scroll', wakeOnScroll, { passive: true, capture: true });
+  on(window, 'touchmove', wakeOnScroll, { passive: true });
+  on(window, 'touchend', () => wakeOnScroll(), { passive: true });
+  if (window.visualViewport) {
+    on(window.visualViewport, 'resize', () => { size(); wakeOnScroll(); }, { passive: true });
+    on(window.visualViewport, 'scroll', wakeOnScroll, { passive: true });
+  }
   on(document, 'visibilitychange', () => { last = 0; wake(); });
   on(canvas, 'webglcontextlost', (e) => { e.preventDefault(); root.classList.add('no-3d'); });
   on(canvas, 'webglcontextrestored', () => { root.classList.remove('no-3d'); restored.forEach((f) => f()); size(); });
   const io = new IntersectionObserver((list) => {
     const e = list[list.length - 1];
-    visible = e.isIntersecting;
+    visible = e.isIntersecting || isNearViewport();
     last = 0;
-    if (visible) wake();
-  }, { rootMargin: '10%' });
-  io.observe(canvas);
+    if (visible) { measure(); wake(260); }
+  }, { rootMargin: '25%' });
+  io.observe(track || canvas);
   off.push(() => io.disconnect());
   const ro = new ResizeObserver(size);
   ro.observe(canvas);

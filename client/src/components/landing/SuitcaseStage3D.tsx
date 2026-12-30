@@ -8,6 +8,7 @@ export type StoryMode = "auto" | 0 | 1 | 2 | 3;
 interface SuitcaseStage3DProps {
   trackRef: React.RefObject<HTMLElement>;
   storyMode: StoryMode;
+  progressBarRef?: React.RefObject<HTMLDivElement>;
   onChapterChange?: (chapter: number) => void;
 }
 
@@ -439,11 +440,17 @@ function createSuitcase(
   return { group, bandMat, tagPivot, shadow };
 }
 
-export function SuitcaseStage3D({ trackRef, storyMode, onChapterChange }: SuitcaseStage3DProps) {
+export function SuitcaseStage3D({
+  trackRef,
+  storyMode,
+  progressBarRef,
+  onChapterChange,
+}: SuitcaseStage3DProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<StageHandle | null>(null);
   const storyModeRef = useRef<StoryMode>(storyMode);
   const chapterCbRef = useRef(onChapterChange);
+  const progressRef = useRef(progressBarRef);
   const { theme } = useTheme();
   const themeRef = useRef(theme);
   const applyThemeRef = useRef<((dark: boolean) => void) | null>(null);
@@ -451,6 +458,10 @@ export function SuitcaseStage3D({ trackRef, storyMode, onChapterChange }: Suitca
   useEffect(() => {
     chapterCbRef.current = onChapterChange;
   }, [onChapterChange]);
+
+  useEffect(() => {
+    progressRef.current = progressBarRef;
+  }, [progressBarRef]);
 
   useEffect(() => {
     storyModeRef.current = storyMode;
@@ -787,8 +798,14 @@ export function SuitcaseStage3D({ trackRef, storyMode, onChapterChange }: Suitca
                   ? 0.62
                   : 0.96;
 
-              animP += (targetP - animP) * (1 - Math.exp(-6.5 * state.dt));
+              animP += (targetP - animP) * (1 - Math.exp(-9.0 * state.dt));
               const p = clamp01(animP);
+
+              // Direct 60fps progress bar update without React re-renders
+              const barEl = progressRef.current?.current;
+              if (barEl) {
+                barEl.style.transform = `scaleX(${p.toFixed(4)})`;
+              }
 
               // Notify UI of active chapter when dragging tabs or scrolling
               const chapter = Math.min(3, Math.floor(p * 4));

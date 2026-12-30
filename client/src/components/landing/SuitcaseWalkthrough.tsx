@@ -43,14 +43,33 @@ const CHAPTERS = [
 
 export function SuitcaseWalkthrough() {
   const trackRef = useRef<HTMLElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
   const [storyMode, setStoryMode] = useState<StoryMode>("auto");
   const [activeChapter, setActiveChapter] = useState(0);
 
   const handleSelectMode = (mode: StoryMode) => {
-    setStoryMode(mode);
-    if (typeof mode === "number") {
-      setActiveChapter(mode);
+    if (mode === "auto") {
+      setStoryMode("auto");
+      return;
     }
+
+    const track = trackRef.current;
+    const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+    const scrollable = track ? track.offsetHeight - vh : 0;
+
+    // If pinned scrolling is active, smoothly scroll to the chosen chapter so native scroll stays in sync.
+    if (track && scrollable > 60) {
+      const targetFractions = [0.06, 0.37, 0.62, 0.96];
+      const top = track.getBoundingClientRect().top + window.scrollY + scrollable * targetFractions[mode];
+      setStoryMode("auto");
+      setActiveChapter(mode);
+      window.scrollTo({ top, behavior: "smooth" });
+      return;
+    }
+
+    // Fallback when unpinned (e.g. reduced motion)
+    setStoryMode(mode);
+    setActiveChapter(mode);
   };
 
   return (
@@ -73,6 +92,7 @@ export function SuitcaseWalkthrough() {
                 <SuitcaseStage3D
                   trackRef={trackRef}
                   storyMode={storyMode}
+                  progressBarRef={progressBarRef}
                   onChapterChange={(ch) => {
                     if (storyMode === "auto") setActiveChapter(ch);
                   }}
@@ -94,6 +114,18 @@ export function SuitcaseWalkthrough() {
                 <div className="absolute bottom-3.5 left-4 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8] pointer-events-none">
                   <RotateCw className="w-3 h-3" />
                   Drag to orbit · Click to wave
+                </div>
+
+                {/* 60fps hairline scroll progress indicator */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-[2px] bg-[#1e3a5f]/10 dark:bg-white/10 pointer-events-none"
+                >
+                  <div
+                    ref={progressBarRef}
+                    className="h-full w-full bg-[#0ea5e9] origin-left"
+                    style={{ transform: "scaleX(0)" }}
+                  />
                 </div>
               </div>
 

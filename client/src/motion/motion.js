@@ -24,6 +24,7 @@
     if (!gsap || !ScrollTrigger) { html.classList.remove('motion'); return; }
     if (html.dataset.motionLate !== undefined) { late = true; delete html.dataset.motionLate; }
     gsap.registerPlugin(...[ScrollTrigger, SplitText].filter(Boolean));
+    if (ScrollTrigger.config) ScrollTrigger.config({ ignoreMobileResize: true });
     destroy();
     themes(ScrollTrigger);
     mm = gsap.matchMedia();
