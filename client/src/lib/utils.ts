@@ -64,6 +64,40 @@ export function getInitials(name: string): string {
 }
 
 /**
+ * Extracts a 3-letter IATA code from an airport label like "Mumbai (BOM) - ..."
+ * or falls back to a clean uppercase 3-char abbreviation for plain city names.
+ */
+export function extractAirportCode(value: string): string {
+  if (!value) return "---";
+  const match = value.match(/\(([A-Z]{3})\)/);
+  if (match) return match[1];
+  const known: Record<string, string> = {
+    mumbai: "BOM",
+    delhi: "DEL",
+    bangalore: "BLR",
+    bengaluru: "BLR",
+    hyderabad: "HYD",
+    chennai: "MAA",
+    kolkata: "CCU",
+    pune: "PNQ",
+    ahmedabad: "AMD",
+    kochi: "COK",
+    goa: "GOI",
+  };
+  const key = value.trim().toLowerCase();
+  if (known[key]) return known[key];
+  return value.trim().slice(0, 3).toUpperCase();
+}
+
+/**
+ * Returns the short city name from a full airport label.
+ */
+export function extractCityName(value: string): string {
+  if (!value) return "";
+  return value.split("(")[0].split("-")[0].trim();
+}
+
+/**
  * Formats an airline flight number with a hyphen after the 2-char airline code
  * when digits are present (e.g. "6e345" or "6E 345" -> "6E-345", "AI101" -> "AI-101").
  */

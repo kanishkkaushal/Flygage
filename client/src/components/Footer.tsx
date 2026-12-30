@@ -1,47 +1,67 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Plane, Shield } from "lucide-react";
+import { Shield } from "lucide-react";
+import { Logo } from "./brand/Logo";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#1e3a5f] dark:bg-slate-900 border-t border-slate-200/10 dark:border-slate-800 text-white mt-auto transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <div className="flex items-center gap-2 mb-3">
-              <div className="w-8 h-8 bg-white/10 dark:bg-sky-500/20 rounded-lg flex items-center justify-center">
-                <Plane className="w-4 h-4 text-white dark:text-sky-400 transform -rotate-45" />
-              </div>
-              <span className="font-bold text-lg">Flygage</span>
-            </div>
-            <p className="text-slate-300 text-sm leading-relaxed">
-              Your unused baggage. Someone else's savings.
+    <footer className="bg-[#0f2239] dark:bg-[#050b14] text-[#edf2f7] border-t border-white/10 mt-auto">
+      <div className="max-w-7xl mx-auto section-gutter py-14">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+          <div className="md:col-span-5">
+            <Logo variant="inverted" />
+            <p className="text-slate-300 text-sm leading-relaxed mt-4 max-w-[34ch]">
+              Unused checked baggage matched cleanly on the same flight. Built as a concept
+              validation MVP.
             </p>
-            <div className="mt-3 flex items-center gap-1.5 text-amber-300 text-xs">
+            <div className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-amber-300">
               <Shield className="w-3.5 h-3.5" />
-              <span>MVP — Simulated transactions only</span>
+              Simulated transactions only
             </div>
           </div>
 
-          <div>
-            <h3 className="font-semibold text-sm uppercase tracking-wider text-slate-300 mb-3">Platform</h3>
-            <ul className="space-y-2 text-sm text-slate-400">
-              <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
-              <li><Link to="/register" className="hover:text-white transition-colors">Get Started</Link></li>
-              <li><Link to="/safety" className="hover:text-white transition-colors">Safety & Terms</Link></li>
+          <div className="md:col-span-3">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.1em] text-slate-400 mb-4">
+              Navigation
+            </h3>
+            <ul className="space-y-2.5 text-sm text-slate-300">
+              <li>
+                <Link to="/" className="m-link m-link--quiet hover:text-white">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link to="/register" className="m-link m-link--quiet hover:text-white">
+                  Create account
+                </Link>
+              </li>
+              <li>
+                <Link to="/login" className="m-link m-link--quiet hover:text-white">
+                  Demo sign in
+                </Link>
+              </li>
+              <li>
+                <Link to="/safety" className="m-link m-link--quiet hover:text-white">
+                  Safety &amp; terms
+                </Link>
+              </li>
             </ul>
           </div>
 
-          <div>
-            <h3 className="font-semibold text-sm uppercase tracking-wider text-slate-300 mb-3">Disclaimer & T&C</h3>
+          <div className="md:col-span-4">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.1em] text-slate-400 mb-4">
+              Disclaimer
+            </h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Flygage is strictly a P2P matching platform. The platform is not responsible for any wrongdoing or luggage contents — use entirely at your own risk. Luggage exchange should only take place after airport security entry and before check-in.
+              Flygage is strictly a peer-to-peer matching concept. Unused baggage allowances are
+              not legally transferable without airline approval. Never carry unidentified
+              third-party luggage. Use entirely at your own risk.
             </p>
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-white/10 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© 2024 Flygage. All rights reserved. MVP Prototype.</p>
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-slate-400">
+          <p>© {new Date().getFullYear()} Flygage · MVP Prototype</p>
           <Link to="/safety" className="hover:text-white transition-colors">
             Terms · Privacy · Safety
           </Link>

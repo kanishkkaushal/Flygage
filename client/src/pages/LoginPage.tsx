@@ -1,8 +1,16 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Plane, Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, ArrowRight } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
 import { useToast } from "../contexts/ToastContext";
+import { Logo } from "../components/brand/Logo";
+import { Field, Input, MotionButton, RoleBadge } from "../components/ui";
+
+const DEMO_ACCOUNTS: { role: "lite" | "heavy" | "admin"; label: string; email: string; pass: string }[] = [
+  { role: "lite", label: "Arjun Sharma", email: "arjun@demo.com", pass: "demo1234" },
+  { role: "heavy", label: "Deepa Krishnan", email: "deepa@demo.com", pass: "demo1234" },
+  { role: "admin", label: "Platform Admin", email: "admin@liteheavy.com", pass: "admin1234" },
+];
 
 export default function LoginPage() {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -19,8 +27,8 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await login(form.email, form.password);
-      toast({ title: "Welcome back!", variant: "success" });
-      navigate("/");
+      toast({ title: "Welcome back", variant: "success" });
+      navigate("/dashboard");
     } catch (err: any) {
       toast({ title: "Sign in failed", description: err.message, variant: "destructive" });
     } finally {
@@ -28,93 +36,100 @@ export default function LoginPage() {
     }
   };
 
-  const fillDemo = (email: string, password: string) => setForm({ email, password });
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-950 dark:to-slate-900 flex items-center justify-center p-4 transition-colors">
-      <div className="w-full max-w-md">
-        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-8">
-          <Link to="/" className="flex items-center gap-2 justify-center mb-8">
-            <div className="w-8 h-8 bg-[#1e3a5f] dark:bg-sky-500 rounded-lg flex items-center justify-center">
-              <Plane className="w-4 h-4 text-white transform -rotate-45" />
-            </div>
-            <span className="font-bold text-[#1e3a5f] dark:text-white text-xl">Flygage</span>
-          </Link>
-
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white text-center mb-1">Welcome back</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 text-center mb-8">Sign in to your account</p>
-
-          {/* Demo credentials */}
-          <div className="bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/50 rounded-xl p-4 mb-6">
-            <p className="text-xs font-semibold text-blue-700 dark:text-blue-300 mb-2">🎯 Quick Demo Access</p>
-            <div className="space-y-1.5">
-              {[
-                { label: "LITE User", email: "arjun@demo.com", pass: "demo1234" },
-                { label: "HEAVY User", email: "deepa@demo.com", pass: "demo1234" },
-                { label: "Admin", email: "admin@liteheavy.com", pass: "admin1234" },
-              ].map(({ label, email, pass }) => (
-                <button
-                  key={email}
-                  type="button"
-                  onClick={() => fillDemo(email, pass)}
-                  className="w-full text-left text-xs text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg px-2 py-1.5 transition-colors flex justify-between items-center"
-                >
-                  <span className="font-medium">{label}</span>
-                  <span className="text-blue-500 dark:text-blue-400">{email}</span>
-                </button>
-              ))}
-            </div>
+    <div className="min-h-[calc(100svh-4rem)] flex items-center justify-center px-4 py-12 bg-[#f4f6f9] dark:bg-[#08111d]">
+      <div className="w-full max-w-[440px]">
+        <div className="bg-white dark:bg-[#0e1b2c] border border-[#d8e0ea] dark:border-[#1e3046] rounded-md overflow-hidden">
+          <div className="px-7 pt-8 pb-6 border-b border-[#e6ecf2] dark:border-[#17283d]">
+            <Link to="/" className="inline-flex mb-6">
+              <Logo />
+            </Link>
+            <h1 className="font-display text-2xl font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+              Sign in to Flygage
+            </h1>
+            <p className="text-sm text-[#4d6075] dark:text-[#8da2b8] mt-1">
+              Access your listings, requests, or the demo sandbox.
+            </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
-              <input
-                type="email"
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                placeholder="you@example.com"
-                className="w-full px-4 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/30 dark:focus:ring-sky-500/30"
-              />
+          <div className="p-7 space-y-6">
+            {/* Quick demo credentials */}
+            <div className="border border-[#d8e0ea] dark:border-[#1e3046] rounded-md overflow-hidden bg-[#f9fafc] dark:bg-[#08111d]">
+              <div className="px-3.5 py-2 border-b border-[#e6ecf2] dark:border-[#17283d] font-mono text-[10px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8]">
+                Quick Demo Fill
+              </div>
+              <div className="divide-y divide-[#e6ecf2] dark:divide-[#17283d]">
+                {DEMO_ACCOUNTS.map((acct) => (
+                  <button
+                    key={acct.email}
+                    type="button"
+                    onClick={() => setForm({ email: acct.email, password: acct.pass })}
+                    className="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-[#eef3f8] dark:hover:bg-white/5 transition-colors"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <RoleBadge role={acct.role} />
+                      <span className="text-xs font-medium text-[#0d1b2a] dark:text-[#edf2f7] truncate">
+                        {acct.label}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[11px] text-[#4d6075] dark:text-[#8da2b8] shrink-0">
+                      {acct.email}
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div>
-              <div className="flex justify-between items-center mb-1">
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">Password</label>
-              </div>
-              <div className="relative">
-                <input
-                  type={showPass ? "text" : "password"}
-                  value={form.password}
-                  onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  placeholder="Your password"
-                  className="w-full px-4 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/30 dark:focus:ring-sky-500/30 pr-10"
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <Field label="Email address">
+                <Input
+                  type="email"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  placeholder="you@example.com"
+                  autoComplete="email"
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPass(!showPass)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-                >
-                  {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
-            </div>
+              </Field>
 
-            <button
-              type="submit"
-              disabled={loading || !form.email || !form.password}
-              className="w-full py-3 px-4 bg-[#1e3a5f] hover:bg-[#1a3356] dark:bg-sky-600 dark:hover:bg-sky-500 text-white font-semibold rounded-xl transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-            >
-              {loading ? "Signing in..." : "Sign In"}
-            </button>
-          </form>
+              <Field label="Password">
+                <div className="relative">
+                  <Input
+                    type={showPass ? "text" : "password"}
+                    value={form.password}
+                    onChange={(e) => setForm({ ...form, password: e.target.value })}
+                    placeholder="Enter password"
+                    autoComplete="current-password"
+                    className="pr-10"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPass(!showPass)}
+                    aria-label={showPass ? "Hide password" : "Show password"}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7c8ea3] hover:text-[#0d1b2a] dark:hover:text-white transition-colors"
+                  >
+                    {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </Field>
 
-          <p className="text-center text-sm text-slate-600 dark:text-slate-400 mt-6">
-            Don't have an account?{" "}
-            <Link to="/register" className="font-semibold text-[#1e3a5f] dark:text-sky-400 hover:underline">
-              Create one
-            </Link>
-          </p>
+              <MotionButton
+                type="submit"
+                variant="primary"
+                size="md"
+                className="w-full mt-2"
+                disabled={loading || !form.email || !form.password}
+                label={loading ? "Signing in..." : "Sign in"}
+                iconRight={!loading ? <ArrowRight className="w-4 h-4" /> : undefined}
+              />
+            </form>
+
+            <p className="text-center text-sm text-[#4d6075] dark:text-[#8da2b8]">
+              New here?{" "}
+              <Link to="/register" className="m-link m-link--quiet font-medium text-[#1e3a5f] dark:text-[#38bdf8]">
+                Create an account
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </div>

@@ -2,9 +2,7 @@
 export default {
   darkMode: ["class"],
   content: [
-    "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
+    "./index.html",
     "./src/**/*.{ts,tsx}",
   ],
   theme: {
@@ -16,6 +14,11 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        display: ['"Space Grotesk"', "system-ui", "-apple-system", "sans-serif"],
+        sans: ['"Inter"', "system-ui", "-apple-system", "sans-serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -51,16 +54,16 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         navy: {
-          50: "#f0f4ff",
-          100: "#dbe4ff",
-          200: "#bac8ff",
-          300: "#91a7ff",
-          400: "#748ffc",
+          50: "#eef3f8",
+          100: "#d6e2ee",
+          200: "#adc5dd",
+          300: "#7ea1c4",
+          400: "#4c749e",
           500: "#1e3a5f",
-          600: "#1a3356",
-          700: "#152b4a",
-          800: "#0f1f35",
-          900: "#0a1525",
+          600: "#18304f",
+          700: "#12243d",
+          800: "#0d1a2c",
+          900: "#08111d",
         },
         sky: {
           50: "#f0f9ff",
@@ -74,6 +77,8 @@ export default {
           800: "#075985",
           900: "#0c4a6e",
         },
+        stock: "#f4f6f9",
+        apron: "#08111d",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -81,23 +86,13 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
         "fade-in": {
-          from: { opacity: "0", transform: "translateY(10px)" },
+          from: { opacity: "0", transform: "translateY(8px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
       },
       animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-        "fade-in": "fade-in 0.3s ease-out",
+        "fade-in": "fade-in 240ms cubic-bezier(.16, 1, .3, 1)",
       },
     },
   },

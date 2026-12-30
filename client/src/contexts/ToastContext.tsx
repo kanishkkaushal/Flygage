@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useCallback } from "react";
+import { X } from "lucide-react";
 
 interface Toast {
   id: string;
@@ -18,13 +19,16 @@ const ToastContext = createContext<ToastContextType | null>(null);
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
 
-  const toast = useCallback(({ title, description, variant = "default" }: Omit<Toast, "id">) => {
-    const id = Math.random().toString(36).slice(2);
-    setToasts((prev) => [...prev, { id, title, description, variant }]);
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 4000);
-  }, []);
+  const toast = useCallback(
+    ({ title, description, variant = "default" }: Omit<Toast, "id">) => {
+      const id = Math.random().toString(36).slice(2);
+      setToasts((prev) => [...prev, { id, title, description, variant }]);
+      setTimeout(() => {
+        setToasts((prev) => prev.filter((t) => t.id !== id));
+      }, 4000);
+    },
+    []
+  );
 
   const dismiss = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -38,30 +42,53 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-function ToastContainer({ toasts, dismiss }: { toasts: Toast[]; dismiss: (id: string) => void }) {
+function ToastContainer({
+  toasts,
+  dismiss,
+}: {
+  toasts: Toast[];
+  dismiss: (id: string) => void;
+}) {
   if (!toasts.length) return null;
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+    <div
+      aria-live="polite"
+      className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"
+    >
       {toasts.map((t) => (
         <div
           key={t.id}
-          className={`pointer-events-auto animate-fade-in flex items-start gap-3 rounded-xl p-4 shadow-lg border text-sm ${
+          className={`pointer-events-auto animate-fade-in flex items-start gap-3 rounded-md p-4 shadow-lg border text-sm ${
             t.variant === "destructive"
-              ? "bg-red-50 border-red-200 text-red-900"
+              ? "bg-white dark:bg-[#0e1b2c] border-red-400/70 text-[#0d1b2a] dark:text-[#edf2f7]"
               : t.variant === "success"
-              ? "bg-green-50 border-green-200 text-green-900"
-              : "bg-white border-slate-200 text-slate-900"
+              ? "bg-white dark:bg-[#0e1b2c] border-emerald-500/70 text-[#0d1b2a] dark:text-[#edf2f7]"
+              : "bg-white dark:bg-[#0e1b2c] border-[#d8e0ea] dark:border-[#1e3046] text-[#0d1b2a] dark:text-[#edf2f7]"
           }`}
         >
+          <span
+            className={`w-1.5 h-1.5 rounded-full shrink-0 mt-2 ${
+              t.variant === "destructive"
+                ? "bg-red-600"
+                : t.variant === "success"
+                ? "bg-emerald-600 dark:bg-emerald-400"
+                : "bg-[#0ea5e9]"
+            }`}
+          />
           <div className="flex-1 min-w-0">
-            <p className="font-semibold leading-tight">{t.title}</p>
-            {t.description && <p className="mt-0.5 text-xs opacity-80">{t.description}</p>}
+            <p className="font-medium leading-tight">{t.title}</p>
+            {t.description && (
+              <p className="mt-1 text-xs text-[#4d6075] dark:text-[#8da2b8]">
+                {t.description}
+              </p>
+            )}
           </div>
           <button
             onClick={() => dismiss(t.id)}
-            className="shrink-0 opacity-50 hover:opacity-100 transition-opacity text-lg leading-none"
+            aria-label="Dismiss notification"
+            className="shrink-0 text-[#7c8ea3] hover:text-[#0d1b2a] dark:hover:text-white transition-colors"
           >
-            ×
+            <X className="w-4 h-4" />
           </button>
         </div>
       ))}

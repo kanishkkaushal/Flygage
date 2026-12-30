@@ -1,57 +1,22 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { Search, Filter } from "lucide-react";
 import { useToast } from "../../contexts/ToastContext";
 import { api } from "../../lib/api";
 import { SearchResult } from "../../types";
 import { INDIAN_AIRLINES, formatFlightNumber } from "../../lib/utils";
-import { ListingCard, SimulationNotice, EmptyState } from "../../components/ui";
+import {
+  ListingCard,
+  SimulationNotice,
+  Field,
+  Input,
+  Select,
+  MotionButton,
+} from "../../components/ui";
 import { AirportSelect } from "../../components/AirportSelect";
 import SendRequestModal from "./SendRequestModal";
 
-interface FieldProps {
-  label: string;
-  error?: string;
-  children: React.ReactNode;
-}
-
-function Field({ label, error, children }: FieldProps) {
-  return (
-    <div>
-      <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">{label}</label>
-      {children}
-      {error && <p className="text-xs text-red-500 dark:text-red-400 mt-1">{error}</p>}
-    </div>
-  );
-}
-
-function Input({ error, className, ...props }: React.InputHTMLAttributes<HTMLInputElement> & { error?: string }) {
-  return (
-    <input
-      {...props}
-      className={`w-full px-3 py-2.5 bg-white dark:bg-slate-800 border rounded-lg text-base sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/30 dark:focus:ring-sky-500/30 ${
-        error ? "border-red-400 bg-red-50 dark:bg-red-950/30" : "border-slate-300 dark:border-slate-700"
-      } ${className || ""}`}
-    />
-  );
-}
-
-function Select({ error, children, className, ...props }: React.SelectHTMLAttributes<HTMLSelectElement> & { error?: string }) {
-  return (
-    <select
-      {...props}
-      className={`w-full px-3 py-2.5 bg-white dark:bg-slate-800 border rounded-lg text-base sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/30 dark:focus:ring-sky-500/30 ${
-        error ? "border-red-400 bg-red-50 dark:bg-red-950/30" : "border-slate-300 dark:border-slate-700"
-      } ${className || ""}`}
-    >
-      {children}
-    </select>
-  );
-}
-
 export default function SearchPage() {
   const { toast } = useToast();
-  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<SearchResult | null>(null);
   const [selectedListing, setSelectedListing] = useState<any>(null);
@@ -76,14 +41,19 @@ export default function SearchPage() {
     if (!form.origin) e.origin = "Required";
     if (!form.destination) e.destination = "Required";
     if (!form.departureDate) e.departureDate = "Required";
-    if (!form.requestedCapacityKg || parseFloat(form.requestedCapacityKg) < 0.5) e.requestedCapacityKg = "Min 0.5 kg";
+    if (!form.requestedCapacityKg || parseFloat(form.requestedCapacityKg) < 0.5) {
+      e.requestedCapacityKg = "Min 0.5 kg";
+    }
     return e;
   };
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
     const errs = validate();
-    if (Object.keys(errs).length) { setErrors(errs); return; }
+    if (Object.keys(errs).length) {
+      setErrors(errs);
+      return;
+    }
     setErrors({});
     setLoading(true);
     try {
@@ -101,9 +71,12 @@ export default function SearchPage() {
       const result = await api.post<SearchResult>("/search", payload);
       setResults(result);
       if (result.totalFound === 0) {
-        toast({ title: "No matches found", description: "No LITE users have listed capacity for this flight yet." });
+        toast({ title: "No matches found", description: "No LITE listings match this flight yet." });
       } else {
-        toast({ title: `Found ${result.totalFound} listing${result.totalFound > 1 ? "s" : ""}`, variant: "success" });
+        toast({
+          title: `Found ${result.totalFound} listing${result.totalFound > 1 ? "s" : ""}`,
+          variant: "success",
+        });
       }
     } catch (err: any) {
       toast({ title: "Search failed", description: err.message, variant: "destructive" });
@@ -113,26 +86,36 @@ export default function SearchPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 transition-colors">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <Search className="w-6 h-6 text-[#1e3a5f] dark:text-sky-400" />
-          Find Extra Baggage Capacity
+    <div className="max-w-7xl mx-auto section-gutter py-10 space-y-6">
+      <div className="pb-6 border-b border-[#d8e0ea] dark:border-[#1e3046]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#4d6075] dark:text-[#8da2b8] mb-2">
+          Flight Match Engine
+        </p>
+        <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+          Find extra baggage capacity
         </h1>
-        <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">
-          Search for LITE passengers on your exact flight who have unused baggage space.
+        <p className="text-sm text-[#4d6075] dark:text-[#8da2b8] mt-1">
+          Search for LITE passengers listing spare allowance on your exact flight.
         </p>
       </div>
 
       <SimulationNotice />
 
-      {/* Search form */}
-      <form onSubmit={handleSearch} className="mt-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+      <form
+        onSubmit={handleSearch}
+        className="bg-white dark:bg-[#0e1b2c] rounded-md border border-[#d8e0ea] dark:border-[#1e3046] p-6"
+      >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <Field label="Airline *" error={errors.airline}>
-            <Select value={form.airline} onChange={(e) => setForm({ ...form, airline: e.target.value })} error={errors.airline}>
+            <Select
+              value={form.airline}
+              onChange={(e) => setForm({ ...form, airline: e.target.value })}
+              error={errors.airline}
+            >
               <option value="">Select airline</option>
-              {INDIAN_AIRLINES.map((a) => <option key={a} value={a}>{a}</option>)}
+              {INDIAN_AIRLINES.map((a) => (
+                <option key={a} value={a}>{a}</option>
+              ))}
             </Select>
           </Field>
           <Field label="Flight Number *" error={errors.flightNumber}>
@@ -140,24 +123,25 @@ export default function SearchPage() {
               value={form.flightNumber}
               onChange={(e) => setForm({ ...form, flightNumber: formatFlightNumber(e.target.value) })}
               placeholder="e.g. 6E-345"
+              className="font-mono"
               error={errors.flightNumber}
             />
           </Field>
-          <Field label="Departure Airport / City *" error={errors.origin}>
+          <Field label="Departure Airport *" error={errors.origin}>
             <AirportSelect
               value={form.origin}
               onChange={(val) => setForm({ ...form, origin: val })}
               excludeValue={form.destination}
-              placeholder="Select departure city or airport"
+              placeholder="Select departure city or code"
               error={errors.origin}
             />
           </Field>
-          <Field label="Destination Airport / City *" error={errors.destination}>
+          <Field label="Destination Airport *" error={errors.destination}>
             <AirportSelect
               value={form.destination}
               onChange={(val) => setForm({ ...form, destination: val })}
               excludeValue={form.origin}
-              placeholder="Select destination city or airport"
+              placeholder="Select destination city or code"
               error={errors.destination}
             />
           </Field>
@@ -170,95 +154,90 @@ export default function SearchPage() {
               error={errors.departureDate}
             />
           </Field>
-          <Field label="Baggage Needed (kg) *" error={errors.requestedCapacityKg}>
+          <Field label="Capacity Needed (kg) *" error={errors.requestedCapacityKg}>
             <Input
               type="number"
-              min="0.5" max="50" step="0.5"
+              min="0.5"
+              max="50"
+              step="0.5"
               value={form.requestedCapacityKg}
               onChange={(e) => setForm({ ...form, requestedCapacityKg: e.target.value })}
               placeholder="e.g. 10"
+              className="tabular"
               error={errors.requestedCapacityKg}
             />
           </Field>
         </div>
 
-        {/* Filters */}
-        <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1 mb-3">
-            <Filter className="w-3.5 h-3.5" /> Optional Filters
+        <div className="mt-6 pt-5 border-t border-[#e6ecf2] dark:border-[#17283d]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8] flex items-center gap-1.5 mb-3">
+            <Filter className="w-3.5 h-3.5" />
+            Optional budget filters
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Field label="Max Price per kg (₹)">
-              <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">₹</span>
-                <Input
-                  type="number"
-                  min="0"
-                  value={form.maxPricePerKg}
-                  onChange={(e) => setForm({ ...form, maxPricePerKg: e.target.value })}
-                  placeholder="No limit"
-                  className="pl-7"
-                />
-              </div>
+            <Field label="Max Price per kg (INR)">
+              <Input
+                type="number"
+                min="0"
+                value={form.maxPricePerKg}
+                onChange={(e) => setForm({ ...form, maxPricePerKg: e.target.value })}
+                placeholder="No limit"
+                className="tabular"
+              />
             </Field>
-            <Field label="Maximum Total Budget (₹)">
-              <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">₹</span>
-                <Input
-                  type="number"
-                  min="0"
-                  value={form.maximumBudget}
-                  onChange={(e) => setForm({ ...form, maximumBudget: e.target.value })}
-                  placeholder="No limit"
-                  className="pl-7"
-                />
-              </div>
+            <Field label="Maximum Total Budget (INR)">
+              <Input
+                type="number"
+                min="0"
+                value={form.maximumBudget}
+                onChange={(e) => setForm({ ...form, maximumBudget: e.target.value })}
+                placeholder="No limit"
+                className="tabular"
+              />
             </Field>
           </div>
         </div>
 
-        <div className="mt-5">
-          <button
+        <div className="mt-6">
+          <MotionButton
             type="submit"
             disabled={loading}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#1e3a5f] dark:bg-sky-600 text-white font-semibold px-8 py-3 rounded-xl hover:bg-[#1a3356] dark:hover:bg-sky-500 transition-colors disabled:opacity-60 shadow-sm"
-          >
-            {loading ? (
-              <><span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Searching...</>
-            ) : (
-              <><Search className="w-4 h-4" /> Search Listings</>
-            )}
-          </button>
+            variant="primary"
+            size="md"
+            iconLeft={<Search className="w-4 h-4" />}
+            label={loading ? "Searching..." : "Search listings"}
+          />
         </div>
       </form>
 
-      {/* Results */}
       {results && (
-        <div className="mt-8">
+        <div className="pt-2">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+            <h2 className="font-display text-lg font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
               {results.totalFound > 0
-                ? `${results.totalFound} LITE listing${results.totalFound > 1 ? "s" : ""} found`
-                : "No listings found"
-              }
+                ? `${results.totalFound} matching listing${results.totalFound > 1 ? "s" : ""}`
+                : "No matching listings"}
             </h2>
             {results.totalFound > 0 && (
-              <p className="text-xs text-slate-400 dark:text-slate-500">Sorted by: Price · Capacity · Rating</p>
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#4d6075] dark:text-[#8da2b8]">
+                Sorted by price · capacity · rating
+              </p>
             )}
           </div>
 
           {results.totalFound === 0 ? (
-            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-10 text-center">
-              <div className="w-14 h-14 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Search className="w-7 h-7 text-slate-400 dark:text-slate-500" />
-              </div>
-              <h3 className="font-semibold text-slate-700 dark:text-slate-200 mb-2">No LITE users found for this flight</h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
-                No LITE passengers have listed unused baggage capacity for{" "}
-                <strong className="text-slate-900 dark:text-white">{results.searchParams.airline} {results.searchParams.flightNumber}</strong> on{" "}
-                <strong className="text-slate-900 dark:text-white">{results.searchParams.departureDate}</strong>.
+            <div className="bg-white dark:bg-[#0e1b2c] rounded-md border border-dashed border-[#c7d2df] dark:border-[#243852] p-12 text-center">
+              <Search className="w-6 h-6 text-[#7c8ea3] mx-auto mb-3" />
+              <h3 className="font-display text-base font-semibold text-[#0d1b2a] dark:text-[#edf2f7] mb-1.5">
+                No LITE passengers listed this flight
+              </h3>
+              <p className="text-sm text-[#4d6075] dark:text-[#8da2b8] max-w-sm mx-auto">
+                No listings found for{" "}
+                <strong className="font-mono text-[#0d1b2a] dark:text-white">
+                  {results.searchParams.airline} {results.searchParams.flightNumber}
+                </strong>{" "}
+                on {results.searchParams.departureDate}.
               </p>
-              <p className="text-xs text-slate-400 dark:text-slate-500 mt-3">Try a different flight or check back later.</p>
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -280,7 +259,11 @@ export default function SearchPage() {
           onClose={() => setSelectedListing(null)}
           onSuccess={() => {
             setSelectedListing(null);
-            toast({ title: "Request sent!", description: "The LITE user will review your request.", variant: "success" });
+            toast({
+              title: "Request sent",
+              description: "The LITE passenger will review your request.",
+              variant: "success",
+            });
           }}
         />
       )}

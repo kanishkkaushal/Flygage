@@ -1,8 +1,9 @@
 import React from "react";
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, Link, useLocation } from "react-router-dom";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import { ToastProvider } from "./contexts/ToastContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { useMotion } from "./motion/useMotion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
@@ -24,24 +25,32 @@ import ProfilePage from "./pages/ProfilePage";
 import AdminDashboard from "./pages/AdminDashboard";
 import SafetyPage from "./pages/SafetyPage";
 
+function RouteLoader() {
+  return (
+    <div className="flex items-center justify-center h-64">
+      <div className="w-7 h-7 border-2 border-[#1e3a5f] dark:border-[#38bdf8] border-t-transparent rounded-full animate-spin" />
+    </div>
+  );
+}
+
 function RequireAuth({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
   const location = useLocation();
-  if (loading) return <div className="flex items-center justify-center h-64"><div className="w-8 h-8 border-4 border-[#1e3a5f] border-t-transparent rounded-full animate-spin" /></div>;
+  if (loading) return <RouteLoader />;
   if (!user) return <Navigate to="/login" state={{ from: location }} replace />;
   return <>{children}</>;
 }
 
 function RequireAdmin({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
-  if (loading) return <div className="flex items-center justify-center h-64"><div className="w-8 h-8 border-4 border-[#1e3a5f] border-t-transparent rounded-full animate-spin" /></div>;
+  if (loading) return <RouteLoader />;
   if (!user || user.role !== "admin") return <Navigate to="/" replace />;
   return <>{children}</>;
 }
 
 function RoleRedirect() {
   const { user, loading } = useAuth();
-  if (loading) return <div className="flex items-center justify-center h-64"><div className="w-8 h-8 border-4 border-[#1e3a5f] border-t-transparent rounded-full animate-spin" /></div>;
+  if (loading) return <RouteLoader />;
   if (!user) return <Navigate to="/login" replace />;
   if (user.role === "lite") return <Navigate to="/lite/dashboard" replace />;
   if (user.role === "heavy") return <Navigate to="/heavy/dashboard" replace />;
@@ -49,11 +58,36 @@ function RoleRedirect() {
   return <Navigate to="/" replace />;
 }
 
-function Layout() {
+function NotFoundPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-150">
+    <div className="flex flex-col items-center justify-center min-h-[60svh] text-center px-6">
+      <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#4d6075] dark:text-[#8da2b8] mb-3">
+        Flight not found
+      </p>
+      <h1 className="font-display text-[clamp(4rem,10vw,7rem)] font-bold text-[#1e3a5f] dark:text-[#edf2f7] leading-none mb-4 tabular">
+        404
+      </h1>
+      <p className="text-sm text-[#4d6075] dark:text-[#8da2b8] max-w-sm mb-8">
+        The route you requested does not exist on this manifest.
+      </p>
+      <Link
+        to="/"
+        className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-[5px] bg-[#1e3a5f] dark:bg-[#0ea5e9] text-white dark:text-[#08111d] text-sm font-medium hover:bg-[#152b47] dark:hover:bg-[#38bdf8] transition-colors"
+      >
+        Return home
+      </Link>
+    </div>
+  );
+}
+
+function Layout() {
+  const location = useLocation();
+  useMotion(location.pathname);
+
+  return (
+    <div className="flex flex-col min-h-screen bg-[#f4f6f9] dark:bg-[#08111d] text-[#0d1b2a] dark:text-[#edf2f7]">
       <Navbar />
-      <main className="flex-1 bg-slate-50 dark:bg-slate-950">
+      <main className="flex-1">
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
@@ -84,13 +118,7 @@ function Layout() {
           <Route path="/admin" element={<RequireAdmin><AdminDashboard /></RequireAdmin>} />
 
           {/* 404 */}
-          <Route path="*" element={
-            <div className="flex flex-col items-center justify-center min-h-96 text-center px-4">
-              <h1 className="text-6xl font-bold text-[#1e3a5f] mb-4">404</h1>
-              <p className="text-slate-600 mb-6">Page not found.</p>
-              <a href="/" className="bg-[#1e3a5f] text-white font-semibold px-6 py-3 rounded-xl hover:bg-[#1a3356] transition-colors">Go Home</a>
-            </div>
-          } />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
       <Footer />

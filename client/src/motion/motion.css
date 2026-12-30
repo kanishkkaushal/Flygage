@@ -1,0 +1,204 @@
+/* motion.css — tokens + behaviour retuned for Flygage ("Crisp & engineered").
+   Grounded in motion-plan.md. No layout opinions beyond --m-* tokens and motion behaviour. */
+:root {
+  --m-tap: 130ms;      /* press feedback */
+  --m-micro: 200ms;    /* hover, focus, toggles */
+  --m-ui: 260ms;       /* menus, accordions, drawers */
+  --m-reveal: 600ms;   /* headline and media entrances */
+  --m-page: 460ms;     /* page transition */
+  --m-out: cubic-bezier(.16, 1, .3, 1);       /* arrivals */
+  --m-inout: cubic-bezier(.77, 0, .175, 1);   /* travel & morph */
+  --m-hover: cubic-bezier(.25, .1, .25, 1);   /* colour changes */
+  --m-accent: #0ea5e9;
+  --m-cursor-bg: #1e3a5f;
+  --m-cursor-ink: #f4f6f9;
+}
+
+.dark {
+  --m-accent: #38bdf8;
+  --m-cursor-bg: #edf2f7;
+  --m-cursor-ink: #08111d;
+}
+
+/* Lenis essentials */
+html.lenis, html.lenis body { height: auto }
+.lenis.lenis-smooth { scroll-behavior: auto !important }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain }
+.lenis.lenis-stopped { overflow: clip }
+
+/* ---------- Scroll reveals (hidden only when html.motion) ---------- */
+html.motion [data-split]:not(.is-ready) { visibility: hidden }
+.m-line { padding-bottom: .14em; margin-bottom: -.14em }
+html.motion [data-reveal="mask"]:not(.is-ready) { clip-path: inset(100% 0 0 0) }
+html.motion [data-reveal="group"]:not(.is-ready) > * { opacity: 0 }
+
+/* First-load hero media/text: painted from frame one (opacity stays 1) to protect LCP */
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero-media] { animation: m-settle 1.1s var(--m-out) both }
+  [data-hero-text] { animation: m-rise 680ms var(--m-out) both }
+  .motion-arrived :is([data-hero-media], [data-hero-text]) { animation: none }
+}
+@keyframes m-rise { from { transform: translateY(20px) } }
+@keyframes m-settle { from { transform: scale(1.04) } }
+
+/* ---------- Parallax frame ---------- */
+[data-parallax] { overflow: clip }
+[data-parallax] > :first-child { display: block; width: 100%; height: 100%; object-fit: cover }
+
+/* ---------- Section transition: cover ---------- */
+.m-cover { position: relative }
+.m-cover__over { position: relative; z-index: 1 }
+html.motion .m-cover__under { position: sticky; top: var(--m-stick, 0px) }
+html.motion .m-cover__inner { transform-origin: 50% 100% }
+
+/* ---------- Section transition: theme ---------- */
+@property --bg  { syntax: '<color>'; inherits: true; initial-value: #f4f6f9 }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #0d1b2a }
+html { transition: --bg 500ms var(--m-hover), --ink 300ms var(--m-hover) }
+:where(body) { background: var(--bg); color: var(--ink) }
+
+/* ---------- Pinned story ---------- */
+html.motion .m-story { height: calc((var(--steps, 3) + .35) * 100svh) }
+@media (max-width: 799px) { html.motion .m-story { height: auto } }
+html.motion .m-story__stage { position: sticky; top: 0; height: 100svh; overflow: clip }
+@media (max-width: 799px) { html.motion .m-story__stage { position: relative; height: auto; overflow: visible } }
+html.motion .m-story__steps { display: grid }
+html.motion .m-story__step {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(1rem);
+  pointer-events: none;
+  transition: opacity 180ms var(--m-hover), transform 260ms var(--m-out);
+}
+html.motion .m-story__step.is-active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition: opacity 320ms var(--m-hover) 90ms, transform 520ms var(--m-out) 90ms;
+}
+@media (max-width: 799px) {
+  html.motion .m-story__steps { display: flex; flex-direction: column; gap: 1.5rem }
+  html.motion .m-story__step { grid-area: auto; opacity: 1; transform: none; pointer-events: auto }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-story { height: auto }
+  .m-story__stage { position: relative; height: auto }
+  .m-story__steps { display: flex; flex-direction: column; gap: 1.5rem }
+  .m-story__step { opacity: 1; transform: none; pointer-events: auto }
+}
+
+/* ---------- Header that yields on scroll down, returns on scroll up ---------- */
+[data-header] { transition: transform var(--m-ui) var(--m-out), background-color var(--m-micro) var(--m-hover), border-color var(--m-micro) var(--m-hover) }
+html.motion [data-header].is-away:not(:focus-within) { transform: translateY(-110%) }
+
+/* ---------- Cursor companion (native cursor always stays) ---------- */
+.m-cursor { position: fixed; inset: 0 auto auto 0; z-index: 999; pointer-events: none }
+.m-cursor__dot {
+  position: absolute;
+  translate: 1rem 1rem;
+  min-width: 0;
+  height: auto;
+  padding: .28rem .68rem;
+  border-radius: 3px;
+  white-space: nowrap;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: .6875rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-weight: 500;
+  background: var(--m-cursor-bg);
+  color: var(--m-cursor-ink);
+  scale: .9;
+  transform-origin: 0 0;
+  opacity: 0;
+  transition: scale var(--m-ui) var(--m-out), opacity var(--m-micro);
+}
+.m-cursor.is-on .m-cursor__dot { scale: 1; opacity: 1 }
+
+/* ---------- Micro interactions ---------- */
+:focus-visible { outline: 2px solid var(--m-accent); outline-offset: 3px }
+
+/* Button: label rolls */
+.m-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: scale var(--m-tap) var(--m-out), background-color var(--m-micro) var(--m-hover), color var(--m-micro) var(--m-hover), border-color var(--m-micro) var(--m-hover);
+}
+.m-btn:active { scale: .97 }
+.m-btn__label { position: relative; display: inline-block; overflow: clip; overflow-clip-margin: 0 }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .m-btn__label { color: transparent }
+  .m-btn__label::before, .m-btn__label::after {
+    content: attr(data-label) / "";
+    position: absolute;
+    inset: 0;
+    color: var(--m-btn-ink, currentColor);
+    transition: transform 320ms var(--m-out);
+  }
+  .m-btn__label::after { transform: translateY(108%) }
+  .m-btn:hover .m-btn__label::before, .m-btn:focus-visible .m-btn__label::before { transform: translateY(-108%) }
+  .m-btn:hover .m-btn__label::after, .m-btn:focus-visible .m-btn__label::after { transform: none }
+}
+
+/* Text link: line exits right, re-enters from left */
+.m-link {
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 100% 100% / 100% 1px no-repeat;
+  padding-bottom: .15em;
+  transition: background-size var(--m-ui) var(--m-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .m-link:not(.m-link--quiet):hover, .m-link:not(.m-link--quiet):focus-visible { animation: m-redraw 540ms var(--m-inout) }
+  .m-link--quiet { background-size: 0 1px }
+  .m-link--quiet:hover, .m-link--quiet:focus-visible { background-position: 0 100%; background-size: 100% 1px }
+}
+@keyframes m-redraw {
+  0% { background-size: 100% 1px; background-position: 100% 100% }
+  50% { background-size: 0 1px; background-position: 100% 100% }
+  51% { background-size: 0 1px; background-position: 0 100% }
+  100% { background-size: 100% 1px; background-position: 0 100% }
+}
+
+/* Accordion on native <details> */
+.m-acc { interpolate-size: allow-keywords }
+.m-acc summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 2rem }
+.m-acc summary::-webkit-details-marker { display: none }
+.m-acc summary::after {
+  content: "";
+  flex: none;
+  width: .85em;
+  height: .85em;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+  transition: rotate var(--m-ui) var(--m-out);
+}
+.m-acc[open] summary::after { rotate: 135deg }
+@media (prefers-reduced-motion: no-preference) {
+  .m-acc::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height var(--m-ui) var(--m-out), content-visibility var(--m-ui) allow-discrete;
+  }
+  .m-acc[open]::details-content { height: auto }
+}
+
+/* ---------- Page transitions ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto }
+  [data-header] { view-transition-name: m-header }
+  [data-vt-target] { view-transition-name: m-shared }
+  ::view-transition-group(m-header) { z-index: 40 }
+  ::view-transition-old(root) { animation: m-leave calc(var(--m-page) * .55) var(--m-inout) both }
+  ::view-transition-new(root) { animation: m-enter var(--m-page) var(--m-out) calc(var(--m-page) * .18) both }
+  ::view-transition-group(m-shared) { animation-duration: calc(var(--m-page) * 1.2); animation-timing-function: var(--m-inout) }
+  ::view-transition-old(m-shared), ::view-transition-new(m-shared) { height: 100%; width: 100%; object-fit: cover; overflow: clip }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important }
+}
+@keyframes m-leave { to { opacity: 0; transform: translateY(-1vh) } }
+@keyframes m-enter { from { opacity: 0; transform: translateY(2vh) } }
