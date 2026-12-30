@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { formatCurrency } from "../../lib/utils";
 
-const AIRLINE_BENCHMARK_PER_KG = 350;
+const AIRLINE_BENCHMARK_PER_KG = 800;
 
 export function SavingsCalculator() {
   const [kg, setKg] = useState(10);
@@ -25,7 +25,7 @@ export function SavingsCalculator() {
             </h2>
             <p className="text-sm leading-relaxed text-[#4d6075] dark:text-[#8da2b8] mb-9 max-w-[40ch]">
               Adjust spare weight and per-kg rate to compare simulated direct P2P value against an
-              illustrative ₹350/kg airline excess fee.
+              illustrative ₹800/kg airline excess fee.
             </p>
 
             <div className="space-y-8">
@@ -73,7 +73,7 @@ export function SavingsCalculator() {
                   id="calc-rate"
                   type="range"
                   min={60}
-                  max={250}
+                  max={500}
                   step={10}
                   value={rate}
                   onChange={(e) => setRate(Number(e.target.value))}
@@ -81,7 +81,7 @@ export function SavingsCalculator() {
                 />
                 <div className="flex justify-between font-mono text-[10px] text-[#7c8ea3] dark:text-[#566b82] mt-2">
                   <span>₹60/kg</span>
-                  <span>₹250/kg</span>
+                  <span>₹500/kg</span>
                 </div>
               </div>
             </div>
