@@ -769,7 +769,7 @@ export function SuitcaseStage3D({ trackRef, storyMode, onChapterChange }: Suitca
           const colSlate = new THREE.Color(0x64748b);
           const tmpColor = new THREE.Color();
 
-          let animP = s.p;
+          let animP = s.state.p;
           let lastChapter = -1;
 
           return {
