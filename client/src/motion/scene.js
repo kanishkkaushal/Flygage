@@ -235,6 +235,8 @@ export async function createStage({
     if (visible) wake();
   }, { passive: true });
   on(window, 'scroll', () => visible && wake(), { passive: true });
+  on(window, 'touchmove', () => visible && wake(), { passive: true });
+  on(window, 'touchend', () => visible && wake(450), { passive: true });
   on(document, 'visibilitychange', () => { last = 0; wake(); });
   on(canvas, 'webglcontextlost', (e) => { e.preventDefault(); root.classList.add('no-3d'); });
   on(canvas, 'webglcontextrestored', () => { root.classList.remove('no-3d'); restored.forEach((f) => f()); size(); });

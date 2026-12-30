@@ -59,9 +59,8 @@ html { transition: --bg 500ms var(--m-hover), --ink 300ms var(--m-hover) }
 
 /* ---------- Pinned story ---------- */
 html.motion .m-story { height: calc((var(--steps, 3) + .35) * 100svh) }
-@media (max-width: 799px) { html.motion .m-story { height: auto } }
+@media (max-width: 799px) { html.motion .m-story { height: calc((var(--steps, 3) * .72 + .5) * 100svh) } }
 html.motion .m-story__stage { position: sticky; top: 0; height: 100svh; overflow: clip }
-@media (max-width: 799px) { html.motion .m-story__stage { position: relative; height: auto; overflow: visible } }
 html.motion .m-story__steps { display: grid }
 html.motion .m-story__step {
   grid-area: 1 / 1;
@@ -76,15 +75,11 @@ html.motion .m-story__step.is-active {
   pointer-events: auto;
   transition: opacity 320ms var(--m-hover) 90ms, transform 520ms var(--m-out) 90ms;
 }
-@media (max-width: 799px) {
-  html.motion .m-story__steps { display: flex; flex-direction: column; gap: 1.5rem }
-  html.motion .m-story__step { grid-area: auto; opacity: 1; transform: none; pointer-events: auto }
-}
 @media (prefers-reduced-motion: reduce) {
   .m-story { height: auto }
   .m-story__stage { position: relative; height: auto }
   .m-story__steps { display: flex; flex-direction: column; gap: 1.5rem }
-  .m-story__step { opacity: 1; transform: none; pointer-events: auto }
+  .m-story__step { grid-area: auto; opacity: 1; transform: none; pointer-events: auto }
 }
 
 /* ---------- Header that yields on scroll down, returns on scroll up ---------- */

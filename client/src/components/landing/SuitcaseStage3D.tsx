@@ -475,49 +475,49 @@ export function SuitcaseStage3D({ trackRef, storyMode, onChapterChange }: Suitca
       // 01: Wide establishing concourse showing separated LITE & HEAVY
       {
         at: 0.0,
-        pos: [0.0, 1.32, 4.15] as [number, number, number],
+        pos: [0.0, 1.4, 4.95] as [number, number, number],
         look: [-0.04, 0.48, 0.0] as [number, number, number],
-        fov: 29,
+        fov: 32,
         tall: {
-          pos: [0.0, 1.65, 5.45] as [number, number, number],
+          pos: [0.0, 1.65, 5.95] as [number, number, number],
           look: [0.0, 0.48, 0.0] as [number, number, number],
-          fov: 32,
+          fov: 34,
         },
       },
       // 02: Gently glide closer as they match & walk together
       {
         at: 0.36,
-        pos: [-0.28, 1.18, 3.65] as [number, number, number],
+        pos: [-0.22, 1.24, 4.05] as [number, number, number],
         look: [0.02, 0.50, 0.0] as [number, number, number],
-        fov: 29,
+        fov: 31,
         tall: {
-          pos: [-0.2, 1.48, 4.85] as [number, number, number],
+          pos: [-0.18, 1.48, 5.1] as [number, number, number],
           look: [0.02, 0.50, 0.0] as [number, number, number],
-          fov: 32,
+          fov: 33,
         },
       },
       // 03: Intimate medium close-up on the inspection & suitcase exchange
       {
         at: 0.65,
-        pos: [0.18, 1.04, 2.72] as [number, number, number],
+        pos: [0.16, 1.08, 3.05] as [number, number, number],
         look: [0.04, 0.46, 0.08] as [number, number, number],
-        fov: 28,
+        fov: 30,
         tall: {
-          pos: [0.15, 1.25, 3.65] as [number, number, number],
+          pos: [0.15, 1.25, 3.95] as [number, number, number],
           look: [0.04, 0.46, 0.08] as [number, number, number],
-          fov: 31,
+          fov: 32,
         },
       },
       // 04: Track rightward to the check-in counter & cleared emerald scale
       {
         at: 1.0,
-        pos: [0.45, 1.26, 3.55] as [number, number, number],
+        pos: [0.48, 1.32, 4.15] as [number, number, number],
         look: [0.95, 0.46, 0.0] as [number, number, number],
-        fov: 30,
+        fov: 32,
         tall: {
-          pos: [0.55, 1.55, 4.8] as [number, number, number],
+          pos: [0.55, 1.55, 5.2] as [number, number, number],
           look: [0.85, 0.46, 0.0] as [number, number, number],
-          fov: 33,
+          fov: 34,
         },
       },
     ];
@@ -967,7 +967,7 @@ export function SuitcaseStage3D({ trackRef, storyMode, onChapterChange }: Suitca
   }, [trackRef]);
 
   return (
-    <div className="relative w-full h-full min-h-[360px] sm:min-h-[440px] select-none">
+    <div className="relative w-full h-full min-h-0 select-none">
       {/* Crisp vector fallback shown before WebGL mounts or if 3D is disabled */}
       <div
         aria-hidden="true"

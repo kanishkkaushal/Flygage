@@ -62,13 +62,13 @@ export function SuitcaseWalkthrough() {
       style={{ "--steps": CHAPTERS.length } as React.CSSProperties}
     >
       <div className="m-story__stage">
-        <div className="max-w-7xl mx-auto section-gutter h-full py-16 md:py-0 flex flex-col justify-center">
-          <div className="grid md:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
+        <div className="max-w-7xl mx-auto section-gutter h-full pt-[4.5rem] pb-5 md:py-0 flex flex-col justify-center">
+          <div className="grid md:grid-cols-12 gap-5 md:gap-8 lg:gap-12 items-center w-full">
             {/* Left column: 3D Two-Character Departures Concourse Story */}
-            <div className="md:col-span-7 flex flex-col">
+            <div className="md:col-span-7 flex flex-col min-w-0">
               <div
                 data-cursor="Turn"
-                className="relative h-[360px] sm:h-[440px] md:h-[520px] w-full rounded-md border border-[#d4dce6] dark:border-[#1c2e44] bg-gradient-to-b from-[#f7f9fc] to-[#e7edf4] dark:from-[#0f1d30] dark:to-[#08121f] overflow-hidden"
+                className="relative h-[clamp(230px,40svh,350px)] md:h-[520px] w-full rounded-md border border-[#d4dce6] dark:border-[#1c2e44] bg-gradient-to-b from-[#f7f9fc] to-[#e7edf4] dark:from-[#0f1d30] dark:to-[#08121f] overflow-hidden"
               >
                 <SuitcaseStage3D
                   trackRef={trackRef}
@@ -101,14 +101,14 @@ export function SuitcaseWalkthrough() {
               <div
                 role="tablist"
                 aria-label="Story step selector"
-                className="mt-3.5 inline-flex flex-wrap gap-1.5"
+                className="mt-2.5 md:mt-3.5 flex flex-nowrap overflow-x-auto pb-1 md:flex-wrap md:overflow-visible md:pb-0 gap-1.5"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={storyMode === "auto"}
                   onClick={() => handleSelectMode("auto")}
-                  className={`min-h-[36px] px-3 rounded-[4px] font-mono text-[11px] uppercase tracking-[0.06em] border transition-colors ${
+                  className={`shrink-0 whitespace-nowrap min-h-[36px] px-3 rounded-[4px] font-mono text-[11px] uppercase tracking-[0.06em] border transition-colors ${
                     storyMode === "auto"
                       ? "bg-[#1e3a5f] text-white border-[#1e3a5f] dark:bg-[#0ea5e9] dark:text-[#08111d] dark:border-[#0ea5e9]"
                       : "bg-white/80 dark:bg-[#0e1b2c] text-[#4d6075] dark:text-[#8da2b8] border-[#cfd8e3] dark:border-[#1e3046] hover:border-[#1e3a5f]/50 dark:hover:border-sky-400/50"
@@ -126,7 +126,7 @@ export function SuitcaseWalkthrough() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => handleSelectMode(idx as StoryMode)}
-                      className={`min-h-[36px] px-3 rounded-[4px] font-mono text-[11px] uppercase tracking-[0.06em] border transition-colors ${
+                      className={`shrink-0 whitespace-nowrap min-h-[36px] px-3 rounded-[4px] font-mono text-[11px] uppercase tracking-[0.06em] border transition-colors ${
                         storyMode === idx
                           ? "bg-[#1e3a5f] text-white border-[#1e3a5f] dark:bg-[#0ea5e9] dark:text-[#08111d] dark:border-[#0ea5e9]"
                           : isActive
@@ -143,7 +143,7 @@ export function SuitcaseWalkthrough() {
 
             {/* Right column: synchronized 4-step narrative */}
             <div className="md:col-span-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0284c7] dark:text-[#38bdf8] mb-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0284c7] dark:text-[#38bdf8] mb-2 md:mb-5">
                 How the handoff works
               </p>
 
@@ -154,22 +154,22 @@ export function SuitcaseWalkthrough() {
                   return (
                     <div
                       key={chapter.code}
-                      className={`m-story__step ${forcedActive ? "md:!opacity-100 md:!translate-y-0 md:!pointer-events-auto" : ""} ${forcedInactive ? "md:!opacity-0 md:!pointer-events-none" : ""}`}
+                      className={`m-story__step ${forcedActive ? "!opacity-100 !translate-y-0 !pointer-events-auto" : ""} ${forcedInactive ? "!opacity-0 !pointer-events-none" : ""}`}
                     >
-                      <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#4d6075] dark:text-[#8da2b8] mb-3">
+                      <p className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.1em] text-[#4d6075] dark:text-[#8da2b8] mb-1.5 md:mb-3">
                         {chapter.code}
                       </p>
-                      <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold text-[#0d1b2a] dark:text-[#edf2f7] leading-[1.08] tracking-[-0.025em] mb-4">
+                      <h2 className="font-display text-[clamp(1.35rem,4.5vw,2.5rem)] font-semibold text-[#0d1b2a] dark:text-[#edf2f7] leading-[1.1] tracking-[-0.025em] mb-2 md:mb-4">
                         {chapter.title}
                       </h2>
-                      <p className="text-[15px] sm:text-base leading-[1.65] text-[#4d6075] dark:text-[#8da2b8] max-w-[38ch]">
+                      <p className="text-[13.5px] sm:text-sm md:text-base leading-[1.55] md:leading-[1.65] text-[#4d6075] dark:text-[#8da2b8] max-w-[38ch]">
                         {chapter.body}
                       </p>
-                      <div className="mt-7 pt-4 border-t border-[#cfd8e3] dark:border-[#1e3046]">
+                      <div className="mt-3.5 pt-2.5 md:mt-7 md:pt-4 border-t border-[#cfd8e3] dark:border-[#1e3046]">
                         <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8]">
                           {chapter.metricLabel}
                         </p>
-                        <p className={`font-mono text-sm font-medium mt-1 tabular ${chapter.accentClass}`}>
+                        <p className={`font-mono text-xs md:text-sm font-medium mt-0.5 md:mt-1 tabular ${chapter.accentClass}`}>
                           {chapter.metricValue}
                         </p>
                       </div>
