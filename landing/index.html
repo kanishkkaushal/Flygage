@@ -1,0 +1,1473 @@
+<!doctype html>
+<html lang="en" data-cursor-form="caption">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Flygage — Unused checked baggage matched cleanly on the exact same flight. Join the early-access waitlist." />
+  <title>Flygage — Unused Baggage, Shared on Your Flight</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Blocking motion-head + flash-free theme hydration -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        d.classList.add('motion');
+        setTimeout(function () {
+          if (!d.classList.contains('motion-ready') && d.classList.contains('motion')) {
+            d.classList.remove('motion');
+            d.dataset.motionLate = '';
+          }
+        }, 3000);
+      }
+      try {
+        var saved = localStorage.getItem('flygage-theme');
+        if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          d.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Motion libraries (free GSAP + ScrollTrigger + SplitText + Lenis) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+
+  <style>
+    /* ── 1. Tokens & Brand Lock ─────────────────────────────────────────── */
+    :root {
+      /* Locked brand colors */
+      --navy: #1e3a5f;
+      --navy-deep: #0f2239;
+      --sky: #0ea5e9;
+      --sky-hover: #0284c7;
+
+      /* Light ground (Boarding Stock) */
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #edf1f6;
+      --line: #d5dee8;
+      --line-strong: #bcc8d6;
+      --ink: #0d1b2a;
+      --muted: #4a5d72;
+      --green: #047857;
+      --amber: #b45309;
+
+      /* Motion tokens (Crisp & engineered) */
+      --m-tap: 130ms;
+      --m-micro: 200ms;
+      --m-ui: 260ms;
+      --m-reveal: 600ms;
+      --m-page: 460ms;
+      --m-out: cubic-bezier(.16, 1, .3, 1);
+      --m-inout: cubic-bezier(.77, 0, .175, 1);
+      --m-hover: cubic-bezier(.25, .1, .25, 1);
+      --m-accent: #0ea5e9;
+      --m-cursor-bg: #1e3a5f;
+      --m-cursor-ink: #f4f6f9;
+
+      /* Spacing & layout */
+      --gutter: clamp(1.25rem, 5vw, 5rem);
+      --max: 80rem;
+      --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    html.dark {
+      --bg: #08111d;
+      --surface: #0e1b2c;
+      --surface-alt: #0b1523;
+      --line: #1d2f45;
+      --line-strong: #2a425e;
+      --ink: #edf2f7;
+      --muted: #8ea3ba;
+      --sky: #38bdf8;
+      --sky-hover: #7dd3fc;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --m-accent: #38bdf8;
+      --m-cursor-bg: #edf2f7;
+      --m-cursor-ink: #08111d;
+    }
+
+    /* ── 2. Reset & Base ────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      transition: background-color 300ms var(--m-hover), color 220ms var(--m-hover);
+    }
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    ::selection { background: rgba(14, 165, 233, 0.24); color: var(--ink); }
+    a { color: inherit; }
+    button, input { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--m-accent); outline-offset: 3px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .display { font-family: var(--font-display); letter-spacing: -0.03em; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid rgba(180, 83, 9, 0.3);
+      background: rgba(180, 83, 9, 0.08);
+      color: var(--amber);
+    }
+
+    /* ── 3. Motion Kit CSS ──────────────────────────────────────────────── */
+    html.motion [data-split]:not(.is-ready) { visibility: hidden; }
+    .m-line { padding-bottom: .14em; margin-bottom: -.14em; }
+    html.motion [data-reveal="group"]:not(.is-ready) > * { opacity: 0; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      [data-hero-text] { animation: m-rise 680ms var(--m-out) both; }
+    }
+    @keyframes m-rise { from { transform: translateY(20px); } }
+
+    .m-cover { position: relative; }
+    .m-cover__over { position: relative; z-index: 1; }
+    html.motion .m-cover__under { position: sticky; top: var(--m-stick, 0px); }
+    html.motion .m-cover__inner { transform-origin: 50% 100%; }
+
+    [data-header] { transition: transform var(--m-ui) var(--m-out), background-color var(--m-micro); }
+    html.motion [data-header].is-away:not(:focus-within) { transform: translateY(-110%); }
+
+    /* Cursor companion (native cursor stays visible) */
+    .m-cursor { position: fixed; inset: 0 auto auto 0; z-index: 999; pointer-events: none; }
+    .m-cursor__dot {
+      position: absolute; translate: 1rem 1rem; padding: .28rem .68rem; border-radius: 3px;
+      white-space: nowrap; font-family: var(--font-mono); font-size: .6875rem;
+      letter-spacing: .06em; text-transform: uppercase; font-weight: 500;
+      background: var(--m-cursor-bg); color: var(--m-cursor-ink);
+      scale: .9; transform-origin: 0 0; opacity: 0;
+      transition: scale var(--m-ui) var(--m-out), opacity var(--m-micro);
+    }
+    .m-cursor.is-on .m-cursor__dot { scale: 1; opacity: 1; }
+
+    /* Rolling button (always explicit --m-btn-ink, never currentColor) */
+    .m-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      min-height: 46px; padding: 0 1.35rem; border-radius: 5px;
+      font-size: 0.875rem; font-weight: 500; cursor: pointer; text-decoration: none;
+      white-space: nowrap; border: 1px solid transparent;
+      transition: scale var(--m-tap) var(--m-out), background-color var(--m-micro), border-color var(--m-micro);
+    }
+    .m-btn:active { scale: .97; }
+    .m-btn:disabled { opacity: 0.55; pointer-events: none; }
+    .m-btn--primary {
+      background: var(--navy); color: #ffffff; border-color: var(--navy);
+      --m-btn-ink: #ffffff;
+    }
+    html.dark .m-btn--primary {
+      background: #0ea5e9; color: #08111d; border-color: #0ea5e9;
+      --m-btn-ink: #08111d;
+    }
+    .m-btn--primary:hover { background: #152b47; border-color: #152b47; }
+    html.dark .m-btn--primary:hover { background: #38bdf8; border-color: #38bdf8; }
+
+    .m-btn--outline {
+      background: transparent; color: var(--ink); border-color: var(--line-strong);
+      --m-btn-ink: #0d1b2a;
+    }
+    html.dark .m-btn--outline { --m-btn-ink: #edf2f7; }
+    .m-btn--outline:hover { border-color: var(--navy); background: rgba(30, 58, 95, 0.05); }
+    html.dark .m-btn--outline:hover { border-color: #38bdf8; background: rgba(56, 189, 248, 0.08); }
+
+    .m-btn--sky {
+      background: #0ea5e9; color: #08111d; border-color: #0ea5e9;
+      --m-btn-ink: #08111d;
+    }
+    .m-btn--sky:hover { background: #38bdf8; border-color: #38bdf8; }
+
+    .m-btn__label { position: relative; display: inline-block; overflow: clip; overflow-clip-margin: 0; }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .m-btn__label { color: transparent; }
+      .m-btn__label::before, .m-btn__label::after {
+        content: attr(data-label) / "";
+        position: absolute; inset: 0;
+        color: var(--m-btn-ink, #0d1b2a);
+        transition: transform 320ms var(--m-out);
+      }
+      .m-btn__label::after { transform: translateY(108%); }
+      .m-btn:hover .m-btn__label::before, .m-btn:focus-visible .m-btn__label::before { transform: translateY(-108%); }
+      .m-btn:hover .m-btn__label::after, .m-btn:focus-visible .m-btn__label::after { transform: none; }
+    }
+
+    /* Redrawing text link */
+    .m-link {
+      text-decoration: none;
+      background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+      padding-bottom: 0.14em;
+      transition: background-size var(--m-ui) var(--m-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .m-link:hover, .m-link:focus-visible { background-size: 100% 1px; }
+    }
+
+    /* Smooth native accordion */
+    .m-acc { interpolate-size: allow-keywords; }
+    .m-acc summary {
+      cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 2rem;
+    }
+    .m-acc summary::-webkit-details-marker { display: none; }
+    .m-acc summary::after {
+      content: ""; flex: none; width: .85em; height: .85em;
+      background:
+        linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+      transition: rotate var(--m-ui) var(--m-out);
+    }
+    .m-acc[open] summary::after { rotate: 135deg; }
+    @media (prefers-reduced-motion: no-preference) {
+      .m-acc::details-content {
+        height: 0; overflow: clip;
+        transition: height var(--m-ui) var(--m-out), content-visibility var(--m-ui) allow-discrete;
+      }
+      .m-acc[open]::details-content { height: auto; }
+    }
+
+    /* ── 4. Header ──────────────────────────────────────────────────────── */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 1.5rem;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 0.65rem;
+      text-decoration: none;
+    }
+    .brand__mark {
+      width: 32px; height: 32px; border-radius: 6px;
+      background: var(--navy); color: #fff;
+      display: grid; place-items: center;
+    }
+    html.dark .brand__mark { background: #0ea5e9; color: #08111d; }
+    .brand__name {
+      font-family: var(--font-display);
+      font-weight: 700; font-size: 1.0625rem;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+    }
+    html.dark .brand__name { color: var(--ink); }
+    .nav-links {
+      display: none; align-items: center; gap: 1.75rem;
+      font-size: 0.875rem; color: var(--muted);
+    }
+    @media (min-width: 760px) { .nav-links { display: flex; } }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 5px;
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      display: grid; place-items: center; cursor: pointer;
+      transition: background-color var(--m-micro), color var(--m-micro);
+    }
+    .icon-btn:hover { background: rgba(14, 165, 233, 0.08); color: var(--ink); }
+
+    /* ── 5. Hero (Flight Journey Masthead) ──────────────────────────────── */
+    .hero {
+      border-bottom: 1px solid var(--line);
+      padding-top: clamp(3.5rem, 8vw, 6.5rem);
+      padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+    .hero__grid {
+      display: grid;
+      gap: 2.5rem;
+    }
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.85rem, 7.6vw, 6.5rem);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.038em;
+      margin: 1.25rem 0 0;
+      max-width: 14ch;
+      text-wrap: balance;
+    }
+    .hero__lead {
+      font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+      color: var(--muted);
+      max-width: 48ch;
+      line-height: 1.62;
+      margin: 1.75rem 0 0;
+    }
+
+    /* Inline waitlist bar */
+    .waitlist-card {
+      margin-top: 2.25rem;
+      max-width: 580px;
+    }
+    .role-tabs {
+      display: inline-flex;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--surface-alt);
+      margin-bottom: 0.75rem;
+      gap: 2px;
+    }
+    .role-tab {
+      min-height: 32px; padding: 0 0.75rem; border: 0; border-radius: 3px;
+      background: transparent; color: var(--muted);
+      font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+      transition: background-color var(--m-micro), color var(--m-micro);
+    }
+    .role-tab[aria-pressed="true"] {
+      background: var(--navy); color: #fff;
+    }
+    html.dark .role-tab[aria-pressed="true"] {
+      background: #0ea5e9; color: #08111d;
+    }
+    .waitlist-row {
+      display: flex; flex-direction: column; gap: 0.6rem;
+    }
+    @media (min-width: 540px) { .waitlist-row { flex-direction: row; } }
+    .wl-input {
+      flex: 1; min-height: 46px; padding: 0 1rem;
+      border: 1px solid var(--line-strong); border-radius: 5px;
+      background: var(--surface); color: var(--ink); font-size: 0.9375rem;
+      transition: border-color var(--m-micro), box-shadow var(--m-micro);
+    }
+    .wl-input::placeholder { color: var(--muted); opacity: 0.72; }
+    .wl-input:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 3px rgba(14,165,233,0.18); }
+    .wl-msg {
+      margin: 0.6rem 0 0; min-height: 1.25rem;
+      font-family: var(--font-mono); font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .wl-msg.is-ok { color: var(--green); }
+    .wl-msg.is-err { color: #b91c1c; }
+    html.dark .wl-msg.is-err { color: #f87171; }
+
+    /* Full-width IATA flight arc horizon */
+    .horizon-strip {
+      margin-top: clamp(3rem, 6vw, 4.5rem);
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .iata {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.5vw, 2rem);
+      font-weight: 700; line-height: 1;
+    }
+    .iata-sub {
+      font-family: var(--font-mono); font-size: 0.65rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted); margin-top: 0.3rem;
+    }
+    .horizon-line {
+      position: relative; height: 1px;
+      border-top: 1px dashed var(--line-strong);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .horizon-chip {
+      background: var(--bg);
+      padding: 0 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    /* ── 6. Signature Pinned Story: Check-in Scale & Split ─────────────── */
+    .story {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--line);
+    }
+    html.motion .story { height: 320svh; }
+    html.motion .story__stage { position: sticky; top: 0; height: 100svh; overflow: clip; display: flex; align-items: center; }
+    @media (max-width: 819px) {
+      html.motion .story { height: auto; }
+      html.motion .story__stage { position: relative; height: auto; padding-block: 4rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .story { height: auto; }
+      .story__stage { position: relative; height: auto; padding-block: 4rem; }
+    }
+    .story__grid {
+      display: grid; gap: 2.5rem; align-items: center; width: 100%;
+    }
+    @media (min-width: 820px) {
+      .story__grid { grid-template-columns: 7fr 5fr; gap: 4rem; }
+    }
+
+    /* Bespoke Airport Scale Instrument */
+    .scale-instrument {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .scale-head {
+      padding: 0.9rem 1.4rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-alt);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 0.6875rem;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    }
+    .scale-body { padding: clamp(1.5rem, 4vw, 2.5rem); }
+    .scale-readout {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .scale-kg {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 700; line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .scale-kg small {
+      font-family: var(--font-mono); font-size: 0.95rem;
+      font-weight: 400; color: var(--muted); margin-left: 0.25rem;
+    }
+    .scale-track {
+      height: 44px; border-radius: 4px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      display: flex; overflow: hidden;
+    }
+    .scale-used {
+      background: var(--navy); color: #fff;
+      display: flex; align-items: center; padding: 0 0.75rem;
+      font-family: var(--font-mono); font-size: 0.6875rem;
+      white-space: nowrap; transition: width 550ms var(--m-inout);
+    }
+    .scale-spare {
+      background: #0ea5e9; color: #08111d;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 0.9rem;
+      font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600;
+      white-space: nowrap; flex: 1;
+      transition: background-color 400ms var(--m-hover), opacity 400ms var(--m-hover);
+    }
+    .scale-ticks {
+      display: flex; justify-content: space-between;
+      margin-top: 0.55rem;
+      font-family: var(--font-mono); font-size: 0.625rem; color: var(--muted);
+    }
+    .scale-meta {
+      margin-top: 1.75rem; padding-top: 1.25rem;
+      border-top: 1px dashed var(--line-strong);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    }
+    .scale-meta dt {
+      font-family: var(--font-mono); font-size: 0.625rem;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    }
+    .scale-meta dd {
+      margin: 0.25rem 0 0;
+      font-family: var(--font-mono); font-size: 0.875rem; font-weight: 600;
+      color: var(--ink);
+    }
+    .scale-controls {
+      display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 1rem;
+    }
+    .step-btn {
+      min-height: 36px; padding: 0 0.85rem; border-radius: 4px;
+      border: 1px solid var(--line-strong); background: var(--surface);
+      color: var(--muted); font-family: var(--font-mono); font-size: 0.6875rem;
+      letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+      transition: all var(--m-micro);
+    }
+    .step-btn.is-active {
+      background: var(--navy); border-color: var(--navy); color: #fff;
+    }
+    html.dark .step-btn.is-active {
+      background: #0ea5e9; border-color: #0ea5e9; color: #08111d;
+    }
+
+    /* Chapters */
+    .story__steps { display: grid; }
+    .story__step {
+      grid-area: 1 / 1; opacity: 0; transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 200ms var(--m-hover), transform 300ms var(--m-out);
+    }
+    .story__step.is-active {
+      opacity: 1; transform: none; pointer-events: auto;
+      transition: opacity 320ms var(--m-hover) 90ms, transform 520ms var(--m-out) 90ms;
+    }
+    @media (max-width: 819px) {
+      .story__steps { display: flex; flex-direction: column; gap: 2rem; }
+      .story__step { grid-area: auto; opacity: 1; transform: none; pointer-events: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .story__steps { display: flex; flex-direction: column; gap: 2rem; }
+      .story__step { grid-area: auto; opacity: 1; transform: none; pointer-events: auto; }
+    }
+    .story__step h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+      font-weight: 600; line-height: 1.08; margin: 0.65rem 0 1rem;
+      letter-spacing: -0.025em;
+    }
+    .story__step p { color: var(--muted); font-size: 1rem; line-height: 1.65; margin: 0; max-width: 38ch; }
+
+    /* ── 7. Cover Slab: Economics ───────────────────────────────────────── */
+    .econ {
+      background: var(--navy-deep); color: #edf2f7;
+      padding-block: clamp(5rem, 11vw, 8.5rem);
+    }
+    .econ__grid { display: grid; gap: 3.5rem; align-items: start; }
+    @media (min-width: 900px) { .econ__grid { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+    .econ h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.2vw, 3.5rem);
+      line-height: 1.05; font-weight: 600; margin: 1rem 0 1.25rem;
+      color: #fff; text-wrap: balance;
+    }
+    .econ p.lead { color: #b6c5d8; font-size: 1.02rem; line-height: 1.65; max-width: 44ch; margin: 0; }
+    .bar-row { margin-bottom: 2.25rem; }
+    .bar-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.65rem; }
+    .bar-label { font-size: 0.9rem; font-weight: 500; color: #fff; }
+    .bar-sub { font-size: 0.75rem; color: #8da2b8; margin-top: 0.15rem; }
+    .bar-val { font-family: var(--font-mono); font-size: 1.05rem; font-weight: 600; white-space: nowrap; }
+    .bar-track { height: 12px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 2px; }
+    .econ-notes {
+      padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.12);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    }
+    .econ-notes strong { display: block; font-family: var(--font-display); font-size: 2.1rem; line-height: 1.1; color: #fff; }
+    .econ-notes span { display: block; font-size: 0.78rem; color: #8da2b8; margin-top: 0.35rem; line-height: 1.45; }
+
+    /* ── 8. Expanding Concourse Handover Diagram ────────────────────────── */
+    .handover-band {
+      background: var(--bg);
+      padding-block: clamp(4.5rem, 10vw, 7.5rem);
+      border-bottom: 1px solid var(--line);
+    }
+    .concourse-frame {
+      margin-top: 2.5rem;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: clamp(1.75rem, 4vw, 3rem);
+    }
+    .zones {
+      display: grid; gap: 1.5rem;
+    }
+    @media (min-width: 780px) {
+      .zones { grid-template-columns: repeat(3, 1fr); gap: 0; }
+      .zone:not(:last-child) {
+        border-right: 1px dashed var(--line-strong);
+        padding-right: 2rem;
+      }
+      .zone:not(:first-child) { padding-left: 2rem; }
+    }
+    .zone-num {
+      font-family: var(--font-mono); font-size: 0.6875rem;
+      letter-spacing: 0.1em; color: var(--sky-hover);
+      text-transform: uppercase;
+    }
+    html.dark .zone-num { color: #38bdf8; }
+    .zone h3 {
+      font-family: var(--font-display); font-size: 1.25rem;
+      margin: 0.5rem 0 0.6rem; font-weight: 600;
+    }
+    .zone p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── 9. Corridors Index + Interactive Calculator ────────────────────── */
+    .corridors {
+      padding-block: clamp(4.5rem, 9vw, 7rem);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .section-head {
+      display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.5rem;
+    }
+    @media (min-width: 720px) {
+      .section-head { flex-direction: row; justify-content: space-between; align-items: flex-end; }
+    }
+    .section-head h2 {
+      font-family: var(--font-display); font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+      font-weight: 600; line-height: 1.08; margin: 0.5rem 0 0;
+    }
+    .board { border-top: 1px solid var(--line-strong); }
+    .board-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem 1rem;
+      padding: 1.15rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+      transition: background-color var(--m-micro);
+    }
+    @media (min-width: 720px) {
+      .board-row { grid-template-columns: 1.1fr 1.6fr 1.3fr 0.9fr 0.9fr; }
+    }
+    .board-row:hover { background: var(--surface); }
+    .board-code { font-family: var(--font-mono); font-size: 0.875rem; font-weight: 600; color: var(--navy); }
+    html.dark .board-code { color: #38bdf8; }
+    .board-route { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; }
+    .board-muted { color: var(--muted); font-size: 0.875rem; }
+    .board-rate { font-family: var(--font-mono); font-size: 0.875rem; font-weight: 600; color: var(--green); text-align: right; }
+
+    /* Calculator */
+    .calc-band {
+      background: var(--surface);
+      padding-block: clamp(4.5rem, 9vw, 7rem);
+      border-bottom: 1px solid var(--line);
+    }
+    .calc-grid { display: grid; gap: 3rem; align-items: center; }
+    @media (min-width: 860px) { .calc-grid { grid-template-columns: 5fr 6fr; gap: 5rem; } }
+    .slider-block { margin-top: 2rem; }
+    .slider-label {
+      display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.7rem;
+    }
+    .range {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 2px;
+      background: var(--line-strong); outline: none; cursor: pointer;
+    }
+    .range::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 18px; height: 18px; border-radius: 3px;
+      background: var(--navy); border: 2px solid #fff; cursor: pointer;
+      box-shadow: 0 1px 4px rgba(13,27,42,0.3);
+    }
+    html.dark .range::-webkit-slider-thumb { background: #38bdf8; border-color: #08111d; }
+    .ledger {
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .ledger-row {
+      padding: 1.5rem 1.75rem;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    }
+    .ledger-row + .ledger-row { border-top: 1px solid var(--line); }
+    .ledger-val {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── 10. FAQ & Closing Waitlist ─────────────────────────────────────── */
+    .faq-band {
+      padding-block: clamp(4.5rem, 9vw, 7rem);
+      background: var(--bg);
+    }
+    .faq-grid { display: grid; gap: 3.5rem; }
+    @media (min-width: 880px) { .faq-grid { grid-template-columns: 5fr 7fr; gap: 5rem; } }
+    .faq-list { border-top: 1px solid var(--line-strong); }
+    .faq-list details {
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .faq-list summary {
+      font-family: var(--font-display);
+      font-size: 1.05rem; font-weight: 500;
+    }
+    .faq-list details p {
+      margin: 0.75rem 0 0; font-size: 0.9rem; line-height: 1.65;
+      color: var(--muted); max-width: 60ch;
+    }
+
+    .closing {
+      background: var(--navy-deep); color: #edf2f7;
+      padding-block: clamp(4.5rem, 9vw, 7rem);
+    }
+    .closing h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.6rem);
+      line-height: 1.04; font-weight: 600; margin: 0.75rem 0 1rem;
+      max-width: 18ch;
+    }
+    .closing .wl-input {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.22);
+      color: #fff;
+    }
+    .closing .wl-input::placeholder { color: #9ab0c7; }
+    .closing .wl-msg { color: #9ab0c7; }
+    .closing .wl-msg.is-ok { color: #34d399; }
+
+    /* Footer */
+    footer {
+      background: #060d17; color: #8da2b8;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-block: 2rem;
+      font-family: var(--font-mono); font-size: 0.72rem;
+    }
+    .footer-inner {
+      display: flex; flex-direction: column; gap: 1rem;
+      justify-content: space-between;
+    }
+    @media (min-width: 640px) { .footer-inner { flex-direction: row; align-items: center; } }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" data-header>
+    <div class="wrap nav-bar">
+      <a href="#top" class="brand" aria-label="Flygage home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(-45deg);">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+          </svg>
+        </span>
+        <span class="brand__name">Flygage</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how" class="m-link">How it works</a>
+        <a href="#economics" class="m-link">Economics</a>
+        <a href="#corridors" class="m-link">Routes</a>
+        <a href="#faq" class="m-link">Safety</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a href="#waitlist" class="m-btn m-btn--primary" style="min-height: 38px; padding: 0 1rem;">
+          <span class="m-btn__label" data-label="Join waitlist">Join waitlist</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. Hero Masthead + Inline Early-Access Waitlist -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Peer-to-peer baggage concept · Simulation MVP</p>
+
+        <h1 class="hero__title" data-hero-text>
+          Your spare allowance pays for someone&rsquo;s bag.
+        </h1>
+
+        <p class="hero__lead">
+          Every flight takes off with empty checked allowance next to passengers paying counter penalties.
+          Flygage matches LITE and HEAVY travelers on the exact same flight.
+        </p>
+
+        <!-- Primary Waitlist Form -->
+        <form class="waitlist-card" data-waitlist-form novalidate>
+          <div class="role-tabs" role="group" aria-label="Traveler profile">
+            <button type="button" class="role-tab" data-role="both" aria-pressed="true">Both</button>
+            <button type="button" class="role-tab" data-role="lite" aria-pressed="false">LITE · Spare space</button>
+            <button type="button" class="role-tab" data-role="heavy" aria-pressed="false">HEAVY · Need weight</button>
+          </div>
+          <div class="waitlist-row">
+            <label for="hero-email" class="sr-only">Email address</label>
+            <input id="hero-email" name="email" type="email" class="wl-input" placeholder="you@domain.com" autocomplete="email" required />
+            <button type="submit" class="m-btn m-btn--primary" data-magnetic="0.2">
+              <span class="m-btn__label" data-label="Join early access">Join early access</span>
+            </button>
+          </div>
+          <p class="wl-msg" aria-live="polite">No spam. Demo concept validation only — zero real baggage transfers facilitated.</p>
+        </form>
+
+        <!-- Full-width IATA horizon strip -->
+        <div class="horizon-strip" aria-label="Example flight corridor Mumbai to Delhi">
+          <div>
+            <div class="iata">BOM</div>
+            <div class="iata-sub">Mumbai · 06:30</div>
+          </div>
+          <div class="horizon-line">
+            <span class="horizon-chip">6E-345 · 12 KG SPARE · SAMPLE</span>
+          </div>
+          <div style="text-align: right;">
+            <div class="iata">DEL</div>
+            <div class="iata-sub">Delhi · 08:45</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Signature Pinned Story: Interactive Check-In Scale -->
+    <section id="how" class="story" aria-label="How Flygage works">
+      <div class="story__stage">
+        <div class="wrap story__grid">
+          <!-- Interactive Scale Instrument -->
+          <div>
+            <div class="scale-instrument" data-cursor="Inspect">
+              <div class="scale-head">
+                <span id="scale-header-left">IndiGo · 6E-345 · BOM → DEL</span>
+                <span class="tag">SIMULATION</span>
+              </div>
+              <div class="scale-body">
+                <div class="scale-readout">
+                  <div class="scale-kg" id="scale-primary">3.0<small>kg packed</small></div>
+                  <div class="mono" style="text-align: right;">
+                    <div style="font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);" id="scale-sublabel">Allowance remaining</div>
+                    <div style="font-size: 1.15rem; font-weight: 600; color: var(--sky-hover);" id="scale-secondary">12.0 kg spare</div>
+                  </div>
+                </div>
+
+                <div class="scale-track" aria-hidden="true">
+                  <div class="scale-used" id="bar-used" style="width: 20%;">3 kg</div>
+                  <div class="scale-spare" id="bar-spare">
+                    <span id="bar-spare-left">12 kg open</span>
+                    <span id="bar-spare-right">₹100/kg</span>
+                  </div>
+                </div>
+
+                <div class="scale-ticks">
+                  <span>0 KG</span><span>5 KG</span><span>10 KG</span><span>15 KG LIMIT</span>
+                </div>
+
+                <dl class="scale-meta">
+                  <div>
+                    <dt id="meta-1-label">Total Allowance</dt>
+                    <dd id="meta-1-val">15.0 kg</dd>
+                  </div>
+                  <div>
+                    <dt id="meta-2-label">Listed Rate</dt>
+                    <dd id="meta-2-val">₹100 / kg</dd>
+                  </div>
+                  <div>
+                    <dt id="meta-3-label">Counter Benchmark*</dt>
+                    <dd id="meta-3-val">₹350 / kg</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="scale-controls" role="tablist" aria-label="Scale stage selector">
+              <button type="button" class="step-btn is-active" data-set-step="0" role="tab" aria-selected="true">01 · Scale</button>
+              <button type="button" class="step-btn" data-set-step="1" role="tab" aria-selected="false">02 · Match</button>
+              <button type="button" class="step-btn" data-set-step="2" role="tab" aria-selected="false">03 · Settlement</button>
+            </div>
+          </div>
+
+          <!-- Narrative Chapters -->
+          <div>
+            <p class="eyebrow" style="margin-bottom: 1.25rem; color: var(--sky-hover);">How a flight matches</p>
+            <div class="story__steps">
+              <div class="story__step is-active" data-chapter="0">
+                <p class="eyebrow">Step 01</p>
+                <h2>Measure what you don&rsquo;t pack.</h2>
+                <p>A 15 kg domestic ticket with a 3 kg cabin-sized suitcase leaves 12 kg already paid for. List that spare weight in under a minute.</p>
+              </div>
+              <div class="story__step" data-chapter="1">
+                <p class="eyebrow">Step 02</p>
+                <h2>Match the exact same flight.</h2>
+                <p>HEAVY travelers filter by airline, flight number, and departure date—no detours, no strangers on other terminals.</p>
+              </div>
+              <div class="story__step" data-chapter="2">
+                <p class="eyebrow">Step 03</p>
+                <h2>Inspect openly. Settle direct.</h2>
+                <p>Both passengers meet after terminal entry, inspect contents together, tag at the counter, and settle peer-to-peer.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Section Transition (m-cover): Dark Economics Slab -->
+    <div class="m-cover" id="economics">
+      <div class="m-cover__under">
+        <div class="m-cover__inner">
+          <section class="econ">
+            <div class="wrap econ__grid">
+              <div>
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                  <p class="eyebrow" style="color: #7dd3fc;">Unit economics</p>
+                  <span class="tag">ILLUSTRATIVE</span>
+                </div>
+                <h2 data-split>Paying excess fees on a half-empty flight is broken math.</h2>
+                <p class="lead">
+                  Domestic airlines charge steep per-kilo penalties at check-in even when spare allowance already exists inside the same booking manifest.
+                </p>
+              </div>
+
+              <div>
+                <div class="bar-row">
+                  <div class="bar-top">
+                    <div>
+                      <div class="bar-label">Typical airline excess fee</div>
+                      <div class="bar-sub">Illustrative domestic counter range</div>
+                    </div>
+                    <div class="bar-val" style="color: #fff;">₹350–₹500/kg</div>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 100%; background: rgba(255,255,255,0.28);"></div></div>
+                </div>
+
+                <div class="bar-row">
+                  <div class="bar-top">
+                    <div>
+                      <div class="bar-label">Peer-matched Flygage listing</div>
+                      <div class="bar-sub">Seeded demo listing range</div>
+                    </div>
+                    <div class="bar-val" style="color: #38bdf8;">₹70–₹150/kg</div>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 32%; background: #38bdf8;"></div></div>
+                </div>
+
+                <div class="econ-notes">
+                  <div>
+                    <strong>₹1,000</strong>
+                    <span>Earned by a LITE passenger sharing 10 kg at ₹100/kg (zero MVP fee).</span>
+                  </div>
+                  <div>
+                    <strong>~65%</strong>
+                    <span>Simulated savings versus an illustrative ₹350/kg excess counter fee.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Sliding over: Concourse Handover Protocol -->
+      <div class="m-cover__over">
+        <section class="handover-band">
+          <div class="wrap">
+            <p class="eyebrow">Airport advisory protocol</p>
+            <h2 class="display" data-split style="font-size: clamp(1.85rem, 3.6vw, 2.85rem); margin: 0.6rem 0 0;">Three-zone concourse handover</h2>
+
+            <div class="concourse-frame" data-expand>
+              <div class="zones">
+                <div class="zone">
+                  <span class="zone-num">Zone 01 · Entry</span>
+                  <h3>After security gate</h3>
+                  <p>Both passengers clear initial terminal security (CISF) independently using their own boarding passes.</p>
+                </div>
+                <div class="zone">
+                  <span class="zone-num">Zone 02 · Concourse</span>
+                  <h3>Open bag inspection</h3>
+                  <p>Meet inside the public departures hall before check-in. Inspect contents openly; never accept sealed or unidentified items.</p>
+                </div>
+                <div class="zone">
+                  <span class="zone-num">Zone 03 · Counter</span>
+                  <h3>Tag together</h3>
+                  <p>Walk to the airline counter together for weighing and tagging, respecting carrier staff rules immediately.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 4. Seeded Sample Routes Index -->
+    <section id="corridors" class="corridors">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <p class="eyebrow">Initial demo corridors</p>
+              <span class="tag">DEMO DATA</span>
+            </div>
+            <h2 data-split>Sample flights from the MVP</h2>
+          </div>
+          <a href="#waitlist" class="m-link mono" style="font-size: 0.75rem; color: var(--navy);">Request your route &rarr;</a>
+        </div>
+
+        <div class="board" data-reveal="group">
+          <div class="board-row">
+            <span class="board-code">6E-345</span>
+            <span class="board-route">BOM &rarr; DEL</span>
+            <span class="board-muted">IndiGo · 06:30</span>
+            <span class="mono board-muted">12 kg spare</span>
+            <span class="board-rate">₹100/kg</span>
+          </div>
+          <div class="board-row">
+            <span class="board-code">AI-657</span>
+            <span class="board-route">BOM &rarr; BLR</span>
+            <span class="board-muted">Air India · 10:15</span>
+            <span class="mono board-muted">20 kg spare</span>
+            <span class="board-rate">₹90/kg</span>
+          </div>
+          <div class="board-row">
+            <span class="board-code">SG-158</span>
+            <span class="board-route">BOM &rarr; HYD</span>
+            <span class="board-muted">SpiceJet · 08:00</span>
+            <span class="mono board-muted">11 kg spare</span>
+            <span class="board-rate">₹80/kg</span>
+          </div>
+          <div class="board-row">
+            <span class="board-code">UK-855</span>
+            <span class="board-route">DEL &rarr; BLR</span>
+            <span class="board-muted">Vistara · 14:30</span>
+            <span class="mono board-muted">13 kg spare</span>
+            <span class="board-rate">₹150/kg</span>
+          </div>
+          <div class="board-row">
+            <span class="board-code">QP-1403</span>
+            <span class="board-route">BLR &rarr; MAA</span>
+            <span class="board-muted">Akasa Air · 16:00</span>
+            <span class="mono board-muted">12 kg spare</span>
+            <span class="board-rate">₹70/kg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Split Calculator -->
+    <section class="calc-band">
+      <div class="wrap calc-grid">
+        <div>
+          <p class="eyebrow">Savings estimator</p>
+          <h2 class="display" style="font-size: clamp(1.85rem, 3.3vw, 2.6rem); margin: 0.5rem 0 0.75rem;">Estimate your split</h2>
+          <p style="color: var(--muted); font-size: 0.95rem; max-width: 38ch; margin: 0;">
+            Slide weight and rate to see simulated peer value versus an illustrative ₹350/kg airline excess fee.
+          </p>
+
+          <div class="slider-block">
+            <div class="slider-label">
+              <label for="calc-kg" class="eyebrow">Spare weight shared</label>
+              <span class="mono" style="font-weight: 600;" id="calc-kg-val">10 kg</span>
+            </div>
+            <input id="calc-kg" type="range" min="1" max="20" step="1" value="10" class="range" />
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-label">
+              <label for="calc-rate" class="eyebrow">Agreed rate per kg</label>
+              <span class="mono" style="font-weight: 600;" id="calc-rate-val">₹100 / kg</span>
+            </div>
+            <input id="calc-rate" type="range" min="60" max="250" step="10" value="100" class="range" />
+          </div>
+        </div>
+
+        <div class="ledger">
+          <div class="ledger-row">
+            <div>
+              <div style="font-weight: 500; font-size: 0.95rem;">LITE traveler receives</div>
+              <div style="font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem;">Direct P2P settlement</div>
+            </div>
+            <div class="ledger-val" style="color: var(--navy);" id="out-earn">₹1,000</div>
+          </div>
+          <div class="ledger-row">
+            <div>
+              <div style="font-weight: 500; font-size: 0.95rem;">HEAVY traveler saves</div>
+              <div style="font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem;">vs <span id="out-airline">₹3,500</span> illustrative counter fee</div>
+            </div>
+            <div class="ledger-val" style="color: var(--green);" id="out-save">₹2,500</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Safety & FAQ -->
+    <section id="faq" class="faq-band">
+      <div class="wrap faq-grid">
+        <div>
+          <p class="eyebrow">Governance &amp; safety</p>
+          <h2 class="display" style="font-size: clamp(1.85rem, 3.2vw, 2.5rem); margin: 0.5rem 0 0.75rem;">Built honestly around aviation rules.</h2>
+          <p style="color: var(--muted); font-size: 0.92rem; line-height: 1.65; max-width: 38ch; margin: 0;">
+            No airline currently endorses or authorizes baggage sharing across separate tickets. Flygage exists to validate demand safely first.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="m-acc">
+            <summary>Can I actually transfer baggage allowance today?</summary>
+            <p>No. This launch page and MVP prototype are strictly for concept validation and waitlist research. Unused allowances are not legally transferable between separate passengers without explicit airline approval.</p>
+          </details>
+          <details class="m-acc">
+            <summary>What data does Flygage collect?</summary>
+            <p>Waitlist sign-ups only ask for an email address and preferred role (LITE, HEAVY, or Both). We never collect PNR numbers, passport identifiers, boarding passes, or payment details.</p>
+          </details>
+          <details class="m-acc">
+            <summary>How do airlines fit into the roadmap?</summary>
+            <p>Every carrier policy defaults to UNKNOWN until officially verified in writing. Any production launch would require explicit airline approval before enabling real listings.</p>
+          </details>
+          <details class="m-acc">
+            <summary>Is Flygage free to join for early access?</summary>
+            <p>Yes. Early-access members receive invites as soon as pilot simulations open on major Indian domestic corridors.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Closing Waitlist Band -->
+    <section id="waitlist" class="closing">
+      <div class="wrap">
+        <p class="eyebrow" style="color: #7dd3fc;">Early access</p>
+        <h2>Travel lighter. Pay less for weight.</h2>
+        <p style="color: #b6c5d8; max-width: 46ch; margin: 0 0 2rem; font-size: 1rem; line-height: 1.6;">
+          Leave your email to get access when the interactive Flygage sandbox opens on your route.
+        </p>
+
+        <form class="waitlist-card" style="margin-top: 0;" data-waitlist-form novalidate>
+          <div class="waitlist-row">
+            <label for="closing-email" class="sr-only">Email address</label>
+            <input id="closing-email" name="email" type="email" class="wl-input" placeholder="you@domain.com" autocomplete="email" required />
+            <button type="submit" class="m-btn m-btn--sky" data-magnetic="0.2">
+              <span class="m-btn__label" data-label="Reserve spot">Reserve spot</span>
+            </button>
+          </div>
+          <p class="wl-msg" aria-live="polite">Saved locally in this static demo build. Connect Formspree or your API in <span class="mono">landing/index.html</span>.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Flygage · Concept Validation Launch Page</span>
+      <span>No real baggage transfers facilitated · Simulation only</span>
+    </div>
+  </footer>
+
+  <!-- Interactive & Motion Controller -->
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const fmtINR = (n) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n);
+
+      /* ── Theme Toggle ── */
+      const toggle = document.getElementById('theme-toggle');
+      const sun = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+      const syncIcons = () => {
+        const dark = html.classList.contains('dark');
+        sun.style.display = dark ? 'block' : 'none';
+        moon.style.display = dark ? 'none' : 'block';
+        const earn = document.getElementById('out-earn');
+        if (earn) earn.style.color = dark ? '#7dd3fc' : '#1e3a5f';
+      };
+      syncIcons();
+      toggle.addEventListener('click', () => {
+        html.classList.toggle('dark');
+        try { localStorage.setItem('flygage-theme', html.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+        syncIcons();
+      });
+
+      /* ── Waitlist Forms (local demo storage + pluggable endpoint) ── */
+      let selectedRole = 'both';
+      const roleButtons = Array.from(document.querySelectorAll('.role-tab'));
+      roleButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedRole = btn.dataset.role;
+          roleButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        });
+      });
+
+      document.querySelectorAll('[data-waitlist-form]').forEach((form) => {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const input = form.querySelector('input[type="email"]');
+          const btn = form.querySelector('button[type="submit"]');
+          const label = btn.querySelector('.m-btn__label');
+          const msg = form.querySelector('.wl-msg');
+          const email = (input.value || '').trim();
+
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            msg.textContent = 'Enter a valid email address.';
+            msg.className = 'wl-msg is-err';
+            input.focus();
+            return;
+          }
+
+          const before = label.textContent;
+          const setBtn = (t) => { label.textContent = t; label.dataset.label = t; };
+          btn.style.width = btn.offsetWidth + 'px';
+          btn.setAttribute('aria-busy', 'true');
+          setBtn('Saving...');
+
+          // TODO: replace this block with fetch('https://formspree.io/f/YOUR_ID', ...) or your API
+          await new Promise((r) => setTimeout(r, 260));
+          try {
+            const list = JSON.parse(localStorage.getItem('flygage-waitlist') || '[]');
+            if (!list.some((item) => item.email === email)) {
+              list.push({ email, role: selectedRole, at: new Date().toISOString() });
+              localStorage.setItem('flygage-waitlist', JSON.stringify(list));
+            }
+          } catch (err) {}
+
+          btn.removeAttribute('aria-busy');
+          setBtn('Reserved');
+          input.value = '';
+          msg.textContent = `Saved ${email} (${selectedRole.toUpperCase()}) for early access.`;
+          msg.className = 'wl-msg is-ok';
+          setTimeout(() => { setBtn(before); btn.style.width = ''; }, 2400);
+        });
+      });
+
+      /* ── Savings Calculator ── */
+      const kgInput = document.getElementById('calc-kg');
+      const rateInput = document.getElementById('calc-rate');
+      const updateCalc = () => {
+        const kg = Number(kgInput.value);
+        const rate = Number(rateInput.value);
+        const earn = kg * rate;
+        const airline = kg * 350;
+        document.getElementById('calc-kg-val').textContent = `${kg} kg`;
+        document.getElementById('calc-rate-val').textContent = `${fmtINR(rate)} / kg`;
+        document.getElementById('out-earn').textContent = fmtINR(earn);
+        document.getElementById('out-airline').textContent = fmtINR(airline);
+        document.getElementById('out-save').textContent = fmtINR(Math.max(0, airline - earn));
+      };
+      kgInput.addEventListener('input', updateCalc);
+      rateInput.addEventListener('input', updateCalc);
+      updateCalc();
+
+      /* ── Check-in Scale Interactive States ── */
+      const STATES = [
+        {
+          primary: '3.0<small>kg packed</small>',
+          sublabel: 'Allowance remaining',
+          secondary: '12.0 kg spare',
+          usedW: '20%',
+          usedText: '3 kg',
+          spareLeft: '12 kg open',
+          spareRight: '₹100/kg',
+          m1: ['Total Allowance', '15.0 kg'],
+          m2: ['Listed Rate', '₹100 / kg'],
+          m3: ['Counter Benchmark*', '₹350 / kg'],
+        },
+        {
+          primary: '10.0<small>kg requested</small>',
+          sublabel: 'Matched flight',
+          secondary: 'IndiGo 6E-345',
+          usedW: '20%',
+          usedText: 'LITE 3',
+          spareLeft: 'HEAVY 10 kg matched',
+          spareRight: '2 kg left',
+          m1: ['Exact Flight', '6E-345'],
+          m2: ['Route', 'BOM → DEL'],
+          m3: ['Inspection', 'Concourse'],
+        },
+        {
+          primary: '₹2,500<small>saved</small>',
+          sublabel: 'LITE earns directly',
+          secondary: '₹1,000 P2P',
+          usedW: '30%',
+          usedText: '₹1,000',
+          spareLeft: 'Saved vs ₹3,500 airline fee',
+          spareRight: '-71%',
+          m1: ['P2P Total', '₹1,000'],
+          m2: ['Airline Est.*', '₹3,500'],
+          m3: ['Platform Fee', '₹0 (MVP)'],
+        },
+      ];
+
+      let activeStep = -1;
+      const setStep = (idx) => {
+        if (idx === activeStep) return;
+        activeStep = idx;
+        const st = STATES[idx];
+        document.getElementById('scale-primary').innerHTML = st.primary;
+        document.getElementById('scale-sublabel').textContent = st.sublabel;
+        document.getElementById('scale-secondary').textContent = st.secondary;
+        const used = document.getElementById('bar-used');
+        used.style.width = st.usedW;
+        used.textContent = st.usedText;
+        document.getElementById('bar-spare-left').textContent = st.spareLeft;
+        document.getElementById('bar-spare-right').textContent = st.spareRight;
+        document.getElementById('meta-1-label').textContent = st.m1[0];
+        document.getElementById('meta-1-val').textContent = st.m1[1];
+        document.getElementById('meta-2-label').textContent = st.m2[0];
+        document.getElementById('meta-2-val').textContent = st.m2[1];
+        document.getElementById('meta-3-label').textContent = st.m3[0];
+        document.getElementById('meta-3-val').textContent = st.m3[1];
+        document.querySelectorAll('.story__step').forEach((el, i) => el.classList.toggle('is-active', i === idx));
+        document.querySelectorAll('[data-set-step]').forEach((btn, i) => {
+          btn.classList.toggle('is-active', i === idx);
+          btn.setAttribute('aria-selected', String(i === idx));
+        });
+      };
+
+      document.querySelectorAll('[data-set-step]').forEach((btn) => {
+        btn.addEventListener('click', () => setStep(Number(btn.dataset.setStep)));
+      });
+
+      /* ── GSAP + ScrollTrigger + Lenis Initialization ── */
+      window.addEventListener('DOMContentLoaded', () => {
+        const gsap = window.gsap;
+        const ScrollTrigger = window.ScrollTrigger;
+        const SplitText = window.SplitText;
+        if (!gsap || !ScrollTrigger) {
+          html.classList.remove('motion');
+          return;
+        }
+        gsap.registerPlugin(...[ScrollTrigger, SplitText].filter(Boolean));
+        const mm = gsap.matchMedia();
+
+        mm.add({ ok: '(prefers-reduced-motion: no-preference)', fine: '(hover: hover) and (pointer: fine)', wide: '(min-width: 820px)' }, (ctx) => {
+          const { ok, fine } = ctx.conditions;
+          html.classList.toggle('motion', ok);
+          html.classList.add('motion-ready');
+          if (!ok) return;
+
+          const off = [];
+          let lenis;
+          if (fine && window.Lenis) {
+            lenis = new window.Lenis({ lerp: 0.14, anchors: true });
+            const raf = (t) => lenis.raf(t * 1000);
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add(raf);
+            gsap.ticker.lagSmoothing(0);
+            off.push(() => { gsap.ticker.remove(raf); lenis.destroy(); });
+          }
+
+          // Pinned scale walkthrough
+          const story = document.querySelector('#how');
+          if (story && window.innerWidth >= 820) {
+            ScrollTrigger.create({
+              trigger: story, start: 'top top', end: 'bottom bottom', scrub: true,
+              onUpdate: (self) => setStep(Math.min(2, Math.floor(self.progress * 3))),
+            });
+          }
+
+          // Split headlines
+          if (SplitText) {
+            document.querySelectorAll('[data-split]').forEach((el) => {
+              SplitText.create(el, {
+                type: 'lines', mask: 'lines', linesClass: 'm-line', autoSplit: true,
+                onSplit(self) {
+                  el.classList.add('is-ready');
+                  return gsap.from(self.lines, {
+                    yPercent: 112, duration: 0.65, ease: 'expo.out', stagger: 0.06,
+                    scrollTrigger: { trigger: el, start: 'clamp(top 88%)', once: true },
+                  });
+                },
+              });
+            });
+          }
+
+          // Departure board group entrance
+          document.querySelectorAll('[data-reveal="group"]').forEach((el) => {
+            gsap.fromTo(el.children, { opacity: 0, y: 12 }, {
+              opacity: 1, y: 0, duration: 0.45, ease: 'expo.out', stagger: 0.05, clearProps: 'opacity,transform',
+              scrollTrigger: { trigger: el, start: 'clamp(top 88%)', once: true },
+            });
+            el.classList.add('is-ready');
+          });
+
+          // Cover transition
+          document.querySelectorAll('.m-cover').forEach((wrap) => {
+            const under = wrap.querySelector('.m-cover__under');
+            const over = wrap.querySelector('.m-cover__over');
+            const inner = wrap.querySelector('.m-cover__inner');
+            if (!under || !over) return;
+            const fit = () => under.style.setProperty('--m-stick', Math.min(0, innerHeight - under.offsetHeight) + 'px');
+            fit();
+            ScrollTrigger.addEventListener('refreshInit', fit);
+            if (inner) {
+              gsap.to(inner, {
+                scale: 0.94, opacity: 0.55, ease: 'none',
+                scrollTrigger: { trigger: over, start: 'top bottom', end: 'top top', scrub: true },
+              });
+            }
+            off.push(() => ScrollTrigger.removeEventListener('refreshInit', fit));
+          });
+
+          // Expanding concourse handover frame
+          document.querySelectorAll('[data-expand]').forEach((el) => {
+            gsap.fromTo(el, { clipPath: 'inset(6% 7% 6% 7% round 10px)' }, {
+              clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
+              scrollTrigger: { trigger: el, start: 'top 84%', end: 'top 20%', scrub: true },
+            });
+          });
+
+          // Header yields down, returns up
+          const hdr = document.querySelector('[data-header]');
+          let lastY = scrollY;
+          const onScroll = () => {
+            const y = scrollY;
+            if (Math.abs(y - lastY) < 6) return;
+            hdr.classList.toggle('is-away', y > lastY && y > innerHeight * 0.65);
+            lastY = y;
+          };
+          addEventListener('scroll', onScroll, { passive: true });
+          off.push(() => removeEventListener('scroll', onScroll));
+
+          // Magnetic buttons + quiet cursor companion
+          if (fine) {
+            document.querySelectorAll('[data-magnetic]').forEach((el) => {
+              const x = gsap.quickTo(el, 'x', { duration: 0.45, ease: 'power3' });
+              const y = gsap.quickTo(el, 'y', { duration: 0.45, ease: 'power3' });
+              const cap = (v) => Math.max(-10, Math.min(10, v));
+              el.addEventListener('pointermove', (e) => {
+                const r = el.getBoundingClientRect();
+                x(cap((e.clientX - (r.left - gsap.getProperty(el, 'x')) - r.width / 2) * 0.2));
+                y(cap((e.clientY - (r.top - gsap.getProperty(el, 'y')) - r.height / 2) * 0.2));
+              });
+              el.addEventListener('pointerleave', () => { x(0); y(0); });
+            });
+
+            const cur = document.createElement('div');
+            const dot = document.createElement('div');
+            cur.className = 'm-cursor'; dot.className = 'm-cursor__dot';
+            cur.setAttribute('aria-hidden', 'true');
+            cur.append(dot); document.body.append(cur);
+            const cx = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3' });
+            const cy = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
+            addEventListener('pointermove', (e) => {
+              const hit = e.target.closest && e.target.closest('[data-cursor]');
+              if (hit) dot.textContent = hit.dataset.cursor;
+              cur.classList.toggle('is-on', !!hit);
+              cx(e.clientX); cy(e.clientY);
+            }, { passive: true });
+            off.push(() => cur.remove());
+          }
+
+          return () => off.forEach((f) => f && f());
+        });
+
+        document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+      });
+    })();
+  </script>
+</body>
+</html>
