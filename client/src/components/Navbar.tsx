@@ -97,19 +97,21 @@ export default function Navbar() {
       ? [{ href: "/admin", label: "Admin", icon: Shield }]
       : [
           { href: "/#how-it-works", label: "How it works", icon: null },
+          { href: "/routes", label: "Flights", icon: null },
+          { href: "/calculator", label: "Calculator", icon: null },
           { href: "/safety", label: "Safety", icon: null },
         ];
 
   return (
     <header
       data-header
-      className="sticky top-0 z-40 bg-[#f4f6f9]/92 dark:bg-[#08111d]/92 backdrop-blur-md border-b border-[#d8e0ea] dark:border-[#1e3046]"
+      className="sticky top-0 z-40 bg-[#F8F5ED]/94 dark:bg-[#0A1324]/94 backdrop-blur-md border-b border-[#E2DACB] dark:border-[#1F304D]"
     >
       <div className="max-w-7xl mx-auto section-gutter">
-        <div className="flex items-center justify-between h-16">
-          {/* Locked Logo */}
+        <div className="flex items-center justify-between h-[72px] gap-4">
+          {/* Official Flygage Logo */}
           <Link to="/" className="shrink-0 focus-visible:rounded-sm">
-            <Logo />
+            <Logo size="md" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -117,10 +119,10 @@ export default function Navbar() {
             {navLinks.map(({ href, label, icon: Icon }) => {
               const isHash = href.startsWith("/#");
               const isActive = !isHash && location.pathname.startsWith(href);
-              const classes = `inline-flex items-center gap-1.5 px-3 py-2 rounded-[4px] text-sm font-medium transition-colors ${
+              const classes = `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[4px] font-display text-[13px] font-medium tracking-[0.005em] transition-colors ${
                 isActive
-                  ? "text-[#1e3a5f] dark:text-[#38bdf8] bg-[#1e3a5f]/8 dark:bg-sky-500/10"
-                  : "text-[#4d6075] dark:text-[#8da2b8] hover:text-[#0d1b2a] dark:hover:text-[#edf2f7]"
+                  ? "text-[#101D35] dark:text-[#D6B77A] bg-[#101D35]/[0.06] dark:bg-[#D6B77A]/10"
+                  : "text-[#4D5E73] dark:text-[#9EB0C7] hover:text-[#101D35] dark:hover:text-[#F8F5ED]"
               }`;
               return isHash ? (
                 <a key={href} href={href} className={classes}>
@@ -136,11 +138,11 @@ export default function Navbar() {
           </nav>
 
           {/* Right Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2.5">
             <button
               type="button"
               onClick={toggleTheme}
-              className="w-9 h-9 inline-flex items-center justify-center rounded-[4px] text-[#4d6075] hover:text-[#0d1b2a] hover:bg-black/5 dark:text-[#8da2b8] dark:hover:text-[#edf2f7] dark:hover:bg-white/5 transition-colors"
+              className="w-9 h-9 inline-flex items-center justify-center rounded-[4px] text-[#4D5E73] hover:text-[#101D35] hover:bg-black/5 dark:text-[#9EB0C7] dark:hover:text-[#F8F5ED] dark:hover:bg-white/5 transition-colors"
               title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
               aria-label="Toggle color theme"
             >
@@ -152,11 +154,11 @@ export default function Navbar() {
                 <Link
                   to="/notifications"
                   aria-label="Notifications"
-                  className="relative w-9 h-9 inline-flex items-center justify-center rounded-[4px] text-[#4d6075] hover:text-[#0d1b2a] hover:bg-black/5 dark:text-[#8da2b8] dark:hover:text-[#edf2f7] dark:hover:bg-white/5 transition-colors"
+                  className="relative w-9 h-9 inline-flex items-center justify-center rounded-[4px] text-[#4D5E73] hover:text-[#101D35] hover:bg-black/5 dark:text-[#9EB0C7] dark:hover:text-[#F8F5ED] dark:hover:bg-white/5 transition-colors"
                 >
                   <Bell className="w-4 h-4" />
                   {unreadCount > 0 && (
-                    <span className="absolute top-1.5 right-1.5 min-w-[14px] h-[14px] px-1 bg-[#0ea5e9] text-white text-[9px] font-mono font-semibold rounded-full flex items-center justify-center">
+                    <span className="absolute top-1.5 right-1.5 min-w-[14px] h-[14px] px-1 bg-[#D6B77A] text-[#101D35] text-[9px] font-mono font-bold rounded-full flex items-center justify-center">
                       {unreadCount > 9 ? "9+" : unreadCount}
                     </span>
                   )}
@@ -166,51 +168,59 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={() => setMenuOpen(!menuOpen)}
-                    className="inline-flex items-center gap-2 pl-1.5 pr-2.5 h-9 rounded-[4px] border border-transparent hover:border-[#d8e0ea] dark:hover:border-[#1e3046] hover:bg-white/70 dark:hover:bg-white/5 transition-colors"
+                    className="inline-flex items-center gap-2 pl-1.5 pr-2.5 h-9 rounded-[4px] border border-transparent hover:border-[#E2DACB] dark:hover:border-[#1F304D] hover:bg-white/70 dark:hover:bg-white/5 transition-colors"
                   >
-                    <span className="w-7 h-7 rounded-[4px] bg-[#1e3a5f] dark:bg-[#0ea5e9] text-white dark:text-[#08111d] flex items-center justify-center font-mono text-[11px] font-semibold">
+                    <span className="w-7 h-7 rounded-[4px] bg-[#101D35] dark:bg-[#D6B77A] text-[#F8F5ED] dark:text-[#101D35] flex items-center justify-center font-display text-[11px] font-semibold">
                       {getInitials(user.fullName)}
                     </span>
-                    <span className="hidden sm:block text-sm font-medium text-[#0d1b2a] dark:text-[#edf2f7] max-w-24 truncate">
+                    <span className="hidden sm:block text-sm font-medium text-[#101D35] dark:text-[#F8F5ED] max-w-24 truncate">
                       {user.fullName.split(" ")[0]}
                     </span>
                     <span className="hidden sm:inline-flex">
                       <RoleBadge role={user.role} />
                     </span>
-                    <ChevronDown className="w-3.5 h-3.5 text-[#7c8ea3]" />
+                    <ChevronDown className="w-3.5 h-3.5 text-[#7E8C9E]" />
                   </button>
 
                   {menuOpen && (
-                    <div className="absolute right-0 top-full mt-2 w-60 bg-white dark:bg-[#0e1b2c] rounded-md shadow-xl border border-[#d8e0ea] dark:border-[#1e3046] py-1.5 z-50 animate-fade-in">
-                      <div className="px-3.5 py-2.5 border-b border-[#e6ecf2] dark:border-[#17283d]">
-                        <p className="text-sm font-semibold text-[#0d1b2a] dark:text-[#edf2f7] truncate">
+                    <div className="absolute right-0 top-full mt-2 w-60 bg-white dark:bg-[#101D35] rounded-md shadow-xl border border-[#E2DACB] dark:border-[#1F304D] py-1.5 z-50 animate-fade-in">
+                      <div className="px-3.5 py-2.5 border-b border-[#EFEADE] dark:border-[#1A2B45]">
+                        <p className="font-display text-sm font-semibold text-[#101D35] dark:text-[#F8F5ED] truncate">
                           {user.fullName}
                         </p>
-                        <p className="text-xs font-mono text-[#4d6075] dark:text-[#8da2b8] truncate mt-0.5">
+                        <p className="text-xs font-mono text-[#4D5E73] dark:text-[#9EB0C7] truncate mt-0.5">
                           {user.email}
                         </p>
                       </div>
 
                       {user.role !== "admin" && (
-                        <div className="px-3.5 py-2.5 border-b border-[#e6ecf2] dark:border-[#17283d]">
-                          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8] mb-2">
+                        <div className="px-3.5 py-2.5 border-b border-[#EFEADE] dark:border-[#1A2B45]">
+                          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#4D5E73] dark:text-[#9EB0C7] mb-2">
                             Active role
                           </p>
                           <div className="grid grid-cols-2 gap-1.5">
-                            {(["lite", "heavy"] as const).map((role) => (
-                              <button
-                                key={role}
-                                type="button"
-                                onClick={() => handleSwitchRole(role)}
-                                className={`h-8 rounded-[4px] font-mono text-[11px] font-medium uppercase tracking-wider border transition-colors ${
-                                  user.role === role
-                                    ? "bg-[#1e3a5f] text-white border-[#1e3a5f] dark:bg-[#0ea5e9] dark:text-[#08111d] dark:border-[#0ea5e9]"
-                                    : "text-[#4d6075] dark:text-[#8da2b8] border-[#d8e0ea] dark:border-[#1e3046] hover:border-[#1e3a5f]/50"
-                                }`}
-                              >
-                                {role}
-                              </button>
-                            ))}
+                            <button
+                              type="button"
+                              onClick={() => handleSwitchRole("lite")}
+                              className={`h-8 rounded-[4px] font-display text-[11px] font-semibold uppercase tracking-wider border transition-colors ${
+                                user.role === "lite"
+                                  ? "bg-[#263D5B] text-[#F8F5ED] border-[#263D5B]"
+                                  : "text-[#4D5E73] dark:text-[#9EB0C7] border-[#E2DACB] dark:border-[#1F304D] hover:border-[#263D5B]"
+                              }`}
+                            >
+                              LITE
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleSwitchRole("heavy")}
+                              className={`h-8 rounded-[4px] font-display text-[11px] font-semibold uppercase tracking-wider border transition-colors ${
+                                user.role === "heavy"
+                                  ? "bg-[#D6B77A] text-[#101D35] border-[#D6B77A]"
+                                  : "text-[#4D5E73] dark:text-[#9EB0C7] border-[#E2DACB] dark:border-[#1F304D] hover:border-[#D6B77A]"
+                              }`}
+                            >
+                              HEAVY
+                            </button>
                           </div>
                         </div>
                       )}
@@ -218,9 +228,9 @@ export default function Navbar() {
                       <Link
                         to="/profile"
                         onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#0d1b2a] dark:text-[#edf2f7] hover:bg-[#f4f6f9] dark:hover:bg-white/5 transition-colors"
+                        className="flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#101D35] dark:text-[#F8F5ED] hover:bg-[#F8F5ED] dark:hover:bg-white/5 transition-colors"
                       >
-                        <User className="w-4 h-4 text-[#4d6075] dark:text-[#8da2b8]" />
+                        <User className="w-4 h-4 text-[#4D5E73] dark:text-[#9EB0C7]" />
                         Profile
                       </Link>
                       <button
@@ -239,13 +249,13 @@ export default function Navbar() {
               <div className="flex items-center gap-2">
                 <Link
                   to="/login"
-                  className="text-sm font-medium text-[#4d6075] dark:text-[#8da2b8] hover:text-[#0d1b2a] dark:hover:text-[#edf2f7] px-3 py-2 transition-colors"
+                  className="font-display text-[13px] font-medium text-[#4D5E73] dark:text-[#9EB0C7] hover:text-[#101D35] dark:hover:text-[#F8F5ED] px-3 py-2 transition-colors"
                 >
                   Sign in
                 </Link>
                 <Link
                   to="/register"
-                  className="m-btn inline-flex items-center h-9 px-4 rounded-[4px] bg-[#1e3a5f] dark:bg-[#0ea5e9] text-white dark:text-[#08111d] text-sm font-medium hover:bg-[#152b47] dark:hover:bg-[#38bdf8] [--m-btn-ink:#ffffff] dark:[--m-btn-ink:#08111d]"
+                  className="m-btn inline-flex items-center h-9 px-4 rounded-[4px] bg-[#101D35] dark:bg-[#D6B77A] text-[#F8F5ED] dark:text-[#101D35] font-display text-[13px] font-semibold hover:bg-[#1A2D4F] dark:hover:bg-[#DEC48E] [--m-btn-ink:#F8F5ED] dark:[--m-btn-ink:#101D35]"
                 >
                   <span className="m-btn__label" data-label="Get started">
                     Get started
@@ -257,7 +267,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden w-9 h-9 inline-flex items-center justify-center rounded-[4px] text-[#4d6075] dark:text-[#8da2b8] hover:bg-black/5 dark:hover:bg-white/5"
+              className="md:hidden w-9 h-9 inline-flex items-center justify-center rounded-[4px] text-[#4D5E73] dark:text-[#9EB0C7] hover:bg-black/5 dark:hover:bg-white/5"
               aria-label="Toggle navigation menu"
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -268,7 +278,7 @@ export default function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-[#d8e0ea] dark:border-[#1e3046] bg-[#f4f6f9] dark:bg-[#08111d] section-gutter py-3 space-y-1">
+        <div className="md:hidden border-t border-[#E2DACB] dark:border-[#1F304D] bg-[#F8F5ED] dark:bg-[#0A1324] section-gutter py-3 space-y-1">
           {navLinks.map(({ href, label, icon: Icon }) => {
             const isHash = href.startsWith("/#");
             return isHash ? (
@@ -276,7 +286,7 @@ export default function Navbar() {
                 key={href}
                 href={href}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 px-3 py-2.5 rounded-[4px] text-sm font-medium text-[#0d1b2a] dark:text-[#edf2f7] hover:bg-black/5 dark:hover:bg-white/5"
+                className="flex items-center gap-2 px-3 py-2.5 rounded-[4px] font-display text-sm font-medium text-[#101D35] dark:text-[#F8F5ED] hover:bg-black/5 dark:hover:bg-white/5"
               >
                 {label}
               </a>
@@ -285,10 +295,10 @@ export default function Navbar() {
                 key={href}
                 to={href}
                 onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-2 px-3 py-2.5 rounded-[4px] text-sm font-medium ${
+                className={`flex items-center gap-2 px-3 py-2.5 rounded-[4px] font-display text-sm font-medium ${
                   location.pathname.startsWith(href)
-                    ? "bg-[#1e3a5f]/10 text-[#1e3a5f] dark:bg-sky-500/15 dark:text-[#38bdf8]"
-                    : "text-[#4d6075] dark:text-[#8da2b8]"
+                    ? "bg-[#101D35]/[0.06] text-[#101D35] dark:bg-[#D6B77A]/12 dark:text-[#D6B77A]"
+                    : "text-[#4D5E73] dark:text-[#9EB0C7]"
                 }`}
               >
                 {Icon && <Icon className="w-4 h-4" />}

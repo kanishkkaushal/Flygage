@@ -98,14 +98,14 @@ export default function CreateListingPage() {
 
   return (
     <div className="max-w-2xl mx-auto section-gutter py-10 space-y-6">
-      <div className="pb-6 border-b border-[#d8e0ea] dark:border-[#1e3046]">
-        <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#4d6075] dark:text-[#8da2b8] mb-2">
+      <div className="pb-6 border-b border-[#E2DACB] dark:border-[#1F304D]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#4D5E73] dark:text-[#9EB0C7] mb-2">
           LITE Supply Entry
         </p>
-        <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+        <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#101D35] dark:text-[#F8F5ED]">
           List spare baggage capacity
         </h1>
-        <p className="text-sm text-[#4d6075] dark:text-[#8da2b8] mt-1">
+        <p className="text-sm text-[#4D5E73] dark:text-[#9EB0C7] mt-1">
           Enter your flight details and unused checked weight.
         </p>
       </div>
@@ -113,8 +113,8 @@ export default function CreateListingPage() {
       <SimulationNotice />
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        <section className="bg-white dark:bg-[#0e1b2c] rounded-md border border-[#d8e0ea] dark:border-[#1e3046] p-6 space-y-4">
-          <h2 className="font-display text-base font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+        <section className="bg-white dark:bg-[#101D35] rounded-md border border-[#E2DACB] dark:border-[#1F304D] p-6 space-y-4">
+          <h2 className="font-display text-base font-semibold text-[#101D35] dark:text-[#F8F5ED]">
             Flight information
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -186,8 +186,8 @@ export default function CreateListingPage() {
           </div>
         </section>
 
-        <section className="bg-white dark:bg-[#0e1b2c] rounded-md border border-[#d8e0ea] dark:border-[#1e3046] p-6 space-y-4">
-          <h2 className="font-display text-base font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+        <section className="bg-white dark:bg-[#101D35] rounded-md border border-[#E2DACB] dark:border-[#1F304D] p-6 space-y-4">
+          <h2 className="font-display text-base font-semibold text-[#101D35] dark:text-[#F8F5ED]">
             Baggage capacity
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -246,8 +246,8 @@ export default function CreateListingPage() {
           </Field>
         </section>
 
-        <section className="bg-white dark:bg-[#0e1b2c] rounded-md border border-[#d8e0ea] dark:border-[#1e3046] p-6 space-y-4">
-          <h2 className="font-display text-base font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+        <section className="bg-white dark:bg-[#101D35] rounded-md border border-[#E2DACB] dark:border-[#1F304D] p-6 space-y-4">
+          <h2 className="font-display text-base font-semibold text-[#101D35] dark:text-[#F8F5ED]">
             Pricing &amp; notes
           </h2>
           <Field label="Asking Price per kg (INR)" error={errors.pricePerKg}>

@@ -62,20 +62,19 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto section-gutter py-10 space-y-6">
-      <div className="pb-6 border-b border-[#d8e0ea] dark:border-[#1e3046]">
-        <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#4d6075] dark:text-[#8da2b8] mb-1.5">
-          Passenger manifest
+    <div className="max-w-2xl mx-auto section-gutter py-12 space-y-6">
+      <div className="pb-6 border-b border-[#E2DACB] dark:border-[#1F304D]">
+        <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#8A6A2F] dark:text-[#D6B77A] mb-1.5">
+          Account
         </p>
-        <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#101D35] dark:text-[#F8F5ED]">
           My profile
         </h1>
       </div>
 
-      {/* Identity card */}
-      <section className="bg-white dark:bg-[#0e1b2c] border border-[#d8e0ea] dark:border-[#1e3046] rounded-md p-6">
+      <section className="bg-white dark:bg-[#101D35] border border-[#E2DACB] dark:border-[#1F304D] rounded-md p-6">
         <div className="flex items-start gap-5">
-          <div className="w-16 h-16 rounded-md bg-[#1e3a5f] dark:bg-[#0ea5e9] text-white dark:text-[#08111d] flex items-center justify-center font-mono text-xl font-semibold shrink-0">
+          <div className="w-16 h-16 rounded-md bg-[#101D35] dark:bg-[#263D5B] text-[#F8F5ED] border border-[#D6B77A]/35 flex items-center justify-center font-display text-xl font-bold shrink-0">
             {getInitials(user.fullName)}
           </div>
           <div className="flex-1 min-w-0 space-y-2">
@@ -86,11 +85,11 @@ export default function ProfilePage() {
                 placeholder="Your full name"
               />
             ) : (
-              <h2 className="font-display text-xl font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+              <h2 className="font-display text-xl font-semibold text-[#101D35] dark:text-[#F8F5ED]">
                 {user.fullName}
               </h2>
             )}
-            <p className="font-mono text-xs text-[#4d6075] dark:text-[#8da2b8]">{user.email}</p>
+            <p className="font-mono text-xs text-[#4D5E73] dark:text-[#9EB0C7]">{user.email}</p>
             <div className="flex items-center gap-2 flex-wrap pt-1">
               <RoleBadge role={user.role} />
               {user.phoneVerified && (
@@ -137,44 +136,42 @@ export default function ProfilePage() {
         </div>
       </section>
 
-      {/* Metrics row */}
-      <div className="grid grid-cols-3 bg-white dark:bg-[#0e1b2c] border border-[#d8e0ea] dark:border-[#1e3046] rounded-md divide-x divide-[#e6ecf2] dark:divide-[#17283d] tabular">
+      <div className="grid grid-cols-3 bg-white dark:bg-[#101D35] border border-[#E2DACB] dark:border-[#1F304D] rounded-md divide-x divide-[#EFEADE] dark:divide-[#1A2B45] tabular">
         <div className="p-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#4D5E73] dark:text-[#9EB0C7]">
             Rating
           </p>
-          <p className="font-display text-2xl font-semibold text-[#0d1b2a] dark:text-[#edf2f7] mt-1">
+          <p className="font-display text-2xl font-semibold text-[#101D35] dark:text-[#F8F5ED] mt-1">
             {formatRating(user.rating)}
           </p>
         </div>
         <div className="p-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#4D5E73] dark:text-[#9EB0C7]">
             Reviews
           </p>
-          <p className="font-display text-2xl font-semibold text-[#0d1b2a] dark:text-[#edf2f7] mt-1">
+          <p className="font-display text-2xl font-semibold text-[#101D35] dark:text-[#F8F5ED] mt-1">
             {user.ratingCount}
           </p>
         </div>
         <div className="p-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#4D5E73] dark:text-[#9EB0C7]">
             Joined
           </p>
-          <p className="font-mono text-xs font-medium text-[#0d1b2a] dark:text-[#edf2f7] mt-2">
+          <p className="font-mono text-xs font-medium text-[#101D35] dark:text-[#F8F5ED] mt-2">
             {formatDate(user.createdAt)}
           </p>
         </div>
       </div>
 
-      {/* Verification */}
       {!user.phoneVerified && (
-        <section className="bg-white dark:bg-[#0e1b2c] border border-[#d8e0ea] dark:border-[#1e3046] rounded-md p-5 flex items-center justify-between gap-4">
+        <section className="bg-white dark:bg-[#101D35] border border-[#E2DACB] dark:border-[#1F304D] rounded-md p-5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <Phone className="w-4 h-4 text-[#4d6075] dark:text-[#8da2b8]" />
+            <Phone className="w-4 h-4 text-[#4D5E73] dark:text-[#9EB0C7]" />
             <div>
-              <p className="text-sm font-medium text-[#0d1b2a] dark:text-[#edf2f7]">
+              <p className="text-sm font-medium text-[#101D35] dark:text-[#F8F5ED]">
                 Phone verification
               </p>
-              <p className="text-xs text-[#4d6075] dark:text-[#8da2b8]">
+              <p className="text-xs text-[#4D5E73] dark:text-[#9EB0C7]">
                 Mock verification for the sandbox
               </p>
             </div>
@@ -190,33 +187,41 @@ export default function ProfilePage() {
         </section>
       )}
 
-      {/* Role switcher */}
       {user.role !== "admin" && (
-        <section className="bg-white dark:bg-[#0e1b2c] border border-[#d8e0ea] dark:border-[#1e3046] rounded-md p-6 space-y-4">
+        <section className="bg-white dark:bg-[#101D35] border border-[#E2DACB] dark:border-[#1F304D] rounded-md p-6 space-y-4">
           <div>
-            <h3 className="font-display text-base font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+            <h3 className="font-display text-base font-semibold text-[#101D35] dark:text-[#F8F5ED]">
               Active marketplace role
             </h3>
-            <p className="text-xs text-[#4d6075] dark:text-[#8da2b8] mt-1">
-              Switch between listing spare capacity and searching flights anytime.
+            <p className="text-xs text-[#4D5E73] dark:text-[#9EB0C7] mt-1">
+              Switch between offering spare capacity (LITE) and finding extra weight (HEAVY).
             </p>
           </div>
-          <div className="grid grid-cols-2 p-1 bg-[#eef2f6] dark:bg-[#08111d] border border-[#d8e0ea] dark:border-[#1e3046] rounded-[5px] gap-1">
-            {(["lite", "heavy"] as const).map((role) => (
-              <button
-                key={role}
-                type="button"
-                disabled={loading || user.role === role}
-                onClick={() => handleSwitchRole(role)}
-                className={`h-10 rounded-[3px] font-mono text-xs font-medium uppercase tracking-wider transition-colors ${
-                  user.role === role
-                    ? "bg-[#1e3a5f] text-white dark:bg-[#0ea5e9] dark:text-[#08111d]"
-                    : "text-[#4d6075] dark:text-[#8da2b8] hover:text-[#0d1b2a] dark:hover:text-[#edf2f7]"
-                }`}
-              >
-                {role === "lite" ? "LITE · Supply" : "HEAVY · Demand"}
-              </button>
-            ))}
+          <div className="grid grid-cols-2 p-1 bg-[#F3EEE2] dark:bg-[#0A1324] border border-[#E2DACB] dark:border-[#1F304D] rounded-[5px] gap-1">
+            <button
+              type="button"
+              disabled={loading || user.role === "lite"}
+              onClick={() => handleSwitchRole("lite")}
+              className={`h-10 rounded-[3px] font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
+                user.role === "lite"
+                  ? "bg-[#263D5B] text-[#F8F5ED]"
+                  : "text-[#4D5E73] dark:text-[#9EB0C7] hover:text-[#101D35] dark:hover:text-[#F8F5ED]"
+              }`}
+            >
+              LITE · Capacity
+            </button>
+            <button
+              type="button"
+              disabled={loading || user.role === "heavy"}
+              onClick={() => handleSwitchRole("heavy")}
+              className={`h-10 rounded-[3px] font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
+                user.role === "heavy"
+                  ? "bg-[#D6B77A] text-[#101D35]"
+                  : "text-[#4D5E73] dark:text-[#9EB0C7] hover:text-[#101D35] dark:hover:text-[#F8F5ED]"
+              }`}
+            >
+              HEAVY · Extra bag
+            </button>
           </div>
         </section>
       )}

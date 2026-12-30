@@ -24,11 +24,13 @@ import NotificationsPage from "./pages/NotificationsPage";
 import ProfilePage from "./pages/ProfilePage";
 import AdminDashboard from "./pages/AdminDashboard";
 import SafetyPage from "./pages/SafetyPage";
+import RoutesPage from "./pages/RoutesPage";
+import CalculatorPage from "./pages/CalculatorPage";
 
 function RouteLoader() {
   return (
     <div className="flex items-center justify-center h-64">
-      <div className="w-7 h-7 border-2 border-[#1e3a5f] dark:border-[#38bdf8] border-t-transparent rounded-full animate-spin" />
+      <div className="w-7 h-7 border-2 border-[#263D5B] dark:border-[#D6B77A] border-t-transparent rounded-full animate-spin" />
     </div>
   );
 }
@@ -61,18 +63,18 @@ function RoleRedirect() {
 function NotFoundPage() {
   return (
     <div className="flex flex-col items-center justify-center min-h-[60svh] text-center px-6">
-      <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#4d6075] dark:text-[#8da2b8] mb-3">
+      <p className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6A2F] dark:text-[#D6B77A] mb-3">
         Flight not found
       </p>
-      <h1 className="font-display text-[clamp(4rem,10vw,7rem)] font-bold text-[#1e3a5f] dark:text-[#edf2f7] leading-none mb-4 tabular">
+      <h1 className="font-display text-[clamp(4rem,10vw,7rem)] font-bold text-[#101D35] dark:text-[#F8F5ED] leading-none mb-4 tabular">
         404
       </h1>
-      <p className="text-sm text-[#4d6075] dark:text-[#8da2b8] max-w-sm mb-8">
+      <p className="text-sm text-[#4D5E73] dark:text-[#9EB0C7] max-w-sm mb-8">
         The route you requested does not exist on this manifest.
       </p>
       <Link
         to="/"
-        className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-[5px] bg-[#1e3a5f] dark:bg-[#0ea5e9] text-white dark:text-[#08111d] text-sm font-medium hover:bg-[#152b47] dark:hover:bg-[#38bdf8] transition-colors"
+        className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-[4px] bg-[#101D35] dark:bg-[#D6B77A] text-[#F8F5ED] dark:text-[#101D35] text-sm font-display font-semibold hover:bg-[#1A2D4F] dark:hover:bg-[#DEC48E] transition-colors"
       >
         Return home
       </Link>
@@ -85,11 +87,13 @@ function Layout() {
   useMotion(location.pathname);
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#f4f6f9] dark:bg-[#08111d] text-[#0d1b2a] dark:text-[#edf2f7]">
+    <div className="flex flex-col min-h-screen bg-[#F8F5ED] dark:bg-[#0A1324] text-[#101D35] dark:text-[#F8F5ED]">
       <Navbar />
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<LandingPage />} />
+          <Route path="/routes" element={<RoutesPage />} />
+          <Route path="/calculator" element={<CalculatorPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/safety" element={<SafetyPage />} />

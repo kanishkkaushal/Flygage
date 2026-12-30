@@ -16,7 +16,7 @@ export function Avatar({ name, image, size = "md" }: AvatarProps) {
 
   return (
     <div
-      className={`${sizes[size]} rounded-md bg-[#1e3a5f] dark:bg-[#1e3a5f] border border-[#1e3a5f]/20 dark:border-sky-400/25 text-white flex items-center justify-center font-mono font-semibold shrink-0 overflow-hidden tracking-wide`}
+      className={`${sizes[size]} rounded-md bg-[#101D35] dark:bg-[#263D5B] border border-[#101D35]/15 dark:border-[#D6B77A]/30 text-[#F8F5ED] flex items-center justify-center font-display font-semibold shrink-0 overflow-hidden tracking-wide`}
     >
       {image ? (
         <img src={image} alt={name} className="w-full h-full object-cover" />

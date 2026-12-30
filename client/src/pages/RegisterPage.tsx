@@ -59,47 +59,55 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-[calc(100svh-4rem)] flex items-center justify-center px-4 py-12 bg-[#f4f6f9] dark:bg-[#08111d]">
+    <div className="min-h-[calc(100svh-4.5rem)] flex items-center justify-center px-4 py-14 bg-[#F8F5ED] dark:bg-[#0A1324]">
       <div className="w-full max-w-[440px]">
-        <div className="bg-white dark:bg-[#0e1b2c] border border-[#d8e0ea] dark:border-[#1e3046] rounded-md overflow-hidden">
-          <div className="px-7 pt-8 pb-6 border-b border-[#e6ecf2] dark:border-[#17283d]">
+        <div className="bg-white dark:bg-[#101D35] border border-[#E2DACB] dark:border-[#1F304D] rounded-md overflow-hidden">
+          <div className="px-7 pt-8 pb-6 border-b border-[#EFEADE] dark:border-[#1A2B45]">
             <Link to="/" className="inline-flex mb-6">
-              <Logo />
+              <Logo size="md" />
             </Link>
-            <h1 className="font-display text-2xl font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+            <h1 className="font-display text-2xl font-bold text-[#101D35] dark:text-[#F8F5ED]">
               Create your account
             </h1>
-            <p className="text-sm text-[#4d6075] dark:text-[#8da2b8] mt-1">
+            <p className="text-sm text-[#4D5E73] dark:text-[#9EB0C7] mt-1">
               You can switch between LITE and HEAVY anytime.
             </p>
           </div>
 
           <div className="p-7 space-y-5">
-            {/* Segmented role switch */}
+            {/* Role Selector: LITE = Blue, HEAVY = Champagne Gold */}
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8] mb-2">
+              <p className="font-display text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4D5E73] dark:text-[#9EB0C7] mb-2">
                 Starting role
               </p>
-              <div className="grid grid-cols-2 p-1 bg-[#eef2f6] dark:bg-[#08111d] border border-[#d8e0ea] dark:border-[#1e3046] rounded-[5px] gap-1">
-                {(["lite", "heavy"] as const).map((role) => (
-                  <button
-                    key={role}
-                    type="button"
-                    onClick={() => setForm({ ...form, role })}
-                    className={`h-9 rounded-[3px] font-mono text-xs font-medium uppercase tracking-wider transition-colors ${
-                      form.role === role
-                        ? "bg-[#1e3a5f] text-white dark:bg-[#0ea5e9] dark:text-[#08111d]"
-                        : "text-[#4d6075] dark:text-[#8da2b8] hover:text-[#0d1b2a] dark:hover:text-[#edf2f7]"
-                    }`}
-                  >
-                    {role === "lite" ? "LITE · Supply" : "HEAVY · Demand"}
-                  </button>
-                ))}
+              <div className="grid grid-cols-2 p-1 bg-[#F3EEE2] dark:bg-[#0A1324] border border-[#E2DACB] dark:border-[#1F304D] rounded-[5px] gap-1">
+                <button
+                  type="button"
+                  onClick={() => setForm({ ...form, role: "lite" })}
+                  className={`h-10 rounded-[3px] font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
+                    form.role === "lite"
+                      ? "bg-[#263D5B] text-[#F8F5ED]"
+                      : "text-[#4D5E73] dark:text-[#9EB0C7] hover:text-[#101D35] dark:hover:text-[#F8F5ED]"
+                  }`}
+                >
+                  LITE · Capacity
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setForm({ ...form, role: "heavy" })}
+                  className={`h-10 rounded-[3px] font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
+                    form.role === "heavy"
+                      ? "bg-[#D6B77A] text-[#101D35]"
+                      : "text-[#4D5E73] dark:text-[#9EB0C7] hover:text-[#101D35] dark:hover:text-[#F8F5ED]"
+                  }`}
+                >
+                  HEAVY · Extra bag
+                </button>
               </div>
-              <p className="text-xs text-[#4d6075] dark:text-[#8da2b8] mt-2">
+              <p className="text-xs text-[#4D5E73] dark:text-[#9EB0C7] mt-2">
                 {form.role === "lite"
-                  ? "List spare checked baggage allowance on your upcoming flight."
-                  : "Search for spare allowance listed by passengers on your flight."}
+                  ? "List unused checked baggage capacity on your upcoming flight."
+                  : "Find spare capacity on your flight to avoid excess baggage fees."}
               </p>
             </div>
 
@@ -138,7 +146,7 @@ export default function RegisterPage() {
                     type="button"
                     onClick={() => setShowPass(!showPass)}
                     aria-label={showPass ? "Hide password" : "Show password"}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7c8ea3] hover:text-[#0d1b2a] dark:hover:text-white transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7E8C9E] hover:text-[#101D35] dark:hover:text-[#F8F5ED] transition-colors"
                   >
                     {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -147,7 +155,7 @@ export default function RegisterPage() {
 
               <MotionButton
                 type="submit"
-                variant="primary"
+                variant={form.role === "lite" ? "blue" : "gold"}
                 size="md"
                 className="w-full mt-2"
                 disabled={loading}
@@ -156,14 +164,17 @@ export default function RegisterPage() {
               />
             </form>
 
-            <p className="text-center text-sm text-[#4d6075] dark:text-[#8da2b8]">
+            <p className="text-center text-sm text-[#4D5E73] dark:text-[#9EB0C7]">
               Already registered?{" "}
-              <Link to="/login" className="m-link m-link--quiet font-medium text-[#1e3a5f] dark:text-[#38bdf8]">
+              <Link
+                to="/login"
+                className="m-link m-link--quiet font-display font-semibold text-[#263D5B] dark:text-[#D6B77A]"
+              >
                 Sign in
               </Link>
             </p>
 
-            <p className="text-[11px] text-[#7c8ea3] dark:text-[#566b82] text-center leading-relaxed pt-2 border-t border-[#e6ecf2] dark:border-[#17283d]">
+            <p className="text-[11px] text-[#7E8C9E] dark:text-[#6B7E96] text-center leading-relaxed pt-2 border-t border-[#EFEADE] dark:border-[#1A2B45]">
               Simulation MVP only. No real baggage transfers or payments are executed.
             </p>
           </div>

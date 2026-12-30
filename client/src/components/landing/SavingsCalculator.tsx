@@ -5,121 +5,113 @@ const AIRLINE_BENCHMARK_PER_KG = 800;
 
 export function SavingsCalculator() {
   const [kg, setKg] = useState(10);
-  const [rate, setRate] = useState(100);
+  const [rate, setRate] = useState(150);
 
   const liteEarnings = kg * rate;
   const airlineCost = kg * AIRLINE_BENCHMARK_PER_KG;
   const heavySavings = Math.max(0, airlineCost - liteEarnings);
 
   return (
-    <section className="bg-white dark:bg-[#0b1523] border-t border-[#d8e0ea] dark:border-[#1e3046]">
-      <div className="max-w-7xl mx-auto section-gutter py-20 sm:py-28">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Controls — left 5 columns */}
-          <div className="lg:col-span-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#4d6075] dark:text-[#8da2b8] mb-3">
-              Estimate calculator
-            </p>
-            <h2 className="font-display text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold text-[#0d1b2a] dark:text-[#edf2f7] leading-[1.08] mb-4">
-              Test the weight split
-            </h2>
-            <p className="text-sm leading-relaxed text-[#4d6075] dark:text-[#8da2b8] mb-9 max-w-[40ch]">
-              Adjust spare weight and per-kg rate to compare simulated direct P2P value against an
-              illustrative ₹800/kg airline excess fee.
-            </p>
-
-            <div className="space-y-8">
-              <div>
-                <div className="flex items-baseline justify-between mb-3">
-                  <label
-                    htmlFor="calc-kg"
-                    className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8]"
-                  >
-                    Spare weight shared
-                  </label>
-                  <span className="font-mono text-base font-semibold text-[#0d1b2a] dark:text-[#edf2f7] tabular">
-                    {kg} kg
-                  </span>
-                </div>
-                <input
-                  id="calc-kg"
-                  type="range"
-                  min={1}
-                  max={20}
-                  step={1}
-                  value={kg}
-                  onChange={(e) => setKg(Number(e.target.value))}
-                  className="fg-range"
-                />
-                <div className="flex justify-between font-mono text-[10px] text-[#7c8ea3] dark:text-[#566b82] mt-2">
-                  <span>1 kg</span>
-                  <span>20 kg</span>
-                </div>
+    <section className="bg-[#F8F5ED] dark:bg-[#0A1324]">
+      <div className="max-w-6xl mx-auto section-gutter py-16 sm:py-24">
+        <div className="grid lg:grid-cols-12 gap-14 lg:gap-20 items-center">
+          {/* Sliders */}
+          <div className="lg:col-span-5 space-y-10">
+            <div>
+              <div className="flex items-baseline justify-between mb-3.5">
+                <label
+                  htmlFor="calc-kg"
+                  className="font-display text-xs font-semibold uppercase tracking-[0.12em] text-[#4D5E73] dark:text-[#9EB0C7]"
+                >
+                  Extra weight needed
+                </label>
+                <span className="font-mono text-base font-semibold text-[#101D35] dark:text-[#F8F5ED] tabular">
+                  {kg} kg
+                </span>
               </div>
-
-              <div>
-                <div className="flex items-baseline justify-between mb-3">
-                  <label
-                    htmlFor="calc-rate"
-                    className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8]"
-                  >
-                    Agreed rate per kg
-                  </label>
-                  <span className="font-mono text-base font-semibold text-[#0d1b2a] dark:text-[#edf2f7] tabular">
-                    {formatCurrency(rate)} / kg
-                  </span>
-                </div>
-                <input
-                  id="calc-rate"
-                  type="range"
-                  min={60}
-                  max={500}
-                  step={10}
-                  value={rate}
-                  onChange={(e) => setRate(Number(e.target.value))}
-                  className="fg-range"
-                />
-                <div className="flex justify-between font-mono text-[10px] text-[#7c8ea3] dark:text-[#566b82] mt-2">
-                  <span>₹60/kg</span>
-                  <span>₹500/kg</span>
-                </div>
+              <input
+                id="calc-kg"
+                type="range"
+                min={1}
+                max={20}
+                step={1}
+                value={kg}
+                onChange={(e) => setKg(Number(e.target.value))}
+                className="fg-range"
+              />
+              <div className="flex justify-between font-mono text-[11px] text-[#7E8C9E] dark:text-[#6B7E96] mt-2">
+                <span>1 kg</span>
+                <span>20 kg</span>
               </div>
             </div>
+
+            <div>
+              <div className="flex items-baseline justify-between mb-3.5">
+                <label
+                  htmlFor="calc-rate"
+                  className="font-display text-xs font-semibold uppercase tracking-[0.12em] text-[#4D5E73] dark:text-[#9EB0C7]"
+                >
+                  Agreed rate per kg
+                </label>
+                <span className="font-mono text-base font-semibold text-[#101D35] dark:text-[#F8F5ED] tabular">
+                  {formatCurrency(rate)} / kg
+                </span>
+              </div>
+              <input
+                id="calc-rate"
+                type="range"
+                min={60}
+                max={500}
+                step={10}
+                value={rate}
+                onChange={(e) => setRate(Number(e.target.value))}
+                className="fg-range"
+              />
+              <div className="flex justify-between font-mono text-[11px] text-[#7E8C9E] dark:text-[#6B7E96] mt-2">
+                <span>₹60/kg</span>
+                <span>₹500/kg</span>
+              </div>
+            </div>
+
+            <p className="text-xs text-[#647488] dark:text-[#7E92AB] leading-relaxed">
+              Simulation uses an illustrative ₹800/kg airline excess baggage fee benchmark. LITE
+              passengers may set rates up to ₹500/kg.
+            </p>
           </div>
 
-          {/* Readout ledger — right 7 columns */}
+          {/* Readout */}
           <div className="lg:col-span-6 lg:col-start-7">
-            <div className="border border-[#d8e0ea] dark:border-[#1e3046] rounded-md bg-[#f4f6f9] dark:bg-[#08111d] overflow-hidden tabular">
-              <div className="px-6 py-4 border-b border-[#d8e0ea] dark:border-[#1e3046] flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8]">
-                <span>Simulated Manifest Summary</span>
-                <span>{kg} kg @ {formatCurrency(rate)}</span>
+            <div className="border border-[#E2DACB] dark:border-[#1F304D] rounded-md bg-white dark:bg-[#101D35] overflow-hidden tabular">
+              <div className="px-7 py-4 border-b border-[#EFEADE] dark:border-[#1A2B45] flex items-center justify-between font-display text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4D5E73] dark:text-[#9EB0C7]">
+                <span>Estimated Summary</span>
+                <span className="font-mono">{kg} kg @ {formatCurrency(rate)}</span>
               </div>
 
-              <div className="divide-y divide-[#d8e0ea] dark:divide-[#1e3046]">
-                <div className="px-6 py-6 flex items-baseline justify-between gap-4">
+              <div className="divide-y divide-[#EFEADE] dark:divide-[#1A2B45]">
+                <div className="px-7 py-8 flex items-baseline justify-between gap-4">
                   <div>
-                    <p className="font-medium text-sm text-[#0d1b2a] dark:text-[#edf2f7]">
-                      LITE passenger receives
+                    <p className="font-display text-sm font-semibold text-[#263D5B] dark:text-[#8FB4DB]">
+                      LITE earns
                     </p>
-                    <p className="text-xs text-[#4d6075] dark:text-[#8da2b8] mt-0.5">
-                      Direct P2P settlement (zero platform fee in MVP)
+                    <p className="text-xs text-[#4D5E73] dark:text-[#9EB0C7] mt-1">
+                      Direct peer settlement (zero MVP fee)
                     </p>
                   </div>
-                  <p className="font-display text-3xl sm:text-4xl font-semibold text-[#1e3a5f] dark:text-sky-300">
+                  <p className="font-display text-3xl sm:text-4xl font-bold text-[#263D5B] dark:text-[#8FB4DB]">
                     {formatCurrency(liteEarnings)}
                   </p>
                 </div>
 
-                <div className="px-6 py-6 flex items-baseline justify-between gap-4">
+                <div className="px-7 py-8 flex items-baseline justify-between gap-4">
                   <div>
-                    <p className="font-medium text-sm text-[#0d1b2a] dark:text-[#edf2f7]">
-                      HEAVY passenger saves
+                    <p className="font-display text-sm font-semibold text-[#8A6A2F] dark:text-[#D6B77A]">
+                      HEAVY saves
                     </p>
-                    <p className="text-xs text-[#4d6075] dark:text-[#8da2b8] mt-0.5">
-                      Compared against {formatCurrency(airlineCost)} illustrative airline counter fee
+                    <p className="text-xs text-[#4D5E73] dark:text-[#9EB0C7] mt-1">
+                      Versus {formatCurrency(airlineCost)} illustrative airline fee
                     </p>
                   </div>
-                  <p className="font-display text-3xl sm:text-4xl font-semibold text-emerald-700 dark:text-emerald-400">
+                  <p className="font-display text-3xl sm:text-4xl font-bold text-[#8A6A2F] dark:text-[#D6B77A]">
                     {formatCurrency(heavySavings)}
                   </p>
                 </div>

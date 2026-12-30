@@ -3,14 +3,14 @@ import React from "react";
 export function Skeleton({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`animate-pulse bg-[#e2e8f0] dark:bg-[#16263b] rounded-md ${className}`}
+      className={`animate-pulse bg-[#EAE3D5] dark:bg-[#192A47] rounded-md ${className}`}
     />
   );
 }
 
 export function CardSkeleton() {
   return (
-    <div className="bg-white dark:bg-[#0e1b2c] rounded-md border border-[#d8e0ea] dark:border-[#1e3046] p-5 space-y-4">
+    <div className="bg-white dark:bg-[#101D35] rounded-md border border-[#E2DACB] dark:border-[#1F304D] p-5 space-y-4">
       <div className="flex items-center justify-between">
         <Skeleton className="h-4 w-28" />
         <Skeleton className="h-5 w-16" />

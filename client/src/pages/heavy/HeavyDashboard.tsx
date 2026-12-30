@@ -52,21 +52,21 @@ export default function HeavyDashboard() {
   return (
     <div className="max-w-7xl mx-auto section-gutter py-10 space-y-7">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#d8e0ea] dark:border-[#1e3046]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E2DACB] dark:border-[#1F304D]">
         <div>
           <div className="flex items-center gap-2.5 mb-2">
             <RoleBadge role="heavy" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8]">
+            <span className="font-display text-[11px] font-medium uppercase tracking-[0.12em] text-[#8A6A2F] dark:text-[#D6B77A]">
               Demand Console
             </span>
           </div>
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#101D35] dark:text-[#F8F5ED]">
             Welcome back, {user?.fullName.split(" ")[0]}
           </h1>
         </div>
         <Link
           to="/heavy/search"
-          className="inline-flex items-center justify-center gap-2 min-h-[44px] bg-[#1e3a5f] dark:bg-[#0ea5e9] text-white dark:text-[#08111d] font-medium text-sm px-5 rounded-[5px] hover:bg-[#152b47] dark:hover:bg-[#38bdf8] transition-colors shrink-0"
+          className="inline-flex items-center justify-center gap-2 min-h-[44px] bg-[#D6B77A] text-[#101D35] font-display font-semibold text-sm px-5 rounded-[4px] hover:bg-[#DEC48E] transition-colors shrink-0"
         >
           <Search className="w-4 h-4" />
           Search flights
@@ -83,23 +83,23 @@ export default function HeavyDashboard() {
         <StatCard label="Total Requests" value={bookings.length} icon={Search} color="navy" />
       </div>
 
-      {/* Navy flight search callout */}
-      <section className="bg-[#0f2239] dark:bg-[#0e1b2c] border border-[#1e3046] rounded-md p-7 sm:p-9 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+      {/* Midnight navy flight search callout */}
+      <section className="bg-[#101D35] border border-[#1F304D] rounded-md p-8 sm:p-10 text-[#F8F5ED] flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="max-w-xl">
-          <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#7dd3fc] mb-2">
+          <p className="font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D6B77A] mb-2">
             Exact flight match
           </p>
           <h2 className="font-display text-xl sm:text-2xl font-semibold mb-2">
-            Find spare baggage allowance on your flight
+            Find spare baggage capacity on your flight
           </h2>
-          <p className="text-slate-300 text-sm leading-relaxed">
+          <p className="text-[#B5C4D8] text-sm leading-relaxed">
             Match by airline, flight number, route, and departure date to compare available
-            checked capacity side by side.
+            checked allowance side by side.
           </p>
         </div>
         <Link
           to="/heavy/search"
-          className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-[5px] bg-[#0ea5e9] hover:bg-[#38bdf8] text-[#08111d] font-medium text-sm transition-colors shrink-0"
+          className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-[4px] bg-[#D6B77A] hover:bg-[#DEC48E] text-[#101D35] font-display font-semibold text-sm transition-colors shrink-0"
         >
           <Search className="w-4 h-4" />
           Find capacity
@@ -131,12 +131,12 @@ export default function HeavyDashboard() {
       {/* Recent bookings */}
       <section>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-display text-lg font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+          <h2 className="font-display text-lg font-semibold text-[#101D35] dark:text-[#F8F5ED]">
             My bookings
           </h2>
           <Link
             to="/heavy/bookings"
-            className="m-link m-link--quiet text-xs font-mono uppercase tracking-wider text-[#1e3a5f] dark:text-[#38bdf8] inline-flex items-center gap-1"
+            className="m-link m-link--quiet text-xs font-mono uppercase tracking-wider text-[#263D5B] dark:text-[#D6B77A] inline-flex items-center gap-1"
           >
             View all <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -150,7 +150,7 @@ export default function HeavyDashboard() {
             action={
               <Link
                 to="/heavy/search"
-                className="inline-flex items-center gap-2 min-h-[42px] bg-[#1e3a5f] dark:bg-[#0ea5e9] text-white dark:text-[#08111d] text-sm font-medium px-5 rounded-[5px] hover:bg-[#152b47] dark:hover:bg-[#38bdf8] transition-colors"
+                className="inline-flex items-center gap-2 min-h-[42px] bg-[#263D5B] dark:bg-[#D6B77A] text-white dark:text-[#0A1324] text-sm font-medium px-5 rounded-[5px] hover:bg-[#1E324D] dark:hover:bg-[#D6B77A] transition-colors"
               >
                 <Search className="w-4 h-4" />
                 Search flights
@@ -158,7 +158,7 @@ export default function HeavyDashboard() {
             }
           />
         ) : (
-          <div className="bg-white dark:bg-[#0e1b2c] rounded-md border border-[#d8e0ea] dark:border-[#1e3046] divide-y divide-[#e6ecf2] dark:divide-[#17283d]">
+          <div className="bg-white dark:bg-[#101D35] rounded-md border border-[#E2DACB] dark:border-[#1F304D] divide-y divide-[#EFEADE] dark:divide-[#1A2B45]">
             {bookings.slice(0, 5).map((item) => (
               <div
                 key={item.booking.id}
@@ -166,25 +166,25 @@ export default function HeavyDashboard() {
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 mb-1 flex-wrap">
-                    <span className="font-mono text-xs font-semibold text-[#1e3a5f] dark:text-[#38bdf8]">
+                    <span className="font-mono text-xs font-semibold text-[#263D5B] dark:text-[#D6B77A]">
                       {item.listing?.flightNumber}
                     </span>
-                    <span className="text-sm font-medium text-[#0d1b2a] dark:text-[#edf2f7]">
+                    <span className="text-sm font-medium text-[#101D35] dark:text-[#F8F5ED]">
                       {item.listing?.airline}
                     </span>
                     <StatusBadge status={item.booking.status} />
                     {item.booking.isDemo && <DemoTag />}
                   </div>
-                  <p className="text-xs text-[#4d6075] dark:text-[#8da2b8]">
+                  <p className="text-xs text-[#4D5E73] dark:text-[#9EB0C7]">
                     {item.listing?.origin} → {item.listing?.destination} · {formatDate(item.listing?.departureDate)}
                   </p>
-                  <p className="font-mono text-[11px] text-[#4d6075] dark:text-[#8da2b8] mt-1">
+                  <p className="font-mono text-[11px] text-[#4D5E73] dark:text-[#9EB0C7] mt-1">
                     {item.booking.requestedCapacityKg} kg · {formatCurrency(item.booking.totalAmount)}
                   </p>
                 </div>
                 <Link
                   to={`/bookings/${item.booking.id}`}
-                  className="m-link m-link--quiet text-xs font-medium text-[#1e3a5f] dark:text-[#38bdf8] shrink-0"
+                  className="m-link m-link--quiet text-xs font-medium text-[#263D5B] dark:text-[#D6B77A] shrink-0"
                 >
                   Open
                 </Link>

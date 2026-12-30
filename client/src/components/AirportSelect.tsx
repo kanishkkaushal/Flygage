@@ -59,7 +59,7 @@ export function AirportSelect({
           error
             ? "border-red-400 bg-red-50 dark:bg-red-950/30"
             : "border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600"
-        } ${open ? "ring-2 ring-[#1e3a5f]/30 dark:ring-sky-500/30" : ""}`}
+        } ${open ? "ring-2 ring-[#263D5B]/30 dark:ring-sky-500/30" : ""}`}
       >
         <div className="flex items-center gap-2 min-w-0 flex-1">
           <MapPin className="w-4 h-4 text-slate-400 shrink-0" />
@@ -126,7 +126,7 @@ export function AirportSelect({
                   onClick={() => handleSelect(airport)}
                   className={`w-full text-left px-3 py-2 text-xs sm:text-sm transition-colors flex items-center gap-2 ${
                     isSelected
-                      ? "bg-sky-50 dark:bg-sky-950/60 text-[#1e3a5f] dark:text-sky-300 font-semibold"
+                      ? "bg-sky-50 dark:bg-sky-950/60 text-[#263D5B] dark:text-sky-300 font-semibold"
                       : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/70"
                   }`}
                 >

@@ -9,15 +9,15 @@
   --m-out: cubic-bezier(.16, 1, .3, 1);       /* arrivals */
   --m-inout: cubic-bezier(.77, 0, .175, 1);   /* travel & morph */
   --m-hover: cubic-bezier(.25, .1, .25, 1);   /* colour changes */
-  --m-accent: #0ea5e9;
-  --m-cursor-bg: #1e3a5f;
-  --m-cursor-ink: #f4f6f9;
+  --m-accent: #263D5B;
+  --m-cursor-bg: #101D35;
+  --m-cursor-ink: #F8F5ED;
 }
 
 .dark {
-  --m-accent: #38bdf8;
-  --m-cursor-bg: #edf2f7;
-  --m-cursor-ink: #08111d;
+  --m-accent: #D6B77A;
+  --m-cursor-bg: #F8F5ED;
+  --m-cursor-ink: #101D35;
 }
 
 /* Lenis essentials */
@@ -52,8 +52,8 @@ html.motion .m-cover__under { position: sticky; top: var(--m-stick, 0px) }
 html.motion .m-cover__inner { transform-origin: 50% 100% }
 
 /* ---------- Section transition: theme ---------- */
-@property --bg  { syntax: '<color>'; inherits: true; initial-value: #f4f6f9 }
-@property --ink { syntax: '<color>'; inherits: true; initial-value: #0d1b2a }
+@property --bg  { syntax: '<color>'; inherits: true; initial-value: #F8F5ED }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #101D35 }
 html { transition: --bg 500ms var(--m-hover), --ink 300ms var(--m-hover) }
 :where(body) { background: var(--bg); color: var(--ink) }
 
@@ -129,7 +129,7 @@ html.motion [data-header].is-away:not(:focus-within) { transform: translateY(-11
     content: attr(data-label) / "";
     position: absolute;
     inset: 0;
-    color: var(--m-btn-ink, var(--ink-manifest, #0d1b2a));
+    color: var(--m-btn-ink, var(--ink-manifest, #101D35));
     transition: transform 320ms var(--m-out);
   }
   .m-btn__label::after { transform: translateY(108%) }

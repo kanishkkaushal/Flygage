@@ -60,18 +60,18 @@ export default function HeavyBookingsPage() {
 
   return (
     <div className="max-w-4xl mx-auto section-gutter py-10 space-y-7">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#d8e0ea] dark:border-[#1e3046]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E2DACB] dark:border-[#1F304D]">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#4d6075] dark:text-[#8da2b8] mb-1.5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#4D5E73] dark:text-[#9EB0C7] mb-1.5">
             {bookings.length} total
           </p>
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#101D35] dark:text-[#F8F5ED]">
             My bookings
           </h1>
         </div>
         <Link
           to="/heavy/search"
-          className="inline-flex items-center justify-center gap-2 min-h-[42px] bg-[#1e3a5f] dark:bg-[#0ea5e9] text-white dark:text-[#08111d] text-sm font-medium px-5 rounded-[5px] hover:bg-[#152b47] dark:hover:bg-[#38bdf8] transition-colors shrink-0"
+          className="inline-flex items-center justify-center gap-2 min-h-[42px] bg-[#263D5B] dark:bg-[#D6B77A] text-white dark:text-[#0A1324] text-sm font-medium px-5 rounded-[5px] hover:bg-[#1E324D] dark:hover:bg-[#D6B77A] transition-colors shrink-0"
         >
           <Search className="w-4 h-4" />
           New search
@@ -86,7 +86,7 @@ export default function HeavyBookingsPage() {
           action={
             <Link
               to="/heavy/search"
-              className="inline-flex items-center gap-2 min-h-[42px] bg-[#1e3a5f] dark:bg-[#0ea5e9] text-white dark:text-[#08111d] text-sm font-medium px-5 rounded-[5px] hover:bg-[#152b47] dark:hover:bg-[#38bdf8] transition-colors"
+              className="inline-flex items-center gap-2 min-h-[42px] bg-[#263D5B] dark:bg-[#D6B77A] text-white dark:text-[#0A1324] text-sm font-medium px-5 rounded-[5px] hover:bg-[#1E324D] dark:hover:bg-[#D6B77A] transition-colors"
             >
               <Search className="w-4 h-4" /> Find capacity
             </Link>
@@ -96,7 +96,7 @@ export default function HeavyBookingsPage() {
         <>
           {active.length > 0 && (
             <section className="space-y-3">
-              <h2 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8]">
+              <h2 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#4D5E73] dark:text-[#9EB0C7]">
                 Active ({active.length})
               </h2>
               <div className="space-y-3">
@@ -113,7 +113,7 @@ export default function HeavyBookingsPage() {
           )}
           {history.length > 0 && (
             <section className="space-y-3">
-              <h2 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8]">
+              <h2 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#4D5E73] dark:text-[#9EB0C7]">
                 History ({history.length})
               </h2>
               <div className="space-y-3">
@@ -155,13 +155,13 @@ function BookingItem({
 }) {
   const { booking, listing } = item;
   return (
-    <div className="bg-white dark:bg-[#0e1b2c] rounded-md border border-[#d8e0ea] dark:border-[#1e3046] p-5 flex flex-col sm:flex-row sm:items-start gap-4">
+    <div className="bg-white dark:bg-[#101D35] rounded-md border border-[#E2DACB] dark:border-[#1F304D] p-5 flex flex-col sm:flex-row sm:items-start gap-4">
       <div className="flex-1 min-w-0 space-y-1.5">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="font-mono text-xs font-semibold text-[#1e3a5f] dark:text-[#38bdf8]">
+          <span className="font-mono text-xs font-semibold text-[#263D5B] dark:text-[#D6B77A]">
             {listing?.flightNumber}
           </span>
-          <span className="font-medium text-sm text-[#0d1b2a] dark:text-[#edf2f7]">
+          <span className="font-medium text-sm text-[#101D35] dark:text-[#F8F5ED]">
             {listing?.airline}
           </span>
           <StatusBadge status={booking.status} />
@@ -172,7 +172,7 @@ function BookingItem({
             </span>
           )}
         </div>
-        <p className="text-sm text-[#4d6075] dark:text-[#8da2b8]">
+        <p className="text-sm text-[#4D5E73] dark:text-[#9EB0C7]">
           {listing?.origin} → {listing?.destination} · {formatDate(listing?.departureDate)}
         </p>
         <div className="flex gap-6 pt-1 tabular">
@@ -180,7 +180,7 @@ function BookingItem({
             <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#7c8ea3]">
               Requested
             </p>
-            <p className="font-mono text-sm font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+            <p className="font-mono text-sm font-semibold text-[#101D35] dark:text-[#F8F5ED]">
               {booking.requestedCapacityKg} kg
             </p>
           </div>
@@ -194,8 +194,8 @@ function BookingItem({
           </div>
         </div>
         {booking.sellerNote && (
-          <div className="mt-2 bg-[#f4f6f9] dark:bg-[#08111d] border border-[#e6ecf2] dark:border-[#17283d] rounded-[4px] p-3 text-xs text-[#4d6075] dark:text-[#8da2b8]">
-            <strong className="text-[#0d1b2a] dark:text-[#edf2f7]">LITE note:</strong>{" "}
+          <div className="mt-2 bg-[#F8F5ED] dark:bg-[#0A1324] border border-[#EFEADE] dark:border-[#1A2B45] rounded-[4px] p-3 text-xs text-[#4D5E73] dark:text-[#9EB0C7]">
+            <strong className="text-[#101D35] dark:text-[#F8F5ED]">LITE note:</strong>{" "}
             {booking.sellerNote}
           </div>
         )}
@@ -204,7 +204,7 @@ function BookingItem({
       <div className="flex gap-2 shrink-0">
         <Link
           to={`/bookings/${booking.id}`}
-          className="min-h-[34px] inline-flex items-center text-xs font-medium px-3 rounded-[4px] border border-[#cbd5e1] dark:border-[#243852] text-[#0d1b2a] dark:text-[#edf2f7] hover:border-[#1e3a5f] transition-colors"
+          className="min-h-[34px] inline-flex items-center text-xs font-medium px-3 rounded-[4px] border border-[#D6CEBF] dark:border-[#243958] text-[#101D35] dark:text-[#F8F5ED] hover:border-[#263D5B] transition-colors"
         >
           Details
         </Link>

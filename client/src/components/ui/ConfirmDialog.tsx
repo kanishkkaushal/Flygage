@@ -24,34 +24,34 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto bg-[#08111d]/70 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto bg-[#0A1324]/75 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
     >
-      <div className="relative bg-white dark:bg-[#0e1b2c] rounded-md border border-[#d8e0ea] dark:border-[#1e3046] shadow-2xl max-w-md w-full p-6 my-auto animate-fade-in">
+      <div className="relative bg-white dark:bg-[#101D35] rounded-md border border-[#E2DACB] dark:border-[#1F304D] shadow-2xl max-w-md w-full p-6 my-auto animate-fade-in">
         <h3
           id="confirm-dialog-title"
-          className="font-display text-lg font-semibold text-[#0d1b2a] dark:text-[#edf2f7] mb-2"
+          className="font-display text-lg font-semibold text-[#101D35] dark:text-[#F8F5ED] mb-2"
         >
           {title}
         </h3>
-        <p className="text-sm text-[#4d6075] dark:text-[#8da2b8] mb-6 leading-relaxed">
+        <p className="text-sm text-[#4D5E73] dark:text-[#9EB0C7] mb-6 leading-relaxed">
           {description}
         </p>
         <div className="flex gap-3">
           <button
             onClick={onCancel}
-            className="flex-1 min-h-[42px] py-2 px-4 rounded-[5px] border border-[#cbd5e1] dark:border-[#243852] text-sm font-medium text-[#0d1b2a] dark:text-[#edf2f7] hover:bg-[#f4f6f9] dark:hover:bg-white/5 transition-colors"
+            className="flex-1 min-h-[42px] py-2 px-4 rounded-[4px] border border-[#D6CEBF] dark:border-[#243958] text-sm font-medium text-[#101D35] dark:text-[#F8F5ED] hover:bg-[#F8F5ED] dark:hover:bg-white/5 transition-colors"
           >
             Cancel
           </button>
           <button
             onClick={onConfirm}
-            className={`flex-1 min-h-[42px] py-2 px-4 rounded-[5px] text-sm font-medium text-white transition-colors ${
+            className={`flex-1 min-h-[42px] py-2 px-4 rounded-[4px] text-sm font-display font-semibold transition-colors ${
               confirmVariant === "danger"
-                ? "bg-red-700 hover:bg-red-800"
-                : "bg-[#1e3a5f] hover:bg-[#152b47] dark:bg-[#0ea5e9] dark:text-[#08111d] dark:hover:bg-[#38bdf8]"
+                ? "bg-red-700 hover:bg-red-800 text-white"
+                : "bg-[#101D35] hover:bg-[#1A2D4F] text-[#F8F5ED] dark:bg-[#D6B77A] dark:text-[#101D35] dark:hover:bg-[#DEC48E]"
             }`}
           >
             {confirmLabel}

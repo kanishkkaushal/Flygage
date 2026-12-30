@@ -278,7 +278,7 @@ export default function BookingDetailPage() {
             <button
               type="submit"
               disabled={savingContact}
-              className="flex items-center gap-1.5 text-xs font-semibold bg-[#1e3a5f] hover:bg-[#1a3356] dark:bg-sky-600 dark:hover:bg-sky-500 text-white px-3.5 py-2 rounded-lg transition-colors disabled:opacity-50 shadow-sm"
+              className="flex items-center gap-1.5 text-xs font-semibold bg-[#263D5B] hover:bg-[#1a3356] dark:bg-sky-600 dark:hover:bg-sky-500 text-white px-3.5 py-2 rounded-lg transition-colors disabled:opacity-50 shadow-sm"
             >
               <Save className="w-3.5 h-3.5" />
               {savingContact ? "Saving..." : "Save & Share Contact"}

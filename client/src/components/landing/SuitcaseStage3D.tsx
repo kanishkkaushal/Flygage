@@ -42,21 +42,21 @@ function makeGateSignTexture(THREE: typeof THREE_NS): THREE_NS.CanvasTexture {
   canvas.height = 192;
   const ctx = canvas.getContext("2d")!;
 
-  ctx.fillStyle = "#0f2239";
+  ctx.fillStyle = "#101D35";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  ctx.fillStyle = "#0ea5e9";
+  ctx.fillStyle = "#D6B77A";
   ctx.fillRect(0, 0, 14, canvas.height);
 
-  ctx.fillStyle = "#7dd3fc";
+  ctx.fillStyle = "#D6B77A";
   ctx.font = '600 22px "JetBrains Mono", monospace';
   ctx.fillText("CHECK-IN · COUNTER 14", 38, 56);
 
-  ctx.fillStyle = "#ffffff";
-  ctx.font = 'bold 54px "Space Grotesk", Arial, sans-serif';
+  ctx.fillStyle = "#F8F5ED";
+  ctx.font = 'bold 54px "Montserrat", Arial, sans-serif';
   ctx.fillText("6E-345", 38, 120);
 
-  ctx.fillStyle = "#cbd5e1";
+  ctx.fillStyle = "#D6CEBF";
   ctx.font = '500 24px "JetBrains Mono", monospace';
   ctx.fillText("BOM → DEL   06:30", 38, 162);
 
@@ -73,25 +73,25 @@ function makeTagTexture(THREE: typeof THREE_NS): THREE_NS.CanvasTexture {
   canvas.height = 512;
   const ctx = canvas.getContext("2d")!;
 
-  ctx.fillStyle = "#f7f9fc";
+  ctx.fillStyle = "#F8F5ED";
   ctx.fillRect(0, 0, 256, 512);
-  ctx.fillStyle = "#1e3a5f";
+  ctx.fillStyle = "#101D35";
   ctx.fillRect(0, 0, 256, 68);
-  ctx.fillStyle = "#ffffff";
-  ctx.font = 'bold 26px "Space Grotesk", Arial, sans-serif';
+  ctx.fillStyle = "#D6B77A";
+  ctx.font = 'bold 26px "Montserrat", Arial, sans-serif';
   ctx.fillText("FLYGAGE", 24, 44);
 
-  ctx.fillStyle = "#0d1b2a";
-  ctx.font = 'bold 56px "Space Grotesk", Arial, sans-serif';
+  ctx.fillStyle = "#101D35";
+  ctx.font = 'bold 56px "Montserrat", Arial, sans-serif';
   ctx.fillText("DEL", 24, 146);
 
-  ctx.fillStyle = "#0ea5e9";
+  ctx.fillStyle = "#263D5B";
   ctx.fillRect(24, 180, 208, 92);
-  ctx.fillStyle = "#ffffff";
-  ctx.font = 'bold 40px "Space Grotesk", Arial, sans-serif';
+  ctx.fillStyle = "#F8F5ED";
+  ctx.font = 'bold 40px "Montserrat", Arial, sans-serif';
   ctx.fillText("12 KG", 46, 240);
 
-  ctx.fillStyle = "#0d1b2a";
+  ctx.fillStyle = "#101D35";
   for (let i = 0; i < 20; i++) {
     if (i % 2 === 0 || i % 5 === 0) {
       ctx.fillRect(28 + i * 10, 320, 5, 110);
@@ -564,8 +564,8 @@ export function SuitcaseStage3D({
 
           // ── Grounded Concourse Architecture ──────────────────────────────
           const floorMat = new THREE.MeshStandardMaterial({
-            color: themeRef.current === "dark" ? 0x0f1e30 : 0xe9eef4,
-            roughness: 0.82,
+            color: themeRef.current === "dark" ? 0x101d35 : 0xf1ece1,
+            roughness: 0.84,
             metalness: 0.04,
           });
           const floor = new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.62, 0.08, 64), floorMat);
@@ -574,7 +574,7 @@ export function SuitcaseStage3D({
 
           // Subtle walking track carpet strip
           const trackMat = new THREE.MeshStandardMaterial({
-            color: themeRef.current === "dark" ? 0x16293f : 0xdce4ee,
+            color: themeRef.current === "dark" ? 0x192b49 : 0xe3dac9,
             roughness: 0.9,
             metalness: 0.02,
           });
@@ -582,11 +582,11 @@ export function SuitcaseStage3D({
           walkTrack.position.set(0.05, 0.001, 0.06);
           world.add(walkTrack);
 
-          // Public concourse inspection zone ring (highlights in Chapter 3)
+          // Public concourse inspection zone ring (champagne gold cue)
           const zoneRingMat = new THREE.MeshBasicMaterial({
-            color: 0x0ea5e9,
+            color: 0xd6b77a,
             transparent: true,
-            opacity: 0.14,
+            opacity: 0.2,
             depthWrite: false,
           });
           const zoneRing = new THREE.Mesh(new THREE.RingGeometry(0.46, 0.50, 48), zoneRingMat);
@@ -674,10 +674,10 @@ export function SuitcaseStage3D({
           scalePad.add(scaleLed);
           world.add(scalePad);
 
-          // Dotted Altitude Sky flight-match arc connecting passengers in Chapter 2
+          // Dotted Champagne Gold flight-match arc connecting passengers in Chapter 2
           const arcBeads: THREE_NS.Mesh[] = [];
           const arcMat = new THREE.MeshBasicMaterial({
-            color: 0x0ea5e9,
+            color: 0xd6b77a,
             transparent: true,
             opacity: 0,
           });
@@ -693,23 +693,25 @@ export function SuitcaseStage3D({
           }
 
           // ── Characters & Luggage ─────────────────────────────────────────
+          // LITE = Aviation Blue (#263D5B)
           const lite = createPassenger(THREE, {
-            coatColor: 0x1e3a5f, // Locked Fuselage Navy
-            pantsColor: 0x263547,
+            coatColor: 0x263d5b,
+            pantsColor: 0x1a2739,
             skinColor: 0xe6be9e,
-            hairColor: 0x1a1e24,
-            accentColor: 0x0ea5e9, // Altitude Sky
+            hairColor: 0x14181f,
+            accentColor: 0x6f9ac7,
             shadowTex,
             withPhone: true,
           });
           world.add(lite.root, lite.shadow);
 
+          // HEAVY = Champagne Gold (#D6B77A)
           const heavy = createPassenger(THREE, {
-            coatColor: 0xb45309, // Warm HEAVY Amber-Terracotta
-            pantsColor: 0x2b303a,
+            coatColor: 0xd6b77a,
+            pantsColor: 0x1f2836,
             skinColor: 0xd9ab86,
-            hairColor: 0x1e1a18,
-            accentColor: 0xfbbf24,
+            hairColor: 0x1c1816,
+            accentColor: 0x101d35,
             shadowTex,
           });
           world.add(heavy.root, heavy.shadow);
@@ -719,8 +721,8 @@ export function SuitcaseStage3D({
             w: 0.21,
             h: 0.29,
             d: 0.13,
-            shellColor: 0x264873,
-            bandColor: 0x0ea5e9,
+            shellColor: 0x263d5b,
+            bandColor: 0x6f9ac7,
             shadowTex,
           });
           world.add(smallBag.group, smallBag.shadow);
@@ -730,8 +732,8 @@ export function SuitcaseStage3D({
             w: 0.28,
             h: 0.40,
             d: 0.18,
-            shellColor: 0x1c324c,
-            bandColor: 0xd97706, // starts Excess Amber
+            shellColor: 0x101d35,
+            bandColor: 0xd6b77a, // starts Champagne Gold (HEAVY)
             withTag: true,
             shadowTex,
           });
@@ -748,9 +750,9 @@ export function SuitcaseStage3D({
           reflect(themeRef.current === "dark" ? 1 : 0);
 
           applyThemeRef.current = (dark: boolean) => {
-            floorMat.color.setHex(dark ? 0x0f1e30 : 0xe9eef4);
-            trackMat.color.setHex(dark ? 0x16293f : 0xdce4ee);
-            pillarMat.color.setHex(dark ? 0x20354d : 0xcbd5e1);
+            floorMat.color.setHex(dark ? 0x101d35 : 0xf1ece1);
+            trackMat.color.setHex(dark ? 0x192b49 : 0xe3dac9);
+            pillarMat.color.setHex(dark ? 0x20354d : 0xd3cab9);
             ambient.intensity = dark ? 0.65 : 0.85;
             reflect(dark ? 1 : 0);
           };
@@ -773,9 +775,9 @@ export function SuitcaseStage3D({
             },
           });
 
-          // Color constants for smooth band & scale transitions
-          const colAmber = new THREE.Color(0xd97706);
-          const colSky = new THREE.Color(0x0ea5e9);
+          // Color constants: Champagne Gold (HEAVY) -> Aviation Blue (LITE) -> Emerald (Cleared)
+          const colAmber = new THREE.Color(0xd6b77a);
+          const colSky = new THREE.Color(0x3a608f);
           const colGreen = new THREE.Color(0x10b981);
           const colSlate = new THREE.Color(0x64748b);
           const tmpColor = new THREE.Color();
@@ -993,22 +995,22 @@ export function SuitcaseStage3D({
         <svg viewBox="0 0 420 220" className="w-[300px] sm:w-[360px] h-auto" fill="none">
           {/* Floor line */}
           <line x1="40" y1="190" x2="380" y2="190" stroke="#94a3b8" strokeWidth="2" strokeDasharray="6 5" />
-          {/* LITE figure */}
-          <circle cx="115" cy="70" r="16" fill="#1e3a5f" />
-          <rect x="97" y="92" width="36" height="58" rx="10" fill="#1e3a5f" />
-          <rect x="103" y="150" width="9" height="40" rx="4" fill="#334155" />
-          <rect x="118" y="150" width="9" height="40" rx="4" fill="#334155" />
+          {/* LITE figure (Blue) */}
+          <circle cx="115" cy="70" r="16" fill="#263D5B" />
+          <rect x="97" y="92" width="36" height="58" rx="10" fill="#263D5B" />
+          <rect x="103" y="150" width="9" height="40" rx="4" fill="#101D35" />
+          <rect x="118" y="150" width="9" height="40" rx="4" fill="#101D35" />
           {/* Shared suitcase */}
-          <rect x="180" y="114" width="60" height="72" rx="10" fill="#1c324c" />
-          <rect x="180" y="142" width="60" height="12" fill="#0ea5e9" />
+          <rect x="180" y="114" width="60" height="72" rx="10" fill="#101D35" />
+          <rect x="180" y="142" width="60" height="12" fill="#D6B77A" />
           <rect x="196" y="96" width="28" height="18" rx="4" stroke="#94a3b8" strokeWidth="4" />
-          {/* HEAVY figure */}
-          <circle cx="305" cy="70" r="16" fill="#b45309" />
-          <rect x="287" y="92" width="36" height="58" rx="10" fill="#b45309" />
-          <rect x="293" y="150" width="9" height="40" rx="4" fill="#334155" />
-          <rect x="308" y="150" width="9" height="40" rx="4" fill="#334155" />
+          {/* HEAVY figure (Champagne Gold) */}
+          <circle cx="305" cy="70" r="16" fill="#D6B77A" />
+          <rect x="287" y="92" width="36" height="58" rx="10" fill="#D6B77A" />
+          <rect x="293" y="150" width="9" height="40" rx="4" fill="#101D35" />
+          <rect x="308" y="150" width="9" height="40" rx="4" fill="#101D35" />
           {/* Flight match arc */}
-          <path d="M125 48 Q210 10 295 48" stroke="#0ea5e9" strokeWidth="2.5" strokeDasharray="5 5" />
+          <path d="M125 48 Q210 10 295 48" stroke="#D6B77A" strokeWidth="2.5" strokeDasharray="5 5" />
         </svg>
       </div>
 

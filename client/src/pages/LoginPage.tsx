@@ -37,42 +37,41 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-[calc(100svh-4rem)] flex items-center justify-center px-4 py-12 bg-[#f4f6f9] dark:bg-[#08111d]">
+    <div className="min-h-[calc(100svh-4.5rem)] flex items-center justify-center px-4 py-14 bg-[#F8F5ED] dark:bg-[#0A1324]">
       <div className="w-full max-w-[440px]">
-        <div className="bg-white dark:bg-[#0e1b2c] border border-[#d8e0ea] dark:border-[#1e3046] rounded-md overflow-hidden">
-          <div className="px-7 pt-8 pb-6 border-b border-[#e6ecf2] dark:border-[#17283d]">
+        <div className="bg-white dark:bg-[#101D35] border border-[#E2DACB] dark:border-[#1F304D] rounded-md overflow-hidden">
+          <div className="px-7 pt-8 pb-6 border-b border-[#EFEADE] dark:border-[#1A2B45]">
             <Link to="/" className="inline-flex mb-6">
-              <Logo />
+              <Logo size="md" />
             </Link>
-            <h1 className="font-display text-2xl font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
-              Sign in to Flygage
+            <h1 className="font-display text-2xl font-bold text-[#101D35] dark:text-[#F8F5ED]">
+              Sign in
             </h1>
-            <p className="text-sm text-[#4d6075] dark:text-[#8da2b8] mt-1">
-              Access your listings, requests, or the demo sandbox.
+            <p className="text-sm text-[#4D5E73] dark:text-[#9EB0C7] mt-1">
+              Access your listings, bookings, or a demo account.
             </p>
           </div>
 
           <div className="p-7 space-y-6">
-            {/* Quick demo credentials */}
-            <div className="border border-[#d8e0ea] dark:border-[#1e3046] rounded-md overflow-hidden bg-[#f9fafc] dark:bg-[#08111d]">
-              <div className="px-3.5 py-2 border-b border-[#e6ecf2] dark:border-[#17283d] font-mono text-[10px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8]">
-                Quick Demo Fill
+            <div className="border border-[#E2DACB] dark:border-[#1F304D] rounded-md overflow-hidden bg-[#FBF9F4] dark:bg-[#0A1324]">
+              <div className="px-3.5 py-2 border-b border-[#EFEADE] dark:border-[#1A2B45] font-display text-[10px] font-semibold uppercase tracking-[0.1em] text-[#4D5E73] dark:text-[#9EB0C7]">
+                Quick demo fill
               </div>
-              <div className="divide-y divide-[#e6ecf2] dark:divide-[#17283d]">
+              <div className="divide-y divide-[#EFEADE] dark:divide-[#1A2B45]">
                 {DEMO_ACCOUNTS.map((acct) => (
                   <button
                     key={acct.email}
                     type="button"
                     onClick={() => setForm({ email: acct.email, password: acct.pass })}
-                    className="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-[#eef3f8] dark:hover:bg-white/5 transition-colors"
+                    className="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-[#F3EEE2] dark:hover:bg-white/5 transition-colors"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <RoleBadge role={acct.role} />
-                      <span className="text-xs font-medium text-[#0d1b2a] dark:text-[#edf2f7] truncate">
+                      <span className="text-xs font-medium text-[#101D35] dark:text-[#F8F5ED] truncate">
                         {acct.label}
                       </span>
                     </div>
-                    <span className="font-mono text-[11px] text-[#4d6075] dark:text-[#8da2b8] shrink-0">
+                    <span className="font-mono text-[11px] text-[#4D5E73] dark:text-[#9EB0C7] shrink-0">
                       {acct.email}
                     </span>
                   </button>
@@ -105,7 +104,7 @@ export default function LoginPage() {
                     type="button"
                     onClick={() => setShowPass(!showPass)}
                     aria-label={showPass ? "Hide password" : "Show password"}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7c8ea3] hover:text-[#0d1b2a] dark:hover:text-white transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7E8C9E] hover:text-[#101D35] dark:hover:text-[#F8F5ED] transition-colors"
                   >
                     {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -123,9 +122,12 @@ export default function LoginPage() {
               />
             </form>
 
-            <p className="text-center text-sm text-[#4d6075] dark:text-[#8da2b8]">
+            <p className="text-center text-sm text-[#4D5E73] dark:text-[#9EB0C7]">
               New here?{" "}
-              <Link to="/register" className="m-link m-link--quiet font-medium text-[#1e3a5f] dark:text-[#38bdf8]">
+              <Link
+                to="/register"
+                className="m-link m-link--quiet font-display font-semibold text-[#263D5B] dark:text-[#D6B77A]"
+              >
                 Create an account
               </Link>
             </p>

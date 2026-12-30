@@ -68,11 +68,11 @@ export default function LiteBookingsPage() {
 
   return (
     <div className="max-w-4xl mx-auto section-gutter py-10 space-y-7">
-      <div className="pb-6 border-b border-[#d8e0ea] dark:border-[#1e3046]">
-        <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#4d6075] dark:text-[#8da2b8] mb-1.5">
+      <div className="pb-6 border-b border-[#E2DACB] dark:border-[#1F304D]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#4D5E73] dark:text-[#9EB0C7] mb-1.5">
           Incoming demand
         </p>
-        <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+        <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#101D35] dark:text-[#F8F5ED]">
           Booking requests
         </h1>
       </div>
@@ -105,7 +105,7 @@ export default function LiteBookingsPage() {
 
           {others.length > 0 && (
             <section className="space-y-3">
-              <h2 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8]">
+              <h2 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#4D5E73] dark:text-[#9EB0C7]">
                 Previous requests ({others.length})
               </h2>
               <div className="space-y-3">
@@ -165,11 +165,11 @@ function RequestRow({
 }) {
   const { booking, listing, buyer } = item;
   return (
-    <div className="bg-white dark:bg-[#0e1b2c] rounded-md border border-[#d8e0ea] dark:border-[#1e3046] p-5 flex flex-col sm:flex-row sm:items-start gap-4">
+    <div className="bg-white dark:bg-[#101D35] rounded-md border border-[#E2DACB] dark:border-[#1F304D] p-5 flex flex-col sm:flex-row sm:items-start gap-4">
       <div className="flex items-center gap-3 shrink-0">
         <Avatar name={buyer?.fullName || "?"} image={buyer?.profileImage} size="md" />
         <div>
-          <p className="font-medium text-[#0d1b2a] dark:text-[#edf2f7] text-sm">
+          <p className="font-medium text-[#101D35] dark:text-[#F8F5ED] text-sm">
             {buyer?.fullName}
           </p>
           <RatingStars rating={buyer?.rating || 0} />
@@ -186,13 +186,13 @@ function RequestRow({
             </span>
           )}
         </div>
-        <p className="text-sm text-[#4d6075] dark:text-[#8da2b8] tabular">
+        <p className="text-sm text-[#4D5E73] dark:text-[#9EB0C7] tabular">
           Requesting{" "}
-          <strong className="font-mono text-[#0d1b2a] dark:text-[#edf2f7]">
+          <strong className="font-mono text-[#101D35] dark:text-[#F8F5ED]">
             {booking.requestedCapacityKg} kg
           </strong>{" "}
           ·{" "}
-          <strong className="font-mono text-[#0d1b2a] dark:text-[#edf2f7]">
+          <strong className="font-mono text-[#101D35] dark:text-[#F8F5ED]">
             {formatCurrency(booking.totalAmount)}
           </strong>{" "}
           ({formatCurrency(booking.pricePerKg)}/kg)
@@ -201,7 +201,7 @@ function RequestRow({
           {listing?.airline} {listing?.flightNumber} · {formatDate(listing?.departureDate)}
         </p>
         {booking.buyerNote && (
-          <div className="mt-2 bg-[#f4f6f9] dark:bg-[#08111d] border border-[#e6ecf2] dark:border-[#17283d] rounded-[4px] p-3 text-xs text-[#4d6075] dark:text-[#8da2b8] flex items-start gap-2">
+          <div className="mt-2 bg-[#F8F5ED] dark:bg-[#0A1324] border border-[#EFEADE] dark:border-[#1A2B45] rounded-[4px] p-3 text-xs text-[#4D5E73] dark:text-[#9EB0C7] flex items-start gap-2">
             <MessageSquare className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#7c8ea3]" />
             <span>{booking.buyerNote}</span>
           </div>
@@ -211,7 +211,7 @@ function RequestRow({
       <div className="flex flex-wrap gap-2 shrink-0">
         <Link
           to={`/bookings/${booking.id}`}
-          className="min-h-[34px] inline-flex items-center text-xs font-medium px-3 rounded-[4px] border border-[#cbd5e1] dark:border-[#243852] text-[#0d1b2a] dark:text-[#edf2f7] hover:border-[#1e3a5f] transition-colors"
+          className="min-h-[34px] inline-flex items-center text-xs font-medium px-3 rounded-[4px] border border-[#D6CEBF] dark:border-[#243958] text-[#101D35] dark:text-[#F8F5ED] hover:border-[#263D5B] transition-colors"
         >
           Details
         </Link>
@@ -237,7 +237,7 @@ function RequestRow({
           <button
             onClick={() => onAction("completed")}
             disabled={loading}
-            className="min-h-[34px] inline-flex items-center text-xs font-medium px-3 rounded-[4px] bg-[#1e3a5f] dark:bg-[#0ea5e9] text-white dark:text-[#08111d] hover:bg-[#152b47] transition-colors disabled:opacity-50"
+            className="min-h-[34px] inline-flex items-center text-xs font-medium px-3 rounded-[4px] bg-[#263D5B] dark:bg-[#D6B77A] text-white dark:text-[#0A1324] hover:bg-[#1E324D] transition-colors disabled:opacity-50"
           >
             Mark complete
           </button>

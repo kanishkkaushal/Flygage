@@ -5,10 +5,10 @@ import { ArrowLeft } from "lucide-react";
 const SECTIONS = [
   {
     code: "01",
-    title: "Platform disclaimer: use at your own risk",
+    title: "Platform disclaimer",
     paragraphs: [
-      "Flygage is strictly a peer-to-peer (P2P) matching concept connecting passengers traveling on the same flight.",
-      "Zero liability: the platform is not responsible for lost items, stolen property, prohibited substances, excess baggage penalties, or disputes between users. Any interaction or exchange is strictly at your own risk.",
+      "Flygage is strictly a peer-to-peer concept connecting passengers traveling on the same flight.",
+      "Zero liability: the platform is not responsible for lost items, stolen property, prohibited substances, excess baggage penalties, or disputes between users. Any interaction is strictly at your own risk.",
       "Direct settlement: Flygage does not process, hold, or guarantee payments. Any simulated amount represents a direct peer agreement.",
     ],
   },
@@ -52,65 +52,67 @@ const SECTIONS = [
 
 export default function SafetyPage() {
   return (
-    <div className="max-w-4xl mx-auto section-gutter py-14 sm:py-20">
-      <Link
-        to="/"
-        className="inline-flex items-center gap-1.5 text-sm text-[#4d6075] dark:text-[#8da2b8] hover:text-[#0d1b2a] dark:hover:text-[#edf2f7] mb-10 transition-colors"
-      >
-        <ArrowLeft className="w-4 h-4" />
-        Back to home
-      </Link>
-
-      <header className="pb-10 border-b border-[#0d1b2a]/15 dark:border-white/15">
-        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#4d6075] dark:text-[#8da2b8] mb-3">
-          Governance &amp; Disclosures
-        </p>
-        <h1 className="font-display text-[clamp(2.2rem,4.5vw,3.6rem)] font-semibold text-[#0d1b2a] dark:text-[#edf2f7] leading-[1.04]">
-          Safety, terms &amp; privacy
-        </h1>
-        <p className="text-base text-[#4d6075] dark:text-[#8da2b8] mt-4 max-w-[54ch] leading-relaxed">
-          Clear operating boundaries for Flygage&rsquo;s marketplace simulation.
-        </p>
-      </header>
-
-      <div className="divide-y divide-[#d8e0ea] dark:divide-[#1e3046]">
-        {SECTIONS.map((sec) => (
-          <section key={sec.code} className="py-10 grid md:grid-cols-12 gap-4 md:gap-8">
-            <div className="md:col-span-4">
-              <span className="font-mono text-[11px] text-[#0284c7] dark:text-[#38bdf8] block mb-1">
-                {sec.code}
-              </span>
-              <h2 className="font-display text-lg font-semibold text-[#0d1b2a] dark:text-[#edf2f7] leading-snug">
-                {sec.title}
-              </h2>
-            </div>
-
-            <div className="md:col-span-8 space-y-3 text-sm leading-[1.7] text-[#4d6075] dark:text-[#8da2b8]">
-              {sec.paragraphs?.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-              {sec.bullets && (
-                <ul className="space-y-2.5 list-disc pl-4 marker:text-[#0ea5e9]">
-                  {sec.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </section>
-        ))}
-      </div>
-
-      <div className="mt-10 pt-8 border-t border-[#d8e0ea] dark:border-[#1e3046] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <p className="text-sm text-[#4d6075] dark:text-[#8da2b8]">
-          By using this simulation, you acknowledge these terms.
-        </p>
+    <div className="bg-[#F8F5ED] dark:bg-[#0A1324]">
+      <div className="max-w-4xl mx-auto section-gutter py-16 sm:py-24">
         <Link
           to="/"
-          className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-[5px] bg-[#1e3a5f] dark:bg-[#0ea5e9] text-white dark:text-[#08111d] text-sm font-medium hover:bg-[#152b47] dark:hover:bg-[#38bdf8] transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm text-[#4D5E73] dark:text-[#9EB0C7] hover:text-[#101D35] dark:hover:text-[#F8F5ED] mb-12 transition-colors"
         >
-          Return home
+          <ArrowLeft className="w-4 h-4" />
+          Back to home
         </Link>
+
+        <header className="pb-12 border-b border-[#101D35]/15 dark:border-white/15">
+          <p className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6A2F] dark:text-[#D6B77A] mb-3">
+            Governance &amp; Disclosures
+          </p>
+          <h1 className="font-display text-[clamp(2.1rem,4.5vw,3.3rem)] font-bold text-[#101D35] dark:text-[#F8F5ED] leading-[1.06]">
+            Safety, terms &amp; privacy
+          </h1>
+          <p className="text-base text-[#4D5E73] dark:text-[#A8B8CD] mt-4 max-w-[54ch] leading-relaxed">
+            Clear operating boundaries for Flygage&rsquo;s marketplace simulation.
+          </p>
+        </header>
+
+        <div className="divide-y divide-[#E2DACB] dark:divide-[#1F304D]">
+          {SECTIONS.map((sec) => (
+            <section key={sec.code} className="py-12 grid md:grid-cols-12 gap-5 md:gap-10">
+              <div className="md:col-span-4">
+                <span className="font-mono text-[11px] text-[#8A6A2F] dark:text-[#D6B77A] block mb-1.5">
+                  {sec.code}
+                </span>
+                <h2 className="font-display text-lg font-semibold text-[#101D35] dark:text-[#F8F5ED] leading-snug">
+                  {sec.title}
+                </h2>
+              </div>
+
+              <div className="md:col-span-8 space-y-3.5 text-sm leading-[1.72] text-[#4D5E73] dark:text-[#A8B8CD]">
+                {sec.paragraphs?.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+                {sec.bullets && (
+                  <ul className="space-y-2.5 list-disc pl-4 marker:text-[#C5A059] dark:marker:text-[#D6B77A]">
+                    {sec.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <div className="mt-12 pt-8 border-t border-[#E2DACB] dark:border-[#1F304D] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-sm text-[#4D5E73] dark:text-[#9EB0C7]">
+            By using this simulation, you acknowledge these terms.
+          </p>
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-[4px] bg-[#101D35] dark:bg-[#D6B77A] text-[#F8F5ED] dark:text-[#101D35] text-sm font-display font-semibold hover:bg-[#1A2D4F] dark:hover:bg-[#DEC48E] transition-colors"
+          >
+            Return home
+          </Link>
+        </div>
       </div>
     </div>
   );

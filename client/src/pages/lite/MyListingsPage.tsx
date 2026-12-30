@@ -77,18 +77,18 @@ export default function MyListingsPage() {
 
   return (
     <div className="max-w-4xl mx-auto section-gutter py-10 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#d8e0ea] dark:border-[#1e3046]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E2DACB] dark:border-[#1F304D]">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#4d6075] dark:text-[#8da2b8] mb-1.5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#4D5E73] dark:text-[#9EB0C7] mb-1.5">
             {listings.length} total
           </p>
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#101D35] dark:text-[#F8F5ED]">
             My listings
           </h1>
         </div>
         <Link
           to="/lite/create-listing"
-          className="inline-flex items-center justify-center gap-2 min-h-[42px] bg-[#1e3a5f] dark:bg-[#0ea5e9] text-white dark:text-[#08111d] text-sm font-medium px-5 rounded-[5px] hover:bg-[#152b47] dark:hover:bg-[#38bdf8] transition-colors shrink-0"
+          className="inline-flex items-center justify-center gap-2 min-h-[42px] bg-[#263D5B] dark:bg-[#D6B77A] text-white dark:text-[#0A1324] text-sm font-medium px-5 rounded-[5px] hover:bg-[#1E324D] dark:hover:bg-[#D6B77A] transition-colors shrink-0"
         >
           <Plus className="w-4 h-4" />
           New listing
@@ -105,14 +105,14 @@ export default function MyListingsPage() {
           action={
             <Link
               to="/lite/create-listing"
-              className="inline-flex items-center gap-2 min-h-[42px] bg-[#1e3a5f] dark:bg-[#0ea5e9] text-white dark:text-[#08111d] text-sm font-medium px-5 rounded-[5px] hover:bg-[#152b47] dark:hover:bg-[#38bdf8] transition-colors"
+              className="inline-flex items-center gap-2 min-h-[42px] bg-[#263D5B] dark:bg-[#D6B77A] text-white dark:text-[#0A1324] text-sm font-medium px-5 rounded-[5px] hover:bg-[#1E324D] dark:hover:bg-[#D6B77A] transition-colors"
             >
               <Plus className="w-4 h-4" /> Create listing
             </Link>
           }
         />
       ) : (
-        <div className="bg-white dark:bg-[#0e1b2c] border border-[#d8e0ea] dark:border-[#1e3046] rounded-md divide-y divide-[#e6ecf2] dark:divide-[#17283d]">
+        <div className="bg-white dark:bg-[#101D35] border border-[#E2DACB] dark:border-[#1F304D] rounded-md divide-y divide-[#EFEADE] dark:divide-[#1A2B45]">
           {listings.map((listing) => {
             const remaining = getRemainingCapacity(listing.availableCapacityKg, listing.bookedCapacityKg);
             const isDeleted = listing.status === "deleted";
@@ -125,10 +125,10 @@ export default function MyListingsPage() {
               >
                 <div className="min-w-0 flex-1 space-y-2">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-mono text-xs font-semibold text-[#1e3a5f] dark:text-[#38bdf8]">
+                    <span className="font-mono text-xs font-semibold text-[#263D5B] dark:text-[#D6B77A]">
                       {listing.flightNumber}
                     </span>
-                    <span className="font-medium text-sm text-[#0d1b2a] dark:text-[#edf2f7]">
+                    <span className="font-medium text-sm text-[#101D35] dark:text-[#F8F5ED]">
                       {listing.airline}
                     </span>
                     <StatusBadge status={listing.status} />
@@ -138,7 +138,7 @@ export default function MyListingsPage() {
                     </span>
                   </div>
 
-                  <p className="text-sm text-[#4d6075] dark:text-[#8da2b8] tabular">
+                  <p className="text-sm text-[#4D5E73] dark:text-[#9EB0C7] tabular">
                     {listing.origin} → {listing.destination} · {formatDate(listing.departureDate)} · {formatTime(listing.departureTime)}
                   </p>
 
@@ -147,7 +147,7 @@ export default function MyListingsPage() {
                       <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#7c8ea3]">
                         Available
                       </p>
-                      <p className="font-mono text-sm font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+                      <p className="font-mono text-sm font-semibold text-[#101D35] dark:text-[#F8F5ED]">
                         {remaining.toFixed(0)} kg
                       </p>
                     </div>
@@ -163,7 +163,7 @@ export default function MyListingsPage() {
                       <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#7c8ea3]">
                         Max Value
                       </p>
-                      <p className="font-mono text-sm font-semibold text-[#1e3a5f] dark:text-sky-300">
+                      <p className="font-mono text-sm font-semibold text-[#263D5B] dark:text-sky-300">
                         {formatCurrency(parseFloat(listing.pricePerKg) * remaining)}
                       </p>
                     </div>
@@ -174,14 +174,14 @@ export default function MyListingsPage() {
                   <div className="flex sm:flex-col gap-1.5 shrink-0">
                     <Link
                       to={`/listings/${listing.id}`}
-                      className="inline-flex items-center justify-center gap-1.5 min-h-[34px] text-xs font-medium px-3 rounded-[4px] border border-[#cbd5e1] dark:border-[#243852] text-[#0d1b2a] dark:text-[#edf2f7] hover:border-[#1e3a5f] transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[34px] text-xs font-medium px-3 rounded-[4px] border border-[#D6CEBF] dark:border-[#243958] text-[#101D35] dark:text-[#F8F5ED] hover:border-[#263D5B] transition-colors"
                     >
                       <Eye className="w-3.5 h-3.5" /> View
                     </Link>
                     <button
                       onClick={() => toggleStatus(listing)}
                       disabled={actionLoading === listing.id}
-                      className="inline-flex items-center justify-center gap-1.5 min-h-[34px] text-xs font-medium px-3 rounded-[4px] border border-[#cbd5e1] dark:border-[#243852] text-[#0d1b2a] dark:text-[#edf2f7] hover:border-[#1e3a5f] transition-colors disabled:opacity-50"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[34px] text-xs font-medium px-3 rounded-[4px] border border-[#D6CEBF] dark:border-[#243958] text-[#101D35] dark:text-[#F8F5ED] hover:border-[#263D5B] transition-colors disabled:opacity-50"
                     >
                       {listing.status === "active" ? (
                         <><Pause className="w-3.5 h-3.5" /> Pause</>

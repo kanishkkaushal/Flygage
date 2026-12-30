@@ -4,9 +4,9 @@ import { BookingStatus, ListingStatus } from "../../types";
 const STATUS_CONFIG: Record<string, { label: string; dot: string; className: string }> = {
   pending: {
     label: "Pending",
-    dot: "bg-amber-500",
+    dot: "bg-[#C5A059]",
     className:
-      "bg-amber-50/90 text-amber-800 border-amber-300/70 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-700/50",
+      "bg-[#FBF8F1] text-[#7C5F28] border-[#E2CFA3] dark:bg-[#D6B77A]/12 dark:text-[#E8D5AD] dark:border-[#D6B77A]/35",
   },
   accepted: {
     label: "Accepted",
@@ -22,15 +22,15 @@ const STATUS_CONFIG: Record<string, { label: string; dot: string; className: str
   },
   completed: {
     label: "Completed",
-    dot: "bg-[#0ea5e9]",
+    dot: "bg-[#263D5B] dark:bg-[#6F9AC7]",
     className:
-      "bg-sky-50/90 text-sky-800 border-sky-300/70 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-700/50",
+      "bg-[#EEF2F7] text-[#263D5B] border-[#C9D6E6] dark:bg-[#263D5B]/50 dark:text-[#A9C4E2] dark:border-[#6F9AC7]/35",
   },
   cancelled: {
     label: "Cancelled",
     dot: "bg-slate-400",
     className:
-      "bg-slate-100 text-slate-600 border-slate-300/70 dark:bg-slate-800/70 dark:text-slate-400 dark:border-slate-700",
+      "bg-[#EFEADE]/70 text-[#5C6773] border-[#DDD5C4] dark:bg-white/5 dark:text-[#9EB0C7] dark:border-[#1F304D]",
   },
   active: {
     label: "Active",
@@ -40,15 +40,15 @@ const STATUS_CONFIG: Record<string, { label: string; dot: string; className: str
   },
   paused: {
     label: "Paused",
-    dot: "bg-amber-500",
+    dot: "bg-[#C5A059]",
     className:
-      "bg-amber-50/90 text-amber-800 border-amber-300/70 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-700/50",
+      "bg-[#FBF8F1] text-[#7C5F28] border-[#E2CFA3] dark:bg-[#D6B77A]/12 dark:text-[#E8D5AD] dark:border-[#D6B77A]/35",
   },
   expired: {
     label: "Expired",
     dot: "bg-slate-400",
     className:
-      "bg-slate-100 text-slate-500 border-slate-300/70 dark:bg-slate-800/70 dark:text-slate-400 dark:border-slate-700",
+      "bg-[#EFEADE]/70 text-[#5C6773] border-[#DDD5C4] dark:bg-white/5 dark:text-[#9EB0C7] dark:border-[#1F304D]",
   },
   deleted: {
     label: "Deleted",
@@ -58,9 +58,9 @@ const STATUS_CONFIG: Record<string, { label: string; dot: string; className: str
   },
   fully_booked: {
     label: "Full",
-    dot: "bg-[#1e3a5f] dark:bg-sky-300",
+    dot: "bg-[#101D35] dark:bg-[#D6B77A]",
     className:
-      "bg-[#eef3f8] text-[#1e3a5f] border-[#c8d6e6] dark:bg-[#1e3a5f]/40 dark:text-sky-200 dark:border-sky-700/40",
+      "bg-[#EEF2F7] text-[#101D35] border-[#C9D6E6] dark:bg-[#263D5B]/50 dark:text-[#F8F5ED] dark:border-[#4D739B]/40",
   },
 };
 
@@ -74,12 +74,12 @@ export function StatusBadge({
     label: status,
     dot: "bg-slate-400",
     className:
-      "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700",
+      "bg-[#EFEADE] text-[#4D5E73] border-[#E2DACB] dark:bg-white/5 dark:text-[#9EB0C7] dark:border-[#1F304D]",
   };
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm font-mono text-[10px] font-medium uppercase tracking-[0.06em] border ${config.className}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm font-mono text-[10px] font-medium uppercase tracking-[0.06em] border ${config.className}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${config.dot}`} />
       {config.label}
@@ -87,13 +87,14 @@ export function StatusBadge({
   );
 }
 
+/** LITE = Aviation Blue | HEAVY = Champagne Gold */
 export function RoleBadge({ role }: { role: "lite" | "heavy" | "admin" }) {
   const styles = {
-    lite: "bg-[#1e3a5f]/10 text-[#1e3a5f] border-[#1e3a5f]/20 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-400/30",
+    lite: "bg-[#263D5B]/10 text-[#263D5B] border-[#263D5B]/25 dark:bg-[#263D5B]/55 dark:text-[#B4CBE5] dark:border-[#6F9AC7]/35",
     heavy:
-      "bg-amber-500/10 text-amber-800 border-amber-700/20 dark:bg-amber-400/10 dark:text-amber-300 dark:border-amber-400/25",
+      "bg-[#D6B77A]/20 text-[#7C5F28] border-[#D6B77A]/55 dark:bg-[#D6B77A]/15 dark:text-[#E8D5AD] dark:border-[#D6B77A]/40",
     admin:
-      "bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100",
+      "bg-[#101D35] text-[#F8F5ED] border-[#101D35] dark:bg-[#F8F5ED] dark:text-[#101D35] dark:border-[#F8F5ED]",
   };
 
   return (
@@ -107,7 +108,7 @@ export function RoleBadge({ role }: { role: "lite" | "heavy" | "admin" }) {
 
 export function DemoTag({ label = "DEMO" }: { label?: string }) {
   return (
-    <span className="inline-flex items-center px-1.5 py-0.5 rounded-sm font-mono text-[10px] font-medium uppercase tracking-[0.08em] bg-amber-50 text-amber-800 border border-amber-300/70 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-700/50">
+    <span className="inline-flex items-center px-2 py-0.5 rounded-sm font-mono text-[10px] font-medium uppercase tracking-[0.08em] bg-[#FBF8F1] text-[#8A6A2F] border border-[#E2CFA3] dark:bg-[#D6B77A]/12 dark:text-[#E8D5AD] dark:border-[#D6B77A]/35">
       {label}
     </span>
   );

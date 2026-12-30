@@ -4,39 +4,39 @@ import { SuitcaseStage3D, type StoryMode } from "./SuitcaseStage3D";
 
 const CHAPTERS = [
   {
-    code: "STEP 01",
+    code: "01",
     shortLabel: "01 · Pack light",
-    title: "List the space you leave behind",
-    body: "LITE travels with a 3 kg carry-on and lists 12 kg spare allowance. HEAVY still carries excess weight on the same flight.",
+    title: "List unused capacity",
+    body: "LITE travels with a compact carry-on and lists spare allowance. HEAVY brings extra baggage on the same flight.",
     metricLabel: "Before matching",
     metricValue: "LITE 3/15 kg · HEAVY excess",
-    accentClass: "text-[#0284c7] dark:text-[#38bdf8]",
+    accentClass: "text-[#263D5B] dark:text-[#8FB4DB]",
   },
   {
-    code: "STEP 02",
+    code: "02",
     shortLabel: "02 · Match",
-    title: "Match on the exact same flight",
-    body: "Both travelers verify airline, flight number, and date, then head toward the public departures concourse.",
-    metricLabel: "Match criteria",
-    metricValue: "6E-345 · BOM → DEL · Same date",
-    accentClass: "text-[#0284c7] dark:text-[#38bdf8]",
+    title: "Match the same flight",
+    body: "Both confirm airline, flight number, and date, then walk toward the public departures concourse.",
+    metricLabel: "Flight match",
+    metricValue: "6E-345 · BOM → DEL",
+    accentClass: "text-[#263D5B] dark:text-[#8FB4DB]",
   },
   {
-    code: "STEP 03",
+    code: "03",
     shortLabel: "03 · Exchange",
     title: "Inspect openly, then swap",
-    body: "Inside the concourse after security entry, both inspect contents together as the checked bag moves across to LITE.",
+    body: "After terminal entry and before check-in, both inspect contents together as the bag shifts to LITE's capacity.",
     metricLabel: "Handover zone",
-    metricValue: "After security · Before check-in",
-    accentClass: "text-[#0284c7] dark:text-[#38bdf8]",
+    metricValue: "Public departures concourse",
+    accentClass: "text-[#8A6A2F] dark:text-[#D6B77A]",
   },
   {
-    code: "STEP 04",
+    code: "04",
     shortLabel: "04 · Check in",
     title: "Weigh and tag together",
-    body: "Both walk to the airline counter side by side, place the bag on the scale, and settle directly peer-to-peer.",
-    metricLabel: "Settlement",
-    metricValue: "Direct P2P · Cleared at counter",
+    body: "Both walk to the counter together, weigh the luggage on the scale, and settle directly peer-to-peer.",
+    metricLabel: "Outcome",
+    metricValue: "Direct P2P settlement",
     accentClass: "text-emerald-700 dark:text-emerald-400",
   },
 ];
@@ -57,17 +57,16 @@ export function SuitcaseWalkthrough() {
     const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
     const scrollable = track ? track.offsetHeight - vh : 0;
 
-    // If pinned scrolling is active, smoothly scroll to the chosen chapter so native scroll stays in sync.
     if (track && scrollable > 60) {
       const targetFractions = [0.06, 0.37, 0.62, 0.96];
-      const top = track.getBoundingClientRect().top + window.scrollY + scrollable * targetFractions[mode];
+      const top =
+        track.getBoundingClientRect().top + window.scrollY + scrollable * targetFractions[mode];
       setStoryMode("auto");
       setActiveChapter(mode);
       window.scrollTo({ top, behavior: "smooth" });
       return;
     }
 
-    // Fallback when unpinned (e.g. reduced motion)
     setStoryMode(mode);
     setActiveChapter(mode);
   };
@@ -77,17 +76,17 @@ export function SuitcaseWalkthrough() {
       id="how-it-works"
       ref={trackRef}
       aria-label="How Flygage works"
-      className="m-story relative bg-[#edf1f6] dark:bg-[#0b1523]"
+      className="m-story relative bg-[#F8F5ED] dark:bg-[#0A1324]"
       style={{ "--steps": CHAPTERS.length } as React.CSSProperties}
     >
       <div className="m-story__stage">
-        <div className="max-w-7xl mx-auto section-gutter h-full pt-[4.5rem] pb-5 md:py-0 flex flex-col justify-center">
-          <div className="grid md:grid-cols-12 gap-5 md:gap-8 lg:gap-12 items-center w-full">
-            {/* Left column: 3D Two-Character Departures Concourse Story */}
+        <div className="max-w-6xl mx-auto section-gutter h-full pt-[4.75rem] pb-6 md:py-0 flex flex-col justify-center">
+          <div className="grid md:grid-cols-12 gap-6 md:gap-10 lg:gap-14 items-center w-full">
+            {/* Left column: 3D two-character story */}
             <div className="md:col-span-7 flex flex-col min-w-0">
               <div
                 data-cursor="Turn"
-                className="relative h-[clamp(230px,40svh,350px)] md:h-[520px] w-full rounded-md border border-[#d4dce6] dark:border-[#1c2e44] bg-gradient-to-b from-[#f7f9fc] to-[#e7edf4] dark:from-[#0f1d30] dark:to-[#08121f] overflow-hidden"
+                className="relative h-[clamp(230px,40svh,350px)] md:h-[500px] w-full rounded-md border border-[#E2DACB] dark:border-[#1F304D] bg-gradient-to-b from-[#FFFFFF] to-[#F3EEE2] dark:from-[#101D35] dark:to-[#08101E] overflow-hidden"
               >
                 <SuitcaseStage3D
                   trackRef={trackRef}
@@ -98,52 +97,52 @@ export function SuitcaseWalkthrough() {
                   }}
                 />
 
-                {/* Minimal top-left character key */}
-                <div className="absolute top-3.5 left-4 flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8] pointer-events-none">
+                {/* Subtle role legend */}
+                <div className="absolute top-3.5 left-4 flex items-center gap-4 font-display text-[10px] font-semibold uppercase tracking-[0.1em] text-[#4D5E73] dark:text-[#9EB0C7] pointer-events-none">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#1e3a5f] dark:bg-[#38bdf8]" />
+                    <span className="w-2 h-2 rounded-full bg-[#263D5B] dark:bg-[#6F9AC7]" />
                     LITE
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#b45309] dark:bg-[#fbbf24]" />
+                    <span className="w-2 h-2 rounded-full bg-[#D6B77A]" />
                     HEAVY
                   </span>
                 </div>
 
-                {/* Bottom-left interaction hint */}
-                <div className="absolute bottom-3.5 left-4 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8] pointer-events-none">
+                {/* Interaction hint */}
+                <div className="absolute bottom-3.5 left-4 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[#647488] dark:text-[#7E92AB] pointer-events-none">
                   <RotateCw className="w-3 h-3" />
-                  Drag to orbit · Click to wave
+                  Drag to orbit · Tap to wave
                 </div>
 
-                {/* 60fps hairline scroll progress indicator */}
+                {/* Scroll progress hairline */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-[2px] bg-[#1e3a5f]/10 dark:bg-white/10 pointer-events-none"
+                  className="absolute inset-x-0 bottom-0 h-[2px] bg-[#101D35]/10 dark:bg-white/10 pointer-events-none"
                 >
                   <div
                     ref={progressBarRef}
-                    className="h-full w-full bg-[#0ea5e9] origin-left"
+                    className="h-full w-full bg-[#D6B77A] origin-left"
                     style={{ transform: "scaleX(0)" }}
                   />
                 </div>
               </div>
 
-              {/* Accessible step controls (also lets users preview any beat on mobile or desktop) */}
+              {/* Step selector tabs */}
               <div
                 role="tablist"
                 aria-label="Story step selector"
-                className="mt-2.5 md:mt-3.5 flex flex-nowrap overflow-x-auto pb-1 md:flex-wrap md:overflow-visible md:pb-0 gap-1.5"
+                className="mt-3 flex flex-nowrap overflow-x-auto pb-1 md:flex-wrap md:overflow-visible md:pb-0 gap-1.5"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={storyMode === "auto"}
                   onClick={() => handleSelectMode("auto")}
-                  className={`shrink-0 whitespace-nowrap min-h-[36px] px-3 rounded-[4px] font-mono text-[11px] uppercase tracking-[0.06em] border transition-colors ${
+                  className={`shrink-0 whitespace-nowrap min-h-[36px] px-3 rounded-[4px] font-display text-[11px] font-semibold uppercase tracking-[0.06em] border transition-colors ${
                     storyMode === "auto"
-                      ? "bg-[#1e3a5f] text-white border-[#1e3a5f] dark:bg-[#0ea5e9] dark:text-[#08111d] dark:border-[#0ea5e9]"
-                      : "bg-white/80 dark:bg-[#0e1b2c] text-[#4d6075] dark:text-[#8da2b8] border-[#cfd8e3] dark:border-[#1e3046] hover:border-[#1e3a5f]/50 dark:hover:border-sky-400/50"
+                      ? "bg-[#101D35] text-[#F8F5ED] border-[#101D35] dark:bg-[#D6B77A] dark:text-[#101D35] dark:border-[#D6B77A]"
+                      : "bg-white/80 dark:bg-[#101D35] text-[#4D5E73] dark:text-[#9EB0C7] border-[#E2DACB] dark:border-[#1F304D] hover:border-[#263D5B]"
                   }`}
                 >
                   Scroll
@@ -158,12 +157,12 @@ export function SuitcaseWalkthrough() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => handleSelectMode(idx as StoryMode)}
-                      className={`shrink-0 whitespace-nowrap min-h-[36px] px-3 rounded-[4px] font-mono text-[11px] uppercase tracking-[0.06em] border transition-colors ${
+                      className={`shrink-0 whitespace-nowrap min-h-[36px] px-3 rounded-[4px] font-display text-[11px] font-semibold uppercase tracking-[0.06em] border transition-colors ${
                         storyMode === idx
-                          ? "bg-[#1e3a5f] text-white border-[#1e3a5f] dark:bg-[#0ea5e9] dark:text-[#08111d] dark:border-[#0ea5e9]"
+                          ? "bg-[#101D35] text-[#F8F5ED] border-[#101D35] dark:bg-[#D6B77A] dark:text-[#101D35] dark:border-[#D6B77A]"
                           : isActive
-                          ? "bg-[#1e3a5f]/10 text-[#1e3a5f] border-[#1e3a5f]/30 dark:bg-sky-500/15 dark:text-[#38bdf8] dark:border-sky-400/35"
-                          : "bg-white/80 dark:bg-[#0e1b2c] text-[#4d6075] dark:text-[#8da2b8] border-[#cfd8e3] dark:border-[#1e3046] hover:border-[#1e3a5f]/50 dark:hover:border-sky-400/50"
+                          ? "bg-[#263D5B]/10 text-[#263D5B] border-[#263D5B]/30 dark:bg-[#D6B77A]/15 dark:text-[#D6B77A] dark:border-[#D6B77A]/40"
+                          : "bg-white/80 dark:bg-[#101D35] text-[#4D5E73] dark:text-[#9EB0C7] border-[#E2DACB] dark:border-[#1F304D] hover:border-[#263D5B]"
                       }`}
                     >
                       {chapter.shortLabel}
@@ -173,10 +172,10 @@ export function SuitcaseWalkthrough() {
               </div>
             </div>
 
-            {/* Right column: synchronized 4-step narrative */}
+            {/* Right column: synchronized 4-step copy */}
             <div className="md:col-span-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0284c7] dark:text-[#38bdf8] mb-2 md:mb-5">
-                How the handoff works
+              <p className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6A2F] dark:text-[#D6B77A] mb-3 md:mb-6">
+                How it works
               </p>
 
               <div className="m-story__steps">
@@ -188,20 +187,20 @@ export function SuitcaseWalkthrough() {
                       key={chapter.code}
                       className={`m-story__step ${forcedActive ? "!opacity-100 !translate-y-0 !pointer-events-auto" : ""} ${forcedInactive ? "!opacity-0 !pointer-events-none" : ""}`}
                     >
-                      <p className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.1em] text-[#4d6075] dark:text-[#8da2b8] mb-1.5 md:mb-3">
-                        {chapter.code}
+                      <p className="font-mono text-[11px] tracking-[0.1em] text-[#8A6A2F] dark:text-[#D6B77A] mb-2 md:mb-3">
+                        STEP {chapter.code}
                       </p>
-                      <h2 className="font-display text-[clamp(1.35rem,4.5vw,2.5rem)] font-semibold text-[#0d1b2a] dark:text-[#edf2f7] leading-[1.1] tracking-[-0.025em] mb-2 md:mb-4">
+                      <h2 className="font-display text-[clamp(1.4rem,4vw,2.2rem)] font-bold text-[#101D35] dark:text-[#F8F5ED] leading-[1.15] mb-2.5 md:mb-4">
                         {chapter.title}
                       </h2>
-                      <p className="text-[13.5px] sm:text-sm md:text-base leading-[1.55] md:leading-[1.65] text-[#4d6075] dark:text-[#8da2b8] max-w-[38ch]">
+                      <p className="text-[14px] md:text-[15.5px] leading-[1.65] text-[#4D5E73] dark:text-[#A8B8CD] max-w-[38ch]">
                         {chapter.body}
                       </p>
-                      <div className="mt-3.5 pt-2.5 md:mt-7 md:pt-4 border-t border-[#cfd8e3] dark:border-[#1e3046]">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8]">
+                      <div className="mt-4 pt-3 md:mt-8 md:pt-5 border-t border-[#E2DACB] dark:border-[#1F304D]">
+                        <p className="font-display text-[10px] font-semibold uppercase tracking-[0.12em] text-[#647488] dark:text-[#7E92AB]">
                           {chapter.metricLabel}
                         </p>
-                        <p className={`font-mono text-xs md:text-sm font-medium mt-0.5 md:mt-1 tabular ${chapter.accentClass}`}>
+                        <p className={`font-mono text-xs md:text-sm font-medium mt-1 tabular ${chapter.accentClass}`}>
                           {chapter.metricValue}
                         </p>
                       </div>

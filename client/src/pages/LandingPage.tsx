@@ -1,50 +1,33 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
-import { BoardingPassHero } from "../components/landing/BoardingPassHero";
+import { AirlineHero } from "../components/landing/AirlineHero";
+import { ProblemSolutionBand } from "../components/landing/ProblemSolutionBand";
 import { SuitcaseWalkthrough } from "../components/landing/SuitcaseWalkthrough";
-import { ManifestComparisonSlab } from "../components/landing/ManifestComparisonSlab";
-import { FlightBoardSection } from "../components/landing/FlightBoardSection";
-import { SavingsCalculator } from "../components/landing/SavingsCalculator";
-import { SafetyProtocolSection } from "../components/landing/SafetyProtocolSection";
+import { ClosingBand } from "../components/landing/ClosingBand";
 
+/**
+ * Calm, spacious 4-section home page:
+ * Hero -> Problem & Solution -> 3D Handoff Story -> Closing CTA (with links to dedicated pages).
+ */
 export default function LandingPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
-
-  const handleLite = () => {
-    navigate(user ? "/lite/dashboard" : "/register?role=lite");
-  };
 
   const handleHeavy = () => {
     navigate(user ? "/heavy/dashboard" : "/register?role=heavy");
   };
 
+  const handleLite = () => {
+    navigate(user ? "/lite/dashboard" : "/register?role=lite");
+  };
+
   return (
-    <div className="bg-[#f4f6f9] dark:bg-[#08111d] text-[#0d1b2a] dark:text-[#edf2f7]">
-      {/* 1. Asymmetric editorial hero with boarding-pass stub */}
-      <BoardingPassHero onLite={handleLite} onHeavy={handleHeavy} />
-
-      {/* 2. Signature pinned 3D checked suitcase walkthrough */}
+    <div className="bg-[#F8F5ED] dark:bg-[#0A1324] text-[#101D35] dark:text-[#F8F5ED]">
+      <AirlineHero onHeavy={handleHeavy} onLite={handleLite} />
+      <ProblemSolutionBand />
       <SuitcaseWalkthrough />
-
-      {/* 3. Section transition (m-cover): dark manifest slab recedes beneath the departure board */}
-      <div className="m-cover" id="economics">
-        <div className="m-cover__under">
-          <div className="m-cover__inner">
-            <ManifestComparisonSlab />
-          </div>
-        </div>
-        <div className="m-cover__over bg-[#f4f6f9] dark:bg-[#08111d]">
-          <FlightBoardSection />
-        </div>
-      </div>
-
-      {/* 4. Interactive weight split calculator */}
-      <SavingsCalculator />
-
-      {/* 5. Closing CTA & accordion safety protocol */}
-      <SafetyProtocolSection onGetStarted={() => navigate("/register")} />
+      <ClosingBand onGetStarted={() => navigate("/register")} />
     </div>
   );
 }

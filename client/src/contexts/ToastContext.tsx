@@ -60,10 +60,10 @@ function ToastContainer({
           key={t.id}
           className={`pointer-events-auto animate-fade-in flex items-start gap-3 rounded-md p-4 shadow-lg border text-sm ${
             t.variant === "destructive"
-              ? "bg-white dark:bg-[#0e1b2c] border-red-400/70 text-[#0d1b2a] dark:text-[#edf2f7]"
+              ? "bg-white dark:bg-[#101D35] border-red-400/70 text-[#101D35] dark:text-[#F8F5ED]"
               : t.variant === "success"
-              ? "bg-white dark:bg-[#0e1b2c] border-emerald-500/70 text-[#0d1b2a] dark:text-[#edf2f7]"
-              : "bg-white dark:bg-[#0e1b2c] border-[#d8e0ea] dark:border-[#1e3046] text-[#0d1b2a] dark:text-[#edf2f7]"
+              ? "bg-white dark:bg-[#101D35] border-emerald-500/70 text-[#101D35] dark:text-[#F8F5ED]"
+              : "bg-white dark:bg-[#101D35] border-[#E2DACB] dark:border-[#1F304D] text-[#101D35] dark:text-[#F8F5ED]"
           }`}
         >
           <span
@@ -72,13 +72,13 @@ function ToastContainer({
                 ? "bg-red-600"
                 : t.variant === "success"
                 ? "bg-emerald-600 dark:bg-emerald-400"
-                : "bg-[#0ea5e9]"
+                : "bg-[#D6B77A]"
             }`}
           />
           <div className="flex-1 min-w-0">
             <p className="font-medium leading-tight">{t.title}</p>
             {t.description && (
-              <p className="mt-1 text-xs text-[#4d6075] dark:text-[#8da2b8]">
+              <p className="mt-1 text-xs text-[#4D5E73] dark:text-[#9EB0C7]">
                 {t.description}
               </p>
             )}
@@ -86,7 +86,7 @@ function ToastContainer({
           <button
             onClick={() => dismiss(t.id)}
             aria-label="Dismiss notification"
-            className="shrink-0 text-[#7c8ea3] hover:text-[#0d1b2a] dark:hover:text-white transition-colors"
+            className="shrink-0 text-[#7c8ea3] hover:text-[#101D35] dark:hover:text-white transition-colors"
           >
             <X className="w-4 h-4" />
           </button>

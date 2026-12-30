@@ -4,67 +4,73 @@
 
 @layer base {
   :root {
-    --background: 216 25% 97%;      /* Boarding Stock #f4f6f9 */
-    --foreground: 211 53% 11%;      /* Manifest Ink #0d1b2a */
-    --card: 0 0% 100%;              /* Ticket White #ffffff */
-    --card-foreground: 211 53% 11%;
+    --background: 44 42% 95%;       /* Warm Cabin Ivory #F8F5ED */
+    --foreground: 219 54% 14%;      /* Midnight Navy #101D35 */
+    --card: 0 0% 100%;
+    --card-foreground: 219 54% 14%;
     --popover: 0 0% 100%;
-    --popover-foreground: 211 53% 11%;
-    --primary: 214 52% 25%;         /* Locked Fuselage Navy #1e3a5f */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 199 89% 48%;       /* Locked Altitude Sky #0ea5e9 */
-    --secondary-foreground: 0 0% 100%;
-    --muted: 214 24% 92%;
-    --muted-foreground: 212 21% 38%; /* Gate Slate #4d6075 */
-    --accent: 214 24% 92%;
-    --accent-foreground: 211 53% 11%;
-    --destructive: 0 74% 42%;
+    --popover-foreground: 219 54% 14%;
+    --primary: 214 41% 25%;         /* Aviation Blue (LITE) #263D5B */
+    --primary-foreground: 44 42% 95%;
+    --secondary: 40 53% 66%;        /* Champagne Gold (HEAVY) #D6B77A */
+    --secondary-foreground: 219 54% 14%;
+    --muted: 42 30% 90%;
+    --muted-foreground: 215 20% 37%;
+    --accent: 42 30% 90%;
+    --accent-foreground: 219 54% 14%;
+    --destructive: 0 70% 42%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 28% 88%;          /* Perforation #d8e0ea */
-    --input: 214 24% 82%;
-    --ring: 199 89% 48%;
+    --border: 39 27% 84%;           /* Warm Ivory Hairline #E2DACB */
+    --input: 39 22% 79%;
+    --ring: 214 41% 25%;
     --radius: 0.375rem;
 
-    /* Named surface tokens */
-    --surface-ground: #f4f6f9;
-    --surface-ticket: #ffffff;
-    --surface-hairline: #d8e0ea;
-    --surface-navy: #1e3a5f;
-    --surface-navy-deep: #0f2239;
-    --ink-manifest: #0d1b2a;
-    --ink-slate: #4d6075;
-    --accent-sky: #0ea5e9;
+    /* Named surface & brand tokens */
+    --surface-ground: #F8F5ED;
+    --surface-ticket: #FFFFFF;
+    --surface-hairline: #E2DACB;
+    --surface-navy: #101D35;
+    --surface-navy-deep: #0A1324;
+    --brand-blue: #263D5B;
+    --brand-gold: #D6B77A;
+    --brand-gold-ink: #8A6A2F;
+    --ink-manifest: #101D35;
+    --ink-slate: #4D5E73;
+    --logo-cutout: #F8F5ED;
   }
 
   .dark {
-    --background: 214 57% 7%;       /* Night Apron #08111d */
-    --foreground: 210 33% 95%;      /* Cabin Chalk #edf2f7 */
-    --card: 214 52% 11%;            /* Cabin Panel #0e1b2c */
-    --card-foreground: 210 33% 95%;
-    --popover: 214 52% 11%;
-    --popover-foreground: 210 33% 95%;
-    --primary: 210 33% 95%;
-    --primary-foreground: 214 57% 7%;
-    --secondary: 199 89% 48%;
-    --secondary-foreground: 214 57% 7%;
-    --muted: 214 42% 15%;
-    --muted-foreground: 210 24% 64%; /* Instrument Slate #8da2b8 */
-    --accent: 214 42% 15%;
-    --accent-foreground: 210 33% 95%;
-    --destructive: 0 68% 50%;
+    --background: 219 57% 9%;       /* Midnight Cabin #0A1324 */
+    --foreground: 44 42% 95%;       /* Warm Ivory #F8F5ED */
+    --card: 219 54% 14%;            /* Midnight Navy #101D35 */
+    --card-foreground: 44 42% 95%;
+    --popover: 219 54% 14%;
+    --popover-foreground: 44 42% 95%;
+    --primary: 212 37% 62%;
+    --primary-foreground: 219 57% 9%;
+    --secondary: 40 53% 66%;
+    --secondary-foreground: 219 54% 14%;
+    --muted: 218 44% 18%;
+    --muted-foreground: 214 21% 68%;
+    --accent: 218 44% 18%;
+    --accent-foreground: 44 42% 95%;
+    --destructive: 0 65% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 212 40% 20%;          /* Fuselage Seam #1e3046 */
-    --input: 212 36% 24%;
-    --ring: 198 93% 60%;
+    --border: 218 39% 21%;
+    --input: 218 35% 26%;
+    --ring: 40 53% 66%;
 
-    --surface-ground: #08111d;
-    --surface-ticket: #0e1b2c;
-    --surface-hairline: #1e3046;
-    --surface-navy: #1e3a5f;
-    --surface-navy-deep: #0b1625;
-    --ink-manifest: #edf2f7;
-    --ink-slate: #8da2b8;
-    --accent-sky: #38bdf8;
+    --surface-ground: #0A1324;
+    --surface-ticket: #101D35;
+    --surface-hairline: #1F304D;
+    --surface-navy: #101D35;
+    --surface-navy-deep: #070E1B;
+    --brand-blue: #6F9AC7;
+    --brand-gold: #D6B77A;
+    --brand-gold-ink: #D6B77A;
+    --ink-manifest: #F8F5ED;
+    --ink-slate: #9EB0C7;
+    --logo-cutout: #0A1324;
   }
 
   * {
@@ -74,7 +80,6 @@
   html {
     background-color: var(--surface-ground);
     color: var(--ink-manifest);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   body {
@@ -87,15 +92,15 @@
   }
 
   ::selection {
-    background-color: rgba(14, 165, 233, 0.22);
+    background-color: rgba(214, 183, 122, 0.3);
     color: var(--ink-manifest);
   }
 }
 
 @layer components {
   .font-display {
-    font-family: "Space Grotesk", system-ui, sans-serif;
-    letter-spacing: -0.025em;
+    font-family: "Montserrat", system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
 
   .tabular {
@@ -143,26 +148,28 @@
   }
 
   .section-gutter {
-    padding-inline: clamp(1.25rem, 5vw, 5rem);
+    padding-inline: clamp(1.25rem, 5vw, 5.5rem);
   }
 
+  /* LITE = Aviation Blue */
   .lite-badge {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm font-mono text-[11px] font-medium uppercase tracking-wider bg-[#1e3a5f]/10 text-[#1e3a5f] border border-[#1e3a5f]/20 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-400/30;
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm font-mono text-[11px] font-medium uppercase tracking-wider bg-[#263D5B]/10 text-[#263D5B] border border-[#263D5B]/25 dark:bg-[#263D5B]/50 dark:text-[#A9C4E2] dark:border-[#6F9AC7]/35;
   }
 
+  /* HEAVY = Champagne Gold */
   .heavy-badge {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm font-mono text-[11px] font-medium uppercase tracking-wider bg-amber-500/10 text-amber-800 border border-amber-700/20 dark:bg-amber-400/10 dark:text-amber-300 dark:border-amber-400/25;
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm font-mono text-[11px] font-medium uppercase tracking-wider bg-[#D6B77A]/18 text-[#7C5F28] border border-[#D6B77A]/50 dark:bg-[#D6B77A]/15 dark:text-[#E8D5AD] dark:border-[#D6B77A]/40;
   }
 
   .demo-banner {
-    @apply bg-amber-50/80 border border-amber-300/70 rounded-md px-4 py-3 text-xs sm:text-sm text-amber-900 dark:bg-amber-950/30 dark:border-amber-700/50 dark:text-amber-200;
+    @apply bg-[#FBF8F1] border border-[#E2CFA3] rounded-md px-4 py-3 text-xs sm:text-sm text-[#6B5224] dark:bg-[#19160E] dark:border-[#D6B77A]/35 dark:text-[#E8D5AD];
   }
 
   .sim-notice {
-    @apply bg-[#eef3f8]/80 border border-[#d6e2ee] rounded-md px-4 py-3.5 text-xs sm:text-sm text-[#1e3a5f] dark:bg-[#0e1b2c] dark:border-[#1e3046] dark:text-slate-300;
+    @apply bg-[#EEF2F7]/80 border border-[#D5DFEB] rounded-md px-4 py-3.5 text-xs sm:text-sm text-[#263D5B] dark:bg-[#101D35] dark:border-[#223656] dark:text-[#C8D6E8];
   }
 
-  /* Custom precision range slider */
+  /* Precision range slider */
   .fg-range {
     -webkit-appearance: none;
     appearance: none;
@@ -178,32 +185,35 @@
     width: 18px;
     height: 18px;
     border-radius: 3px;
-    background: #1e3a5f;
-    border: 2px solid #ffffff;
-    box-shadow: 0 1px 4px rgba(13, 27, 42, 0.28);
+    background: #101D35;
+    border: 2px solid #F8F5ED;
+    box-shadow: 0 1px 4px rgba(16, 29, 53, 0.28);
     cursor: pointer;
     transition: transform 140ms cubic-bezier(.16, 1, .3, 1), background-color 180ms ease;
   }
   .dark .fg-range::-webkit-slider-thumb {
-    background: #38bdf8;
-    border-color: #08111d;
+    background: #D6B77A;
+    border-color: #0A1324;
   }
   .fg-range::-webkit-slider-thumb:hover {
     transform: scale(1.12);
-    background: #0ea5e9;
+    background: #263D5B;
+  }
+  .dark .fg-range::-webkit-slider-thumb:hover {
+    background: #E8D5AD;
   }
   .fg-range::-moz-range-thumb {
     width: 18px;
     height: 18px;
     border-radius: 3px;
-    background: #1e3a5f;
-    border: 2px solid #ffffff;
-    box-shadow: 0 1px 4px rgba(13, 27, 42, 0.28);
+    background: #101D35;
+    border: 2px solid #F8F5ED;
+    box-shadow: 0 1px 4px rgba(16, 29, 53, 0.28);
     cursor: pointer;
   }
   .dark .fg-range::-moz-range-thumb {
-    background: #38bdf8;
-    border-color: #08111d;
+    background: #D6B77A;
+    border-color: #0A1324;
   }
 }
 
@@ -216,20 +226,19 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #c5d0dd;
+  background: #CFC7B7;
   border-radius: 3px;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #233750;
+  background: #253A59;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #97a8bc;
+  background: #AFA593;
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #334e6f;
+  background: #365178;
 }
 
-/* Route entrance */
 .page-enter {
   animation: fade-in 240ms cubic-bezier(.16, 1, .3, 1);
 }

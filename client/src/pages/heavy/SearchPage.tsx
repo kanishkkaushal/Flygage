@@ -87,14 +87,14 @@ export default function SearchPage() {
 
   return (
     <div className="max-w-7xl mx-auto section-gutter py-10 space-y-6">
-      <div className="pb-6 border-b border-[#d8e0ea] dark:border-[#1e3046]">
-        <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#4d6075] dark:text-[#8da2b8] mb-2">
+      <div className="pb-6 border-b border-[#E2DACB] dark:border-[#1F304D]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#4D5E73] dark:text-[#9EB0C7] mb-2">
           Flight Match Engine
         </p>
-        <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+        <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#101D35] dark:text-[#F8F5ED]">
           Find extra baggage capacity
         </h1>
-        <p className="text-sm text-[#4d6075] dark:text-[#8da2b8] mt-1">
+        <p className="text-sm text-[#4D5E73] dark:text-[#9EB0C7] mt-1">
           Search for LITE passengers listing spare allowance on your exact flight.
         </p>
       </div>
@@ -103,7 +103,7 @@ export default function SearchPage() {
 
       <form
         onSubmit={handleSearch}
-        className="bg-white dark:bg-[#0e1b2c] rounded-md border border-[#d8e0ea] dark:border-[#1e3046] p-6"
+        className="bg-white dark:bg-[#101D35] rounded-md border border-[#E2DACB] dark:border-[#1F304D] p-6"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <Field label="Airline *" error={errors.airline}>
@@ -169,8 +169,8 @@ export default function SearchPage() {
           </Field>
         </div>
 
-        <div className="mt-6 pt-5 border-t border-[#e6ecf2] dark:border-[#17283d]">
-          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#4d6075] dark:text-[#8da2b8] flex items-center gap-1.5 mb-3">
+        <div className="mt-6 pt-5 border-t border-[#EFEADE] dark:border-[#1A2B45]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#4D5E73] dark:text-[#9EB0C7] flex items-center gap-1.5 mb-3">
             <Filter className="w-3.5 h-3.5" />
             Optional budget filters
           </p>
@@ -213,27 +213,27 @@ export default function SearchPage() {
       {results && (
         <div className="pt-2">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-display text-lg font-semibold text-[#0d1b2a] dark:text-[#edf2f7]">
+            <h2 className="font-display text-lg font-semibold text-[#101D35] dark:text-[#F8F5ED]">
               {results.totalFound > 0
                 ? `${results.totalFound} matching listing${results.totalFound > 1 ? "s" : ""}`
                 : "No matching listings"}
             </h2>
             {results.totalFound > 0 && (
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#4d6075] dark:text-[#8da2b8]">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#4D5E73] dark:text-[#9EB0C7]">
                 Sorted by price · capacity · rating
               </p>
             )}
           </div>
 
           {results.totalFound === 0 ? (
-            <div className="bg-white dark:bg-[#0e1b2c] rounded-md border border-dashed border-[#c7d2df] dark:border-[#243852] p-12 text-center">
+            <div className="bg-white dark:bg-[#101D35] rounded-md border border-dashed border-[#D6CEBF] dark:border-[#243958] p-12 text-center">
               <Search className="w-6 h-6 text-[#7c8ea3] mx-auto mb-3" />
-              <h3 className="font-display text-base font-semibold text-[#0d1b2a] dark:text-[#edf2f7] mb-1.5">
+              <h3 className="font-display text-base font-semibold text-[#101D35] dark:text-[#F8F5ED] mb-1.5">
                 No LITE passengers listed this flight
               </h3>
-              <p className="text-sm text-[#4d6075] dark:text-[#8da2b8] max-w-sm mx-auto">
+              <p className="text-sm text-[#4D5E73] dark:text-[#9EB0C7] max-w-sm mx-auto">
                 No listings found for{" "}
-                <strong className="font-mono text-[#0d1b2a] dark:text-white">
+                <strong className="font-mono text-[#101D35] dark:text-white">
                   {results.searchParams.airline} {results.searchParams.flightNumber}
                 </strong>{" "}
                 on {results.searchParams.departureDate}.

@@ -19,7 +19,7 @@ export function DemoBanner() {
 export function SimulationNotice() {
   return (
     <div className="sim-notice flex items-start gap-3">
-      <Shield className="w-4 h-4 text-[#1e3a5f] dark:text-[#38bdf8] shrink-0 mt-0.5" />
+      <Shield className="w-4 h-4 text-[#263D5B] dark:text-[#D6B77A] shrink-0 mt-0.5" />
       <p className="leading-relaxed">
         <span className="font-mono text-[11px] uppercase tracking-wider font-semibold mr-2">
           Simulation Only

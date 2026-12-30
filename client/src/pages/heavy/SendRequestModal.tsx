@@ -113,7 +113,7 @@ export default function SendRequestModal({ listing, onClose, onSuccess }: Props)
               value={kg}
               onChange={(e) => setKg(e.target.value)}
               placeholder={`Enter kg (up to ${remaining.toFixed(1)} kg)`}
-              className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/30 dark:focus:ring-sky-500/30"
+              className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#263D5B]/30 dark:focus:ring-sky-500/30"
             />
             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
               Rate: {formatCurrency(listing.listing.pricePerKg)}/kg · Available: {remaining.toFixed(1)} kg
@@ -148,7 +148,7 @@ export default function SendRequestModal({ listing, onClose, onSuccess }: Props)
                   placeholder="+91 9876543210"
                   value={whatsapp}
                   onChange={(e) => setWhatsapp(e.target.value)}
-                  className="w-full px-2.5 py-1.5 border border-slate-300 dark:border-slate-700 rounded-lg text-base sm:text-xs focus:outline-none focus:ring-1 focus:ring-[#1e3a5f] bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                  className="w-full px-2.5 py-1.5 border border-slate-300 dark:border-slate-700 rounded-lg text-base sm:text-xs focus:outline-none focus:ring-1 focus:ring-[#263D5B] bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
                 />
               </div>
               <div>
@@ -158,7 +158,7 @@ export default function SendRequestModal({ listing, onClose, onSuccess }: Props)
                   placeholder="@username"
                   value={instagram}
                   onChange={(e) => setInstagram(e.target.value)}
-                  className="w-full px-2.5 py-1.5 border border-slate-300 dark:border-slate-700 rounded-lg text-base sm:text-xs focus:outline-none focus:ring-1 focus:ring-[#1e3a5f] bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                  className="w-full px-2.5 py-1.5 border border-slate-300 dark:border-slate-700 rounded-lg text-base sm:text-xs focus:outline-none focus:ring-1 focus:ring-[#263D5B] bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
                 />
               </div>
             </div>
@@ -178,7 +178,7 @@ export default function SendRequestModal({ listing, onClose, onSuccess }: Props)
               placeholder="e.g. Returning from family trip, need extra space for gifts..."
               maxLength={500}
               rows={2}
-              className="w-full px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/30 resize-none"
+              className="w-full px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-[#263D5B]/30 resize-none"
             />
           </div>
 
@@ -195,7 +195,7 @@ export default function SendRequestModal({ listing, onClose, onSuccess }: Props)
                 type="checkbox"
                 checked={agreedToRisk}
                 onChange={(e) => setAgreedToRisk(e.target.checked)}
-                className="mt-0.5 rounded text-[#1e3a5f] focus:ring-[#1e3a5f]"
+                className="mt-0.5 rounded text-[#263D5B] focus:ring-[#263D5B]"
               />
               <span className="text-[11px] text-amber-950 dark:text-amber-200 font-medium">
                 I understand this platform only connects passengers and is NOT responsible for any wrongdoing, lost items, or disputes. I undertake this exchange at my own risk.
@@ -223,7 +223,7 @@ export default function SendRequestModal({ listing, onClose, onSuccess }: Props)
             type="submit"
             form="send-request-form"
             disabled={loading || !kg || requested < 0.5 || !agreedToRisk}
-            className="flex-1 py-2.5 px-4 bg-[#1e3a5f] dark:bg-sky-600 text-white font-semibold rounded-xl hover:bg-[#1a3356] dark:hover:bg-sky-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-xs sm:text-sm shadow-sm"
+            className="flex-1 py-2.5 px-4 bg-[#263D5B] dark:bg-sky-600 text-white font-semibold rounded-xl hover:bg-[#1a3356] dark:hover:bg-sky-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-xs sm:text-sm shadow-sm"
           >
             {loading ? "Sending..." : "Send Request"}
           </button>
